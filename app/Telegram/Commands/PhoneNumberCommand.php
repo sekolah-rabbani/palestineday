@@ -40,7 +40,7 @@ class PhoneNumberCommand extends Command
        
        return $this->telegram->sendMessage([
            'chat_id' => $chat_id,
-           'text' => 'Silahkan tekan Share Phone Number kemudian share!',
+           'text' => 'silakan tekan Share Phone Number kemudian share!',
            'reply_markup' => $keyboard
        ]);
    }

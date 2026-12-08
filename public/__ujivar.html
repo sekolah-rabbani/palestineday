@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  .a::before{content:'';opacity:1;background:linear-gradient(100deg, var(--ada) 30%, #fff 50%, var(--ada) 70%)}
+</style>
+<div style="--ada:#F3E9DC" class="a" id="a"></div>
+<div id="keluar">HASIL::
+::SELESAI</div>
+<iframe id="f" src="/pld2026" style="width:390px;height:600px;border:0"></iframe>
+<script>
+var g = [];
+g.push('kontrol-var-terdefinisi=' + (getComputedStyle(document.getElementById('a'), '::before').backgroundImage || '(kosong)'));
+document.getElementById('f').onload = function () {
+  var d = this.contentDocument, win = this.contentWindow;
+  var pita = d.querySelector('.hero-foto');
+  g.push('fiber-100-pada-pita="' + win.getComputedStyle(pita).getPropertyValue('--fiber-100') + '"');
+  g.push('fiber-100-pada-root="' + win.getComputedStyle(d.documentElement).getPropertyValue('--fiber-100') + '"');
+  var s = d.createElement('div');
+  s.style.cssText = 'position:absolute;left:0;top:0;background:linear-gradient(100deg, var(--fiber-100) 30%, #fff 50%, var(--fiber-100) 70%)';
+  pita.appendChild(s);
+  g.push('gradien-di-dalam-pita=' + (win.getComputedStyle(s).backgroundImage || '(kosong)').slice(0, 60));
+  s.remove();
+  document.getElementById('keluar').textContent = 'HASIL::' + g.join('\n') + '::SELESAI';
+};
+</script>

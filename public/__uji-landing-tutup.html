@@ -1,0 +1,2864 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link href="http://localhost/assets/images/pl/icon.png" rel="icon">
+<title>Palestine Day 2026 — Menyimpul Kebersamaan, Mengikat Persaudaraan</title>
+    <link rel="preload" as="font" type="font/ttf" href="http://localhost/assets/fonts/Mrs%20Beasley.ttf" crossorigin>
+  <link rel="preload" as="font" type="font/ttf" href="http://localhost/assets/fonts/HelloMonday.ttf" crossorigin>
+<style>
+  /* -------------------------------------------------------------------
+     FONT
+     -------------------------------------------------------------------
+     Berkasnya cuma punya satu potongan (bukan variable font), sedangkan
+     halaman ini menulis font-weight 600-800 di mana-mana. Tanpa deklarasi
+     per-bobot di bawah, peramban akan MENGOBLOK-TEBALKAN (synthetic bold)
+     font yang sudah tebal — hurufnya jadi bengkak dan kotor.
+
+     Karena itu berkas yang sama didaftarkan beberapa kali dengan bobot
+     berbeda. Peramban memilih potongan yang persis cocok, jadi tidak ada
+     penggoblokan sintetis sama sekali. Berkasnya tetap diunduh SEKALI
+     karena URL-nya sama. */
+  @font-face{font-family:'Mrs Beasley';src:url('http://localhost/assets/fonts/Mrs%20Beasley.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:'Mrs Beasley';src:url('http://localhost/assets/fonts/Mrs%20Beasley.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:'Mrs Beasley';src:url('http://localhost/assets/fonts/Mrs%20Beasley.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+  @font-face{font-family:'Mrs Beasley';src:url('http://localhost/assets/fonts/Mrs%20Beasley.ttf') format('truetype');font-weight:800;font-style:normal;font-display:swap}
+  @font-face{font-family:'Hello Monday';src:url('http://localhost/assets/fonts/HelloMonday.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:'Hello Monday';src:url('http://localhost/assets/fonts/HelloMonday.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:'Hello Monday';src:url('http://localhost/assets/fonts/HelloMonday.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+  @font-face{font-family:'Hello Monday';src:url('http://localhost/assets/fonts/HelloMonday.ttf') format('truetype');font-weight:800;font-style:normal;font-display:swap}
+
+  :root{
+    /* ---------------------------------------------------------------
+       PALET — assets/images/pld2026/DESIGN_PLD2026.md §3
+       ---------------------------------------------------------------
+       Nilai aslinya disimpan apa adanya di --pld-*. Dinamai begitu supaya
+       jelas mana yang datang dari panduan dan mana yang sudah dipakai
+       halaman; yang di bawahnya memetakan token LAMA modul ini ke palet
+       baru, sehingga seluruh aturan yang sudah ada ikut berubah warna tanpa
+       perlu disentuh satu per satu — dan tata letaknya tidak bergerak
+       sedikit pun, karena warna tidak menentukan ukuran. */
+    --pld-krem:#F9FAE5;
+    --pld-coral:#E35555;
+    --pld-hijau-muda:#D4FF7D;
+    --pld-kuning:#FFDD39;
+    --pld-pink:#FFA6BE;
+    --pld-biru:#11ADF0;
+    --pld-oranye:#FFA90A;
+    --pld-limau:#9DD91A;
+    /* "Ungu pastel sesuai visual pada gambar referensi" — panduan tidak
+       memberi kode angkanya, jadi ini yang dipakai. */
+    --pld-ungu:#C9AEF7;
+    --pld-ungu-tua:#553A86;
+    --pld-tinta:#2E2B21;
+
+    /* Token lama -> palet baru --------------------------------------- */
+    --purple-1:#C9AEF7;
+    --purple-2:#A97FE8;
+    --purple-teks:#553A86;
+    --accent:#FFDD39;
+    --accent-teks:#5A4200;
+    --white:#ffffff;
+    --muted:#6E6A58;
+    --dark:#2E2B21;
+
+    /* Dulu kecoklatan ("fiber" = serat makrame). Sekarang krem-hijau dari
+       panduan; namanya sengaja dipertahankan supaya ~200 pemakaian yang
+       sudah ada tidak perlu diubah. */
+    --fiber-50:#F9FAE5;
+    --fiber-100:#EFEEDA;
+    /* Lebih gelap daripada campuran krem sebelumnya: --fiber-200 memikul
+       garis tepi kolom isian, dan di atas putih ia harus terlihat sebagai
+       garis — bukan menguap seperti bayangan. Warnanya dinaikkan, tebalnya
+       TIDAK: menambah tebal garis tepi kolom isian akan menambah tinggi
+       setiap kolom, dan formulir ini punya belasan kolom. */
+    --fiber-200:#C8C2A6;
+    --fiber-600:#8F8871;
+    --fiber-800:#575341;
+
+    /* Warna bendera Palestina — aksen identitas, sama seperti di landing page.
+       Dipisahkan dari --hijau/--merah di bawah, yang warnanya FUNGSIONAL:
+       keduanya menandai status pembayaran, bukan identitas acara.
+       Ketiganya TIDAK ikut palet retro: merah bendera bukan coral, dan
+       menukarnya dengan --pld-coral akan membuat logo bendera salah warna. */
+    --flag-merah:#E4312B;
+    --flag-hijau:#007A3D;
+    --flag-hitam:#000000;
+
+    /* Fungsional (status), diturunkan dari palet: hijau limau untuk "beres",
+       coral untuk "bermasalah". */
+    --hijau:#2F9E5F;
+    --merah:#E35555;
+
+    /* Judul memakai Mrs Beasley, isi memakai Hello Monday. Fallback-nya
+       font sistem — sama seperti panduan §2, yang menyebut bulat/display
+       sebagai pengganti, bukan font berkaki. */
+    --font-judul:'Mrs Beasley','Comic Sans MS','Trebuchet MS',system-ui,sans-serif;
+    --font-teks:'Hello Monday','Nunito','Quicksand','Varela Round',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+
+    /* Sudut dibulatkan lebih jauh dari sebelumnya: panduan §5.3 meminta
+       sudut yang selaras dengan bentuk shape yang organik, bukan 16px yang
+       masih terasa kotak. */
+    --radius:22px;
+    --shadow-kartu:0 4px 0 rgba(85,58,134,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-teks);
+    margin:0;
+    color:var(--dark);
+    background:var(--fiber-50);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+  /* Butir-butir kecil tidak diatur di sini (mis. input, tombol) karena
+     masing-masing sudah menulis font-family:inherit — itu tetap benar dan
+     justru lebih tahan terhadap perubahan font nanti. */
+  h1,h2,h3,h4,.font-judul{font-family:var(--font-judul);font-weight:400}
+
+  /* -------------------------------------------------------------------
+     TEKSTUR GRAINY
+     -------------------------------------------------------------------
+     Panduan §1 & §5.4 meminta tekstur noise/grainy seperti hasil sablon
+     di atas warna solid. Overlay ini yang memikulnya: satu lapisan tetap
+     (fixed) di atas seluruh halaman, pointer-events:none sehingga tidak
+     pernah menghalangi ketukan.
+
+     Digambar sebagai SVG feTurbulence di dalam data-URI, bukan berkas PNG:
+     ukurannya bisa diperkecil sampai 300px dan tetap mulus, dan tidak
+     menambah satu permintaan HTTP pun.
+
+     Opacity 0.5 di bawah ini adalah opacity ATAS putih — hasil akhirnya
+     sekitar 5% keabuan. Tanpa mix-blend-mode dengan sengaja: blend mode
+     memaksa peramban mengomposit ulang seluruh halaman setiap kali
+     digulir, dan itu terasa di ponsel kelas bawah. */
+  body::after{
+    content:'';position:fixed;inset:0;z-index:100;pointer-events:none;
+    opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+
+  /* -------------------------------------------------------------------
+     HIASAN BENTUK (shape_*.png)
+     -------------------------------------------------------------------
+     Bentuk-bentuk dari assets/images/pld2026/shapes/ dipasang sebagai
+     lapisan ::before yang benar-benar DI BELAKANG isi kartu, bukan sebagai
+     elemen yang ikut mengalir di dalam grid. Karena itulah hiasan ini tidak
+     bisa menggeser satu pun kotak: ia tidak memakan ruang sama sekali.
+
+     Caranya: kartunya diberi `isolation:isolate` (membentuk konteks
+     tumpukan sendiri), lalu ::before diberi z-index:-1. Urutan melukis di
+     dalam satu konteks tumpukan adalah: latar elemen -> anak ber-z-index
+     negatif -> isi yang mengalir -> anak ber-z-index 0. Jadi hiasannya
+     duduk di ATAS latar kartu tapi di BAWAH seluruh teksnya — persis yang
+     diinginkan, dan tidak ada satu pun elemen isi yang perlu diberi
+     z-index.
+
+     `overflow:hidden` memotong bentuknya di tepi kartu yang membulat
+     (panduan: bentuk terpotong), sekaligus menahan blur-nya agar tidak
+     menonjol keluar dan memaksa lebar halaman bertambah.
+
+     Beberapa bentuk sekaligus ditulis sebagai LAPISAN background yang
+     dipisah koma — bukan beberapa elemen — supaya tetap satu pseudo-elemen
+     saja dan tidak ada markup tambahan yang perlu disisipkan ke halaman. */
+  .blok,.hero,.page-head,.kartu,.hero-status,.kotak-bayar,.langkah,
+  .bingkai-hias{
+    position:relative;isolation:isolate;overflow:hidden;
+  }
+  .blok::before,.hero::before,.page-head::before,.kartu::before,
+  .hero-status::before,.kotak-bayar::before,.langkah::before,
+  .bingkai-hias::before{
+    content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background-repeat:no-repeat;
+    background-size:86px 86px,64px 64px;
+    opacity:.5;
+  }
+  /* Varian blur — dipakai di kartu yang teksnya panjang dan rapat (formulir,
+     rincian pembayaran), tempat bentuk yang tajam akan mengganggu bacaan. */
+  .hias-blur::before{filter:blur(5px);opacity:.62}
+  /* Varian redup untuk kartu yang isinya masih harus menang kontras. */
+  .hias-redup::before{opacity:.3}
+
+  .main-container{
+    max-width:480px;width:100%;margin:0 auto;
+    position:relative;
+    background:var(--pld-krem);min-height:100vh;
+    padding-bottom:16px; /* ruang napas setelah footer */
+  }
+  /* Layar lebar: halaman tampil sebagai kartu mengambang di atas latar
+     lavender — perlakuan yang sama untuk semua halaman modul ini.
+     Sengaja TANPA `overflow:hidden`: properti itu menjadikan .main-container
+     sebagai scroll container, dan itu mematikan position:sticky pada header.
+     Sudut atas dibulatkan langsung di header; sudut bawah sudah dibulatkan
+     oleh background .main-container sendiri. */
+  @media (min-width:900px){
+    /* Latar luar diambil dari palet juga: lavender pastel, bukan ungu
+       kebiruan seperti sebelumnya, supaya halaman dan sekelilingnya
+       terbaca sebagai satu lembar kertas yang sama. */
+    body{background:var(--pld-ungu)}
+    .main-container{
+      margin:24px auto;border-radius:22px;
+      box-shadow:0 18px 50px rgba(85,58,134,.28);
+    }
+    header{border-radius:22px 22px 0 0}
+  }
+
+  /* HEADER — disamakan dengan header landing page (index.blade.php):
+     latar putih berblur, logo lima lembaga + wordmark bertumpuk, titik
+     merah-hijau sebagai penanda identitas, lalu tombol menu.
+
+     Tahun sebelumnya header di sini memakai latar ungu transparan dan tombol
+     "Histori Pendaftaran" berwarna aksen. Dua-duanya dilepas: halaman ini
+     bukan halaman pendaratan, jadi tidak perlu tombol aksen yang bersaing
+     dengan tombol utama formulir di bawahnya. */
+  header{
+    position:sticky;top:0;z-index:40;
+    padding:10px 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    /* Krem, bukan putih: header menempel di atas halaman yang juga krem, jadi
+       batasnya ditandai garis bawah tipis — bukan lagi perbedaan warna. */
+    background:rgba(249,250,229,.9);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:2px solid var(--fiber-100);
+  }
+  .merek{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;min-width:0}
+  .merek img{height:32px;width:auto;object-fit:contain;flex:0 0 auto}
+  .merek .teks{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .merek .baris-1{display:flex;align-items:center;gap:5px}
+  .merek .nama{font-size:.86rem;font-weight:400;color:var(--purple-teks);white-space:nowrap;font-family:var(--font-judul)}
+  .merek .sub{font-size:.68rem;color:var(--muted)}
+  .bendera{display:inline-flex;gap:3px;flex:0 0 auto}
+  .bendera i{width:6px;height:6px;border-radius:50%;display:block}
+  .bendera i:nth-child(1){background:var(--flag-merah)}
+  .bendera i:nth-child(2){background:var(--flag-hijau)}
+
+  /* Menu dropdown. Sama seperti di landing page, tombolnya dijaga 40px
+     supaya tinggi header tetap dan tidak ada isi yang tertutup. */
+  .menu-wrapper{position:relative;flex:0 0 auto}
+  .tombol-menu{
+    width:40px;height:40px;padding:0;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--pld-kuning);border:2px solid var(--dark);
+    border-radius:14px;color:var(--dark);
+  }
+  .tombol-menu:hover{filter:brightness(1.06)}
+  .tombol-menu svg{width:18px;height:18px;display:block}
+  .dropdown-menu{
+    display:none;position:absolute;top:46px;right:0;z-index:50;
+    min-width:196px;padding:6px;
+    background:#fff;border:2px solid var(--dark);border-radius:16px;
+    box-shadow:0 6px 0 rgba(46,43,33,.18);
+  }
+  .dropdown-menu.tampil{display:block}
+  .dropdown-menu a{
+    display:flex;align-items:center;min-height:44px;padding:0 12px;
+    font-size:.78rem;font-weight:600;color:var(--fiber-800);
+    text-decoration:none;border-radius:9px;white-space:nowrap;
+  }
+  .dropdown-menu a:hover{background:var(--fiber-50)}
+  .dropdown-menu a.utama{background:var(--accent);color:var(--accent-teks);font-weight:700}
+  .dropdown-menu a.utama:hover{filter:brightness(1.05)}
+
+  /* KEPALA HALAMAN — memakai gaya .blok di landing page: label kecil huruf
+     besar di atas judul, bukan judul yang mengambang di tengah. */
+  .page-head{padding:22px 16px 4px;text-align:left}
+  .page-head .tanda{
+    font-size:.6rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--purple-teks);
+  }
+  .page-head h1{font-size:1.3rem;font-weight:400;margin:4px 0 6px;color:var(--purple-teks);line-height:1.3}
+  .page-head p{font-size:.82rem;color:var(--fiber-800);margin:0;line-height:1.7}
+  /* Hiasan di kepala halaman: bentuknya sengaja diredupkan, bukan dipertajam
+     — kepala halaman tidak punya bidang warna yang memisahkannya dari teks
+     seperti kartu, jadi bentuk yang tegas akan menabrak paragrafnya. */
+  .page-head::before{
+    background-image:url('http://localhost/assets/images/pld2026/shapes/shape_3.png'),url('http://localhost/assets/images/pld2026/shapes/shape_1.png');
+    background-position:right -26px top -18px,left -30px bottom -26px;
+    filter:blur(3px);opacity:.35;
+  }
+
+  /* KARTU SECTION — disamakan dengan .blok.putih di landing page. */
+  .kartu{
+    margin:14px 16px 0;padding:16px;
+    border:2px solid var(--fiber-100);
+    border-radius:var(--radius);
+    background:#fff;
+    box-shadow:var(--shadow-kartu);
+  }
+  /* Awan (shape_3), bukan salib-kotak (shape_7): bentuk bersudut tegak di
+     sudut kartu terbaca sebagai kotak gambar yang gagal dimuat, sedangkan
+     awan yang dikaburkan terbaca sebagai hiasan. Bentuknya juga sengaja
+     dikaburkan sedikit supaya tepinya tidak beradu dengan judul kartu yang
+     ada persis di bawahnya. */
+  .kartu::before{
+    background-image:url('http://localhost/assets/images/pld2026/shapes/shape_3.png');
+    background-position:right -30px top -28px;background-size:104px 104px;
+    filter:blur(3px);opacity:.34;
+  }
+  .kartu > h2{
+    font-size:1.02rem;font-weight:400;margin:0 0 4px;color:var(--purple-teks);
+    display:flex;align-items:center;gap:8px;
+  }
+  .kartu > h2 .nomor{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:22px;height:22px;border-radius:50%;
+    background:var(--pld-kuning);color:var(--dark);
+    font-size:.7rem;font-weight:800;flex:0 0 auto;
+    font-family:var(--font-teks);
+  }
+  .kartu .ket{font-size:.76rem;color:var(--muted);margin:0 0 14px;line-height:1.55}
+
+  /* FIELD */
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field label{display:block;font-size:.79rem;font-weight:600;margin-bottom:6px;color:#3d2b1f}
+  .field .wajib{color:var(--merah)}
+  .field .opsional{color:var(--muted);font-weight:400;font-size:.72rem}
+  .field input[type=text],
+  .field input[type=email],
+  .field input[type=tel],
+  .field input[type=number],
+  .field select,
+  .field textarea{
+    width:100%;padding:11px 12px;
+    border:1px solid var(--fiber-200);border-radius:10px;
+    font-family:inherit;font-size:.86rem;background:#fff;color:var(--dark);
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--purple-2);box-shadow:0 0 0 3px rgba(169,127,232,.22);
+  }
+  .field .bantuan{font-size:.71rem;color:var(--muted);margin:5px 0 0;line-height:1.5}
+  .field .bantuan.penting{color:var(--fiber-800);background:var(--fiber-50);padding:7px 9px;border-radius:8px;border-left:3px solid var(--pld-kuning)}
+
+  /* RADIO KARTU */
+  .pilihan{display:grid;gap:9px}
+  .pilihan label{
+    display:flex;gap:10px;align-items:flex-start;
+    border:1px solid var(--fiber-200);border-radius:11px;padding:12px;
+    cursor:pointer;font-size:.83rem;font-weight:600;margin:0;
+    transition:border-color .15s, background .15s;
+  }
+  .pilihan label:hover{border-color:var(--purple-2)}
+  .pilihan input{margin-top:3px;accent-color:var(--purple-teks)}
+  .pilihan label.aktif{border-color:var(--purple-2);background:rgba(201,174,247,.22)}
+  .pilihan .sub{display:block;font-weight:400;font-size:.72rem;color:var(--muted);margin-top:2px;line-height:1.45}
+
+  /* PESERTA */
+  .peserta{
+    border:1px solid var(--fiber-100);border-radius:12px;
+    padding:12px;margin-bottom:10px;background:var(--fiber-50);
+  }
+  .peserta .baris-atas{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .peserta .label-peserta{font-size:.78rem;font-weight:700;color:var(--fiber-800)}
+  .peserta input{width:100%;padding:10px 11px;border:1px solid var(--fiber-200);border-radius:9px;font-family:inherit;font-size:.85rem}
+  .peserta .catatan-penting{
+    font-size:.71rem;color:var(--fiber-800);background:#fff;
+    border-left:3px solid var(--accent);padding:7px 9px;border-radius:7px;
+    margin-top:8px;line-height:1.5;
+  }
+  .btn-hapus{
+    background:none;border:none;color:var(--merah);font-size:.73rem;
+    font-weight:600;cursor:pointer;padding:2px 4px;font-family:inherit;
+  }
+  .btn-tambah{
+    width:100%;padding:11px;border:1.5px dashed var(--fiber-200);
+    background:#fff;border-radius:10px;color:var(--fiber-800);
+    font-weight:600;font-size:.81rem;cursor:pointer;font-family:inherit;
+  }
+  .btn-tambah:disabled{opacity:.45;cursor:not-allowed}
+
+  /* TOMBOL NOMINAL CEPAT */
+  .nominal-cepat{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .nominal-cepat button{
+    flex:1 1 auto;padding:9px 12px;border-radius:999px;
+    border:1px solid var(--fiber-200);background:#fff;
+    font-family:inherit;font-size:.79rem;font-weight:600;cursor:pointer;color:var(--fiber-800);
+  }
+  .nominal-cepat button.aktif{background:var(--accent);border-color:var(--accent);color:#4a2d00}
+
+  /* RINGKASAN */
+  .ringkas{font-size:.83rem}
+  .ringkas .baris{
+    display:flex;justify-content:space-between;gap:12px;
+    padding:8px 0;border-bottom:1px dashed var(--fiber-100);
+  }
+  .ringkas .baris:last-child{border-bottom:none}
+  .ringkas .baris .label{color:var(--muted)}
+  .ringkas .baris .nilai{font-weight:600;text-align:right}
+  .ringkas .total{
+    display:flex;justify-content:space-between;gap:12px;
+    margin-top:10px;padding-top:12px;border-top:2px solid var(--fiber-200);
+    font-size:.95rem;font-weight:800;color:#5c2f8f;
+  }
+  .ringkas .grup{margin-bottom:14px}
+  .ringkas .grup:last-child{margin-bottom:0}
+  .ringkas .grup h3{
+    font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--fiber-600);margin:0 0 6px;font-weight:700;
+  }
+
+  /* PERNYATAAN */
+  .pernyataan label{
+    display:flex;gap:10px;align-items:flex-start;
+    font-size:.8rem;line-height:1.6;margin-bottom:12px;cursor:pointer;
+  }
+  .pernyataan input{margin-top:3px;accent-color:var(--purple-teks);flex:0 0 auto}
+  .pernyataan label:last-of-type{margin-bottom:0}
+
+  /* TOMBOL BESAR */
+  .btn{
+    display:block;width:100%;padding:14px;border-radius:12px;border:none;
+    font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;text-align:center;
+    text-decoration:none;
+  }
+  /* Tombol utama memakai bentuk yang sama dengan landing page: kapsul dengan
+     gradien ungu → aksen. Radiusnya 999px dan bukan 12px seperti sebelumnya
+     supaya tombol "Daftar" di landing page dan tombol kirim di sini terbaca
+     sebagai hal yang sama. */
+  /* Panduan §5.5: tombol memakai warna SOLID dari palet, teks tegas, bentuk
+     pill. Gradien ungu->aksen yang lama diganti kuning solid bergaris tinta
+     — gradien tidak ada di palet, dan warna solid yang bertabrakan dengan
+     garis hitam justru yang memberi kesan sablon/stempel. */
+  .btn-utama{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;padding:14px 20px;border:2px solid var(--dark);border-radius:999px;
+    background:var(--pld-kuning);
+    color:var(--accent-teks);font-family:var(--font-teks);font-size:.92rem;font-weight:800;
+    text-decoration:none;cursor:pointer;
+    box-shadow:0 5px 0 rgba(46,43,33,.22);
+    transition:transform .12s, box-shadow .12s;
+  }
+  .btn-utama:active{transform:translateY(2px);box-shadow:0 3px 0 rgba(46,43,33,.22)}
+  .btn-utama:hover{filter:brightness(1.04)}
+  .btn-utama:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none}
+  .btn-hijau{background:var(--pld-limau);color:#22400A}
+  .btn-garis{background:#fff;border:2px solid var(--fiber-200);color:var(--fiber-800);box-shadow:0 4px 0 rgba(46,43,33,.08)}
+  .btn-wa{background:#25D366;color:#fff}
+  .aksi{margin:18px 16px 0;display:grid;gap:10px}
+
+  /* FOOTER — memakai footer yang sama dengan landing page: satu bidang ungu
+     muda polos, logo di kiri, alamat & kontak rata kiri di kanannya.
+     Halaman ini sebelumnya berakhir begitu saja setelah tombol "Kembali", jadi
+     pengunjung yang sampai bawah tidak punya jalan ke informasi lembaga. */
+  footer{
+    margin:22px 16px 0;padding:18px 16px;border-radius:var(--radius);
+    background:var(--pld-ungu);color:var(--pld-ungu-tua);
+    position:relative;isolation:isolate;overflow:hidden;
+  }
+  /* Bidang ungu pastel adalah satu-satunya bidang besar berwarna di halaman
+     ini, jadi di sinilah bentuk terang dari palet paling terasa — pink dan
+     kuning di atas ungu, persis contoh §5.2 panduan. Tidak di-blur: di sini
+     bentuknya memang jadi ornamen, bukan latar teks, dan letaknya di sudut
+     yang tidak ditempati tulisan. */
+  footer::before{
+    content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background-repeat:no-repeat;
+    background-image:url('http://localhost/assets/images/pld2026/shapes/shape_6.png'),url('http://localhost/assets/images/pld2026/shapes/shape_9.png');
+    background-position:right -34px top -30px,left -40px bottom -46px;
+    background-size:118px 118px,104px 104px;
+    /* Lebih redup daripada hiasan di kartu (0,4): footer memuat alamat dan
+       nomor kontak, dan itu satu-satunya isi footer yang orang salin. */
+    opacity:.34;
+  }
+  .footer-isi{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .footer-logo{flex:0 0 auto;width:200px;max-width:100%;line-height:0}
+  .footer-logo img{width:100%;height:auto;display:block;border-radius:50px}
+  .footer-kanan{flex:1 1 170px;min-width:0;text-align:left}
+  .footer-kanan h4{font-size:.84rem;font-weight:400;margin:0 0 3px;color:var(--pld-ungu-tua);font-family:var(--font-judul)}
+  .footer-kanan p{margin:0 0 10px;font-size:.74rem;line-height:1.6;color:rgba(85,58,134,.92)}
+  .footer-kanan p:last-child{margin-bottom:0}
+  .footer-kanan a{color:inherit;text-decoration:underline}
+  .footer-bawah{
+    margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(85,58,134,.22);
+    font-size:.65rem;line-height:1.6;color:rgba(85,58,134,.78);
+  }
+  .footer-bawah strong{color:var(--pld-ungu-tua);font-weight:700}
+
+  /* ALERT — kini berwarna solid dari palet dengan garis tinta, sama seperti
+     tombol. Tujuannya sama: terbaca sebagai tempelan kertas, bukan sebagai
+     kotak gradien lembut. */
+  .alert{
+    margin:16px 16px 0;padding:12px 14px;border-radius:14px;font-size:.8rem;line-height:1.55;
+    border:2px solid var(--dark);
+  }
+  .alert-error{background:var(--pld-pink);color:#7A1F33}
+  .alert-sukses{background:var(--pld-hijau-muda);color:#2C5209}
+  .alert-info{background:#fff;border-color:var(--fiber-200);color:var(--fiber-800)}
+  .alert ul{margin:6px 0 0;padding-left:18px}
+
+  /* LENCANA STATUS — diwarnai dari palet; "menunggu" memakai kuning, "beres"
+     hijau limau, "bermasalah" coral. Yang lama (oranye pastel / lavender /
+     hijau daun) berasal dari palet sebelumnya dan sekarang jadi satu-satunya
+     warna di halaman yang tidak ada di panduan. */
+  .status{
+    display:inline-block;padding:5px 12px;border-radius:999px;
+    font-size:.72rem;font-weight:700;
+  }
+  .status-menunggu_pembayaran{background:var(--pld-kuning);color:#5A4200}
+  .status-menunggu_verifikasi{background:#CFEBFB;color:#0A5478}
+  .status-terverifikasi{background:var(--pld-hijau-muda);color:#2C5209}
+  /* Pembayaran on-the-spot: sama-sama lunas, jadi tetap keluarga hijau —
+     yang membedakan hanya bahwa uangnya diterima di lokasi acara, bukan
+     lewat transfer. Nada hijau ini sedikit lebih dalam supaya baris OTS
+     bisa dikenali sekilas saat daftar pendaftaran panjang. */
+  .status-terverifikasi_ots{background:#C7E5D1;color:#1E4A22}
+  .status-ditolak,.status-dibatalkan{background:var(--pld-pink);color:#7A1F33}
+
+  /* KODE UNIK & TOTAL */
+  .kotak-bayar{
+    background:#fff;
+    border:2px solid var(--dark);border-radius:18px;
+    padding:18px 16px;text-align:center;margin:16px 16px 0;
+    box-shadow:0 6px 0 rgba(46,43,33,.16);
+  }
+  /* Bentuk diredupkan habis-habisan di sini: kotak ini memuat nominal yang
+     harus dibaca persis sampai digit terakhir, dan itu satu-satunya isi
+     halaman pembayaran yang tidak boleh salah baca. */
+  .kotak-bayar::before{
+    background-image:url('http://localhost/assets/images/pld2026/shapes/shape_9.png'),url('http://localhost/assets/images/pld2026/shapes/shape_5.png');
+    background-position:left -44px top -40px,right -46px bottom -40px;
+    background-size:120px 120px,110px 110px;
+    filter:blur(6px);opacity:.34;
+  }
+  .kotak-bayar .label{font-size:.75rem;color:var(--fiber-600);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+  .kotak-bayar .total{font-size:1.9rem;font-weight:400;color:var(--purple-teks);margin:6px 0 0;letter-spacing:.01em;font-family:var(--font-judul)}
+  .kotak-bayar .total .kode{background:var(--accent);border-radius:6px;padding:0 5px;color:#4a2d00}
+  .kotak-bayar .pecah{font-size:.76rem;color:var(--muted);margin-top:8px;line-height:1.6}
+  .peringatan-tepat{
+    margin:16px 16px 0;padding:13px 14px;border-radius:14px;
+    background:var(--pld-kuning);border:2px solid var(--dark);color:#5A4200;
+    font-size:.79rem;line-height:1.6;
+  }
+  .peringatan-tepat strong{display:block;margin-bottom:3px}
+
+  .qris{
+    width:100%;max-width:300px;display:block;margin:0 auto;
+    border:1px solid var(--fiber-200);border-radius:12px;background:#fff;
+  }
+
+  .daftar-isi{list-style:none;padding:0;margin:0;font-size:.83rem}
+  .daftar-isi li{padding:9px 0;border-bottom:1px dashed var(--fiber-100);display:flex;justify-content:space-between;gap:12px}
+  .daftar-isi li:last-child{border-bottom:none}
+  .daftar-isi .label{color:var(--muted)}
+  .daftar-isi .nilai{font-weight:600;text-align:right}
+  .daftar-isi .nilai .kode{background:var(--accent);border-radius:5px;padding:0 4px;color:#4a2d00}
+
+  /* TABEL / KARTU PENDAFTARAN (halaman akses) */
+  .kartu-pendaftaran{
+    display:block;text-decoration:none;color:inherit;
+    border:1px solid var(--fiber-100);border-radius:13px;padding:14px;
+    margin-bottom:10px;background:#fff;
+  }
+  .kartu-pendaftaran:hover{border-color:var(--purple-2)}
+  .kartu-pendaftaran .atas{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:6px}
+  .kartu-pendaftaran .id{font-weight:700;font-size:.85rem;color:#5c2f8f}
+  .kartu-pendaftaran .meta{font-size:.75rem;color:var(--muted);line-height:1.6}
+  .kartu-pendaftaran .nominal{font-weight:700;font-size:.9rem;margin-top:6px}
+
+  /* ===================================================================
+     HALAMAN STATUS PENDAFTAR
+     Susunan halaman ini berubah mengikuti status_bayar: yang belum bayar
+     melihat tagihan, yang sudah terverifikasi melihat tiket. Kelas-kelas
+     di bawah adalah bagian yang berubah wujud itu.
+     =================================================================== */
+
+  /* KEPALA BERPWARNA — menggantikan .page-head di halaman pembayaran.
+     Warnanya mengikuti status yang sama dengan lencana .status-* di atas,
+     supaya kepala halaman dan lencananya tidak pernah bertentangan. */
+  .hero-status{
+    margin:16px 16px 0;padding:17px 16px;border-radius:var(--radius);
+    border:1px solid var(--fiber-100);background:#fff;
+  }
+  .hero-status .tanda{
+    display:block;font-size:.6rem;font-weight:700;letter-spacing:.09em;
+    text-transform:uppercase;opacity:.85;
+  }
+  .hero-status h1{font-size:1.15rem;font-weight:800;margin:5px 0 6px;line-height:1.3}
+  .hero-status p{font-size:.81rem;margin:0;line-height:1.65;opacity:.92}
+  .hero-status .nomor-reg{
+    display:inline-block;margin-top:11px;padding:5px 11px;border-radius:8px;
+    background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.05);
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    font-size:.75rem;font-weight:700;letter-spacing:.02em;word-break:break-all;
+  }
+  /* Warna kepala mengikuti lencana .status-* di atas, dan keduanya kini
+     memakai palet yang sama — sebelumnya punya nilai pastelnya sendiri dan
+     bisa berbeda nada dari lencananya. */
+  .hero-status.menunggu_pembayaran{background:var(--pld-kuning);border-color:#E0B900;color:#5A4200}
+  .hero-status.menunggu_verifikasi{background:#CFEBFB;border-color:#8FCFEF;color:#0A5478}
+  .hero-status.terverifikasi{background:var(--pld-hijau-muda);border-color:#A8D95C;color:#2C5209}
+  .hero-status.ditolak,.hero-status.dibatalkan{background:var(--pld-pink);border-color:#E3778C;color:#7A1F33}
+  /* Bentuk di kepala berwarna: satu, di sudut kanan atas, tidak di-blur —
+     kepala ini pendek, jadi bentuk besar yang kabur justru menutupi
+     barisnya. */
+  .hero-status::before{
+    background-image:url('http://localhost/assets/images/pld2026/shapes/shape_4.png');
+    background-position:right -26px top -28px;background-size:104px 104px;
+    opacity:.42;
+  }
+
+  /* LANGKAH PENDAFTARAN — tiga titik: Daftar, Bayar, Terverifikasi. */
+  .langkah{
+    margin:14px 16px 0;padding:14px 10px 12px;
+    display:flex;align-items:flex-start;
+    border:1px solid var(--fiber-100);border-radius:var(--radius);
+    background:#fff;box-shadow:var(--shadow-kartu);
+  }
+  .langkah .titik{
+    position:relative;flex:1 1 0;min-width:0;padding:0 2px;
+    display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
+  }
+  /* Garis penghubung digambar dari pusat satu titik ke pusat berikutnya. */
+  .langkah .titik::before{
+    content:"";position:absolute;top:13px;left:50%;width:100%;height:2px;
+    background:var(--fiber-100);z-index:0;
+  }
+  .langkah .titik:last-child::before{content:none}
+  .langkah .titik.selesai::before{background:var(--hijau)}
+  .langkah .lingkaran{
+    position:relative;z-index:1;flex:0 0 auto;
+    width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--fiber-100);color:var(--fiber-600);
+    font-size:.72rem;font-weight:800;
+  }
+  .langkah .titik.selesai .lingkaran{background:var(--pld-hijau-muda);color:#2C5209}
+  .langkah .titik.kini .lingkaran{background:var(--pld-kuning);color:var(--accent-teks)}
+  .langkah .nama{position:relative;z-index:1;font-size:.66rem;font-weight:600;color:var(--muted);line-height:1.35}
+  .langkah .titik.selesai .nama,.langkah .titik.kini .nama{color:var(--fiber-800);font-weight:700}
+
+  /* TIKET.
+
+     Aturan .tiket/.barcode yang dulu ada di sini sudah dihapus: sejak tiket
+     menjadi satu kartu PER PENDAFTARAN, kartunya digambar server sebagai PNG
+     (App\Services\Pld2026TiketGambar) dan tidak ada lagi elemen HTML yang
+     memakai kelas-kelas itu. Aturannya kini tinggal di pembayaran.blade.php,
+     tempat satu-satunya tiket dirender. */
+
+  /* ARISAN INFO — baris label/nilai untuk data hari-H dan kehadiran. */
+  .baris-info{
+    display:flex;justify-content:space-between;gap:12px;
+    padding:8px 0;border-bottom:1px dashed var(--fiber-100);
+    font-size:.8rem;line-height:1.55;
+  }
+  .baris-info:last-child{border-bottom:none}
+  .baris-info .label{color:var(--muted);flex:0 0 auto}
+  .baris-info .nilai{font-weight:600;text-align:right;min-width:0}
+
+  /* Belum ditetapkan panitia. Ditampilkan apa adanya, bukan dikosongkan —
+     pendaftar berhak tahu bahwa informasinya memang belum ada, bukan lupa
+     dimuat. */
+  .belum-ada{
+    display:block;padding:10px 12px;border-radius:12px;text-align:center;
+    background:var(--fiber-50);border:2px dashed var(--fiber-200);
+    font-size:.75rem;color:var(--fiber-600);line-height:1.6;
+  }
+
+  /* LENCANA KECIL — kehadiran peserta, penerima kit. */
+  .lencana{
+    display:inline-block;padding:2px 8px;border-radius:999px;
+    font-size:.63rem;font-weight:700;vertical-align:middle;
+  }
+  .lencana-hadir{background:var(--pld-hijau-muda);color:#2C5209}
+  .lencana-belum{background:var(--fiber-50);color:var(--fiber-600);border:1px solid var(--fiber-100)}
+  .lencana-kit{background:var(--pld-kuning);color:#5A4200}
+
+  /* RINCIAN TERLIPAT — biaya tetap bisa diperiksa, tapi tidak lagi
+     mendominasi halaman yang sudah selesai dibayar. */
+  .rincian{margin-top:10px}
+  .rincian summary{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:7px 0;cursor:pointer;list-style:none;
+    font-size:.77rem;font-weight:700;color:var(--fiber-800);
+  }
+  .rincian summary::-webkit-details-marker{display:none}
+  .rincian summary::after{content:"\25BE";color:var(--fiber-600);font-size:.7rem;transition:transform .15s}
+  .rincian[open] summary::after{transform:rotate(180deg)}
+  .rincian .isi{border-top:1px dashed var(--fiber-100);padding-top:4px}
+
+  /* KARTU DAFTAR PENDAFTARAN (halaman akses) — diwarnai per status. */
+  .kartu-pendaftaran.terverifikasi{border-color:#A8D95C;background:#F5FDE8}
+  .kartu-pendaftaran.ditolak,.kartu-pendaftaran.dibatalkan{border-color:#E3778C;background:#FEF1F4}
+  .kartu-pendaftaran .siap{
+    display:inline-flex;align-items:center;gap:6px;margin-top:7px;
+    font-size:.77rem;font-weight:700;color:#2C5209;
+  }
+  .kartu-pendaftaran .siap svg{width:14px;height:14px;flex:0 0 auto}
+
+  /* ---------------------------------------------------------------
+     MODAL FAQ
+     ---------------------------------------------------------------
+     Dipakai di setiap halaman, karena tautan "FAQ" ada di header. Ditulis
+     tanpa pustaka apa pun supaya tetap bekerja walau skrip halaman gagal
+     dimuat. */
+  .modal{
+    position:fixed;inset:0;z-index:60;
+    padding:16px;
+    background:rgba(46,43,33,.6);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  /* `hidden` di markup jadi penentu tampil/tidaknya — tidak ada kelas terpisah
+     yang bisa bentrok dengannya. */
+  .modal[hidden]{display:none}
+  .modal-kartu{
+    max-width:480px;margin:34px auto 16px;
+    padding:16px;
+    background:var(--pld-krem);
+    border-radius:var(--radius);
+    border:2px solid var(--dark);
+    box-shadow:0 24px 60px rgba(46,43,33,.4);
+    position:relative;isolation:isolate;overflow:hidden;
+  }
+  .modal-kartu::before{
+    content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background-repeat:no-repeat;
+    background-image:url('http://localhost/assets/images/pld2026/shapes/shape_3.png'),url('http://localhost/assets/images/pld2026/shapes/shape_1.png');
+    background-position:right -40px top -36px,left -34px bottom -30px;
+    background-size:118px 118px,86px 86px;
+    filter:blur(4px);opacity:.34;
+  }
+  .modal-kepala{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+    margin-bottom:14px;
+  }
+  .modal-kepala .tanda{
+    font-size:.6rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--purple-teks);
+  }
+  .modal-kepala h2{font-size:1.02rem;font-weight:800;margin:5px 0 0;color:var(--purple-teks);line-height:1.35}
+  .modal-tutup{
+    width:36px;height:36px;flex:0 0 auto;padding:0;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    background:#fff;border:1px solid var(--fiber-100);border-radius:11px;
+    color:var(--fiber-800);
+  }
+  .modal-tutup:hover{background:var(--fiber-100)}
+  .modal-tutup svg{width:15px;height:15px;display:block}
+  /* Latar halaman tidak ikut menggulir selama modal terbuka. */
+  body.modal-terbuka{overflow:hidden}
+
+  /* DAFTAR FAQ — dipakai di dalam modal. */
+  .daftar-faq{display:flex;flex-direction:column;gap:9px}
+  .faq-item{
+    background:#fff;border-radius:15px;overflow:hidden;
+    border:2px solid var(--fiber-100);
+  }
+  .faq-item summary{
+    padding:13px 14px;cursor:pointer;list-style:none;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:.78rem;font-weight:700;color:var(--dark);line-height:1.45;
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary .tanda-buka{
+    color:var(--purple-2);font-size:1.1rem;font-weight:700;flex:0 0 auto;
+    transition:transform .25s ease;line-height:1;
+  }
+  .faq-item[open] summary .tanda-buka{transform:rotate(45deg)}
+  .faq-item .jawab{
+    padding:0 14px 13px;font-size:.74rem;color:var(--fiber-800);line-height:1.75;
+  }
+  .faq-item .jawab strong{color:var(--dark)}
+
+  /* ===================================================================
+     UKURAN KOLOM ISIAN DI PERANGKAT SENTUH — 16px
+     ===================================================================
+     iOS Safari memperbesar seluruh halaman begitu sebuah kolom isian
+     difokus, kalau huruf kolom itu lebih kecil dari 16px. Kolom di modul
+     ini .86rem dan .85rem, jadi setiap kali pengunjung iPhone menyentuh
+     kolom email atau nama peserta, halamannya meloncat zoom dan harus
+     dicubit kembali.
+
+     16px di sini bukan pilihan desain, melainkan ambang yang dipaksakan
+     peramban. Nilai rem di atas dibiarkan apa adanya supaya tampilan
+     desktop tidak ikut berubah — blok ini hanya menyentuh perangkat yang
+     memang punya masalahnya.
+
+     Sengaja BUKAN maximum-scale=1 di meta viewport: itu memang ikut
+     mematikan auto-zoom, tetapi sekaligus mencabut hak pengunjung
+     mencubit halaman. Regresi aksesibilitas itu lebih mahal daripada
+     satu blok CSS ini.
+
+     Diletakkan paling akhir supaya menang atas aturan di atasnya tanpa
+     perlu menaikkan spesifisitasnya.
+     ------------------------------------------------------------------- */
+  @media (hover:none) and (pointer:coarse){
+    .field input[type=text],
+    .field input[type=email],
+    .field input[type=tel],
+    .field input[type=number],
+    .field select,
+    .field textarea,
+    .peserta input{
+      font-size:16px;
+    }
+  }
+</style>
+
+
+<meta name="description" content="Palestine Day 2026 — Menyimpul Kebersamaan, Mengikat Persaudaraan. Aksi Makrame serentak bersama Sekolah Rabbani untuk pemecahan rekor MURI." />
+<style>
+  /* Header dan bilah mikro sama-sama sticky, jadi tinggi keduanya harus
+     dikompensasi saat melompat ke #daftar — tanpa ini judul section tujuannya
+     tertutup di balik keduanya. */
+  [id]{scroll-margin-top:110px}
+  ::-webkit-scrollbar{display:none}
+
+  /* CONTAINER UTAMA — menimpa aturan layout */
+  .main-container{
+    /* ruang untuk tombol CS yang mengambang. Tombolnya sendiri sedang
+       dimatikan; kalau memang tidak akan dihidupkan, baris ini dan
+       .cs-mengambang bisa dihapus bersama-sama. */
+    padding-bottom:96px;
+  }
+
+  /* ---------------------------------------------------------------
+     BILAH MIKRO — status acara + pintasan daftar
+     --------------------------------------------------------------- */
+  .bilah-mikro{
+    position:sticky;top:53px;z-index:30;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:9px 16px;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--fiber-100);
+  }
+  /* nowrap + flex:0 0 auto: di lebar 360px bilah ini cuma punya 328px,
+     sedangkan isinya butuh ~360px — tanpa keduanya lencana ini menyusut dan
+     "Pendaftaran Dibuka" patah jadi dua baris. Tinggi bilah tidak bertambah
+     karenanya: .ket di sebelahnya memang sudah dua baris dan dia yang
+     menentukan tinggi. */
+  .lencana-live{
+    display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;white-space:nowrap;
+    background:var(--fiber-100);border-radius:999px;padding:4px 9px;
+    font-size:.63rem;font-weight:700;color:var(--fiber-800);
+  }
+  .lencana-live i{width:6px;height:6px;border-radius:50%;background:var(--flag-merah);display:block}
+  /* .ket memuat hitung mundur gaya stopwatch. Monospace + tabular-nums:
+     angka yang lebarnya tetap adalah yang membuatnya terbaca sebagai
+     stopwatch, sekaligus mencegah bilah ini bergeser-geser tiap detik —
+     ruang sisa di sini cuma 48-105px, dan satu digit yang melebar saja
+     sudah cukup untuk mendorong tombol "Daftar" di sebelahnya.
+     Efek "menyala"-nya dipasang lewat text-shadow, BUKAN dengan
+     memperbesar font: text-shadow tidak memakan lebar sama sekali, jadi
+     ia bisa masuk tanpa menggeser lencana dan tombol di sebelahnya.
+     Warnanya dinaikkan dari --muted ke --purple-teks: angka ini yang jadi
+     penanda waktu, bukan lagi keterangan pelengkap. */
+  .bilah-mikro .ket{
+    font-size:.72rem;color:var(--purple-teks);font-weight:800;
+    font-variant-numeric:tabular-nums;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    text-shadow:0 0 7px rgba(216,141,255,.85), 0 0 2px rgba(92,47,143,.35);
+  }
+  .bilah-mikro .pintasan{
+    padding:6px 12px;border-radius:999px;text-decoration:none;
+    background:var(--accent);color:var(--accent-teks);
+    font-size:.68rem;font-weight:700;white-space:nowrap;
+  }
+  /* .ket tidak boleh menyusut di bawah lebar angkanya. Sejak detik ikut
+     ditampilkan, min-content-nya adalah "22:58:53" (~48px) — satu kata utuh
+     yang tidak bisa dipatahkan. Tanpa flex:0 0 auto, flexbox tetap
+     menyusutkannya sampai 44px di layar 320px dan sisa angkanya terpotong
+     di bawah tombol. Dengan ini ruangnya dipinjam dari tetangga, bukan
+     dipotong dari angka. */
+  .bilah-mikro .ket{flex:0 0 auto}
+  /* Di bawah 380px ruang 288px (layar 320px) tidak lagi cukup untuk
+     lencana + timer + tombol sekaligus: isinya ~310px. Ketiganya dikecilkan
+     bersama-sama, bukan salah satu dikorbankan — "Pendaftaran Dibuka" tetap
+     terbaca utuh, angka detik tetap tampil, dan tombolnya tetap menyebut
+     nominal. Ukuran ini menyisakan ~13px. */
+  @media (max-width:380px){
+    .bilah-mikro{gap:6px;padding:9px 12px}
+    .lencana-live{gap:4px;padding:4px 7px;font-size:.57rem}
+    .bilah-mikro .ket{font-size:.56rem}
+    .bilah-mikro .pintasan{padding:6px 9px;font-size:.63rem}
+  }
+
+  /* ---------------------------------------------------------------
+     HERO
+     --------------------------------------------------------------- */
+  /* Warna dasar hero. Ini juga yang tersisa di bawah pita foto.
+     Tidak ada lagi padding-top raksasa: ruang untuk fotonya sekarang
+     disediakan .hero-foto sendiri, yang ikut arus di paling atas. */
+  /* Bidang hero memakai pink dari palet, memudar ke krem halaman di
+     bawahnya — persis contoh §6 panduan ("section hero dengan background
+     #FFA6BE"). Memudar, bukan rata: pita fotonya menutupi bagian atas, jadi
+     yang terlihat cuma paruh bawah bidang ini, dan pink penuh di situ akan
+     bertabrakan dengan warna kain di fotonya.
+     isolation:isolate + ::before ber-z-index negatif = hiasannya duduk di
+     atas latar tapi di bawah seluruh isi, tanpa satu pun elemen isi perlu
+     diberi z-index (lihat penjelasan lengkapnya di layout-baru). */
+  .hero{margin:14px 16px 0;padding:0 16px 18px;border-radius:var(--radius);
+    position:relative;isolation:isolate;overflow:hidden;
+    background:linear-gradient(168deg, var(--pld-pink) 0%, #FFD0DC 30%, var(--pld-krem) 86%);
+    box-shadow:var(--shadow-kartu);display:flex;flex-direction:column;gap:14px;
+  }
+  /* Empat bentuk dari panduan, diletakkan di jalur yang tidak ditempati
+     tulisan: dua di kanan (badge MURI sudah duduk di kanan atas), dua di
+     kiri. Yang paling bawah sengaja ditaruh jauh dari tombol "Daftar" di
+     bagian bawah hero supaya tidak menyamarkan tulisan tombolnya. */
+  .hero::before{
+    content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background-repeat:no-repeat;
+    background-image:url('http://localhost/assets/images/pld2026/shapes/shape_4.png'),url('http://localhost/assets/images/pld2026/shapes/shape_8.png'),url('http://localhost/assets/images/pld2026/shapes/shape_9.png');
+    /* Titiknya memakai PERSEN dari tinggi hero, bukan piksel dari atas:
+       hero diawali pita foto yang tingginya sama dengan lebar kartu, jadi
+       angka piksel apa pun akan mendarat di dalam foto begitu lebar layar
+       berubah — dan di situ bentuknya tidak akan terlihat sama sekali karena
+       foto menutupinya. */
+    background-position:right -34px top 56%,left -38px top 68%,right -30px top 82%;
+    background-size:104px 104px,92px 92px,76px 76px;
+    opacity:.5;
+  }
+  /* Pita foto hero. Tingginya sengaja DISAMAKAN dengan lebarnya, karena
+     gambar dari panitia berbentuk 1:1 (4096x4096). Selama pitanya juga
+     persegi, background-size:cover memasang gambarnya persis pas — tidak ada
+     bagian yang terpotong dan tidak ada yang diperbesar.
+     Sebelumnya pita ini pipih (300px di kartu selebar 358-448px) sedangkan
+     gambarnya di-cover ke situ: di ponsel 16% bawahnya hilang, di desktop
+     sampai 33% — subjek yang ada di tengah foto ikut terpotong. Menaikkan
+     tingginya jadi 400px pun tidak memperbaiki apa pun; yang menentukan
+     adalah perbandingan sisi, bukan tingginya.
+     margin negatif menariknya menembus padding .hero supaya tepinya rata
+     dengan tepi kartu; sudut atasnya tetap bulat karena .hero memakai
+     overflow:hidden.
+     Gambarnya boleh lebih dari satu dan berganti sendiri, jadi tiap gambar
+     dapat satu <span> di dalam sini dan lapisan-lapisan itu bertukar
+     opacity. Mask-nya dipasang per lapisan, bukan di .hero-foto: mask hanya
+     bisa mengenai satu lapisan, dan mask di .hero-foto akan ikut menghapus
+     selubung ::after-nya juga.
+     Selubung putih dipasang di ::after, bukan di tiap gambar: dengan begitu
+     ia menutupi lapisan mana pun yang sedang tampil, termasuk saat dua
+     gambar sedang bersilang. */
+  .hero > .hero-foto{
+    position:relative;z-index:0;
+    margin:0 -16px;
+    aspect-ratio:1 / 1;
+    /* Pita ini bisa digeser kiri/kanan, jadi ia harus menerima sentuhan —
+       dulu pointer-events:none supaya ia benar-benar cuma hiasan.
+       touch-action:pan-y menyerahkan gulir vertikal ke peramban dan
+       menyisakan gerakan mendatar untuk skrip; tanpa itu, menggeser pita
+       ikut menyeret halaman. */
+    pointer-events:auto;touch-action:pan-y;cursor:grab;
+  }
+  .hero-foto:active{cursor:grabbing}
+  /* Rangka pemuat. Opacity-nya 0 di keadaan dasar, jadi kalau JavaScript mati
+     ia memang tidak pernah muncul dan gambar pertama langsung terlihat.
+     Skrip yang menyalakannya lewat kelas .memuat, lalu melepas kelas itu
+     begitu ada gambar yang benar-benar siap dipasang. */
+  .hero-foto::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(100deg, var(--fiber-100) 30%, #fff 50%, var(--fiber-100) 70%);
+    background-size:220% 100%;
+    opacity:0;transition:opacity .45s ease;
+  }
+  .hero-foto.memuat::before{
+    opacity:1;
+    animation:rangka-jalan 1.4s ease-in-out infinite;
+  }
+  @keyframes  rangka-jalan{
+    from{background-position:120% 0}
+    to{background-position:-20% 0}
+  }
+  .hero-foto span{
+    position:absolute;inset:0;display:block;opacity:0;
+    background-position:center center;background-size:cover;background-repeat:no-repeat;
+    transition:opacity 1.2s ease;
+    /* 10% terbawah sudah masuk pemudar, jadi sambungan ke gradien di bawah
+       pita tidak pernah terlihat sebagai patahan. Angkanya 90%, bukan 85%:
+       pada 85% sisa 15% terakhir masih terlalu terang tepat di tepinya. */
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 65%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 65%,transparent 100%);
+  }
+  /* .tampil dipasang dari server pada gambar pertama, bukan dari skrip.
+     Jadi pita hero sudah terlihat sejak paint pertama, dan tetap terlihat
+     kalau JavaScript mati atau diblokir. */
+  .hero-foto span.tampil{opacity:1}
+  .hero-foto::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,.28) 100%);
+  }
+  .hero > *{position:relative;z-index:1}
+  /* Logo MURI di sudut kanan atas hero. Diletakkan absolute supaya tidak
+     menggeser satu pun elemen yang sudah ada; z-index 2 agar tetap di atas
+     konten yang datang belakangan di DOM. */
+  .logo-muri{position:absolute;top:14px;right:14px;width:68px;height:auto;z-index:2;pointer-events:none}
+
+  /* nowrap: lencana ini harus tetap satu baris. Isinya ~250px sedangkan hero
+     cuma menyediakan 296px di layar 360px — jadi ia muat, tapi mepet, dan
+     tanpa nowrap ia patah jadi dua baris begitu ada sedikit saja perubahan
+     lebar atau font. Kalau padding-top hero dikecilkan sampai lencana ini
+     sebaris dengan .logo-muri (68px + 14px), pindahkan logonya atau siapkan
+     ruang di kanan — nowrap tidak akan menyusut sendiri. */
+  .lencana-muri{
+    align-self:flex-start;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+    background:rgba(255,255,255,.92);border-radius:999px;padding:6px 12px;
+    font-size:.65rem;font-weight:700;color:var(--fiber-800);
+    box-shadow:0 2px 8px rgba(107,74,43,.1);
+    /* Sejak pitanya jadi persegi, lencana ini dan seluruh isi hero di
+       bawahnya terdorong turun sejauh tinggi pita. Negatif di sini menarik
+       mereka kembali naik supaya sebagian menindih pitanya — seperti sebelum
+       pitanya berubah. Angka ini dihitung terhadap gap 14px milik .hero,
+       jadi tumpang tindih yang benar-benar terlihat adalah 44-14 = 30px:
+       seluruh tinggi lencananya sendiri, yang jatuh tepat di 10% terbawah
+       pita yang sudah masuk pemudar. */
+    margin-top:-44px;
+  }
+  /* Di bawah 340px lencana MURI selebar 264px tidak lagi muat di ruang 256px
+     milik hero (layar 320px), dan karena nowrap ia akan terpotong tepi kartu.
+     Dikecilkan seukuran ini ia kembali muat dengan sisa ~14px. */
+  @media (max-width:340px){
+    .lencana-muri{font-size:.6rem;padding:6px 10px}
+  }
+  /* Teks hero duduk di atas pink, bukan di atas krem seperti bagian halaman
+     yang lain. Warnanya karena itu digelapkan sendiri di sini: --purple-teks
+     dan --fiber-800 hanya dijamin kontras di atas krem, dan di atas pink
+     keduanya turun ke sekitar 4:1 — di bawah ambang 4,5:1 untuk teks kecil. */
+  .hero h1{font-size:1.72rem;font-weight:400;line-height:1.16;margin:0;color:#4A1533;letter-spacing:0}
+  .hero .slogan{font-size:1.05rem;font-weight:400;color:var(--purple-teks);margin:0;display:flex;align-items:center;gap:6px;line-height:1.35}
+  .hero .slogan .hati{color:var(--flag-hijau);font-size:1rem}
+  .hero .ringkas{font-size:.83rem;color:#40303A;line-height:1.65;margin:0}
+
+  /* Chip jadwal & lokasi */
+  .chip-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .chip{
+    background:rgba(255,255,255,.95);border-radius:13px;padding:11px;
+    display:flex;flex-direction:column;gap:3px;
+    box-shadow:0 2px 8px rgba(107,74,43,.08);
+  }
+  .chip .judul{font-size:.6rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--purple-teks)}
+  .chip .judul.hijau{color:var(--flag-hijau)}
+  .chip .isi{font-size:.8rem;font-weight:600;color:var(--dark)}
+  .chip .ket{font-size:.68rem;color:var(--muted);line-height:1.4}
+
+  /* Chip "Jadwal Acara" dibuat sedikit menonjol dari chip "Lokasi" — ini
+     informasi yang paling dicari pengunjung begitu halaman terbuka. */
+  .chip-jadwal{
+    background:linear-gradient(150deg,#fff 40%, rgba(92,47,143,.10) 100%);
+    border:1px solid rgba(92,47,143,.16);
+  }
+
+  /* Tanggal ditampilkan dua lapis: lencana kalender sebagai penarik mata,
+     lalu tanggal lengkapnya ditulis utuh — "Sabtu, 14 November 2026" — supaya
+     tidak ada pengunjung yang perlu menebak dari potongan. Keduanya memang
+     mengulang informasi yang sama; itu disengaja, bukan kelalaian. */
+  .isi-hariH{display:flex;align-items:center;gap:7px;margin-top:2px}
+  .isi-hariH .daun{
+    flex:0 0 auto;width:32px;border-radius:8px;overflow:hidden;
+    background:#fff;border:1px solid var(--fiber-100);
+    box-shadow:0 2px 6px rgba(107,74,43,.14);
+    text-align:center;line-height:1;
+  }
+  .isi-hariH .daun .bulan-singkat{
+    display:block;padding:3px 1px;
+    background:var(--flag-hijau);color:#fff;
+    font-size:.5rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  }
+  .isi-hariH .daun .angka{
+    display:block;padding:4px 0 5px;
+    font-size:1.05rem;font-weight:800;color:var(--purple-teks);letter-spacing:-.02em;
+  }
+  .isi-hariH .tanggal{font-size:.67rem;font-weight:700;color:var(--purple-teks);line-height:1.45}
+
+  /* Kotak status pendaftaran */
+  .status-box{
+    background:rgba(255,255,255,.95);border-radius:13px;padding:11px 12px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    box-shadow:0 2px 8px rgba(107,74,43,.08);
+  }
+  .status-box .kiri{display:flex;align-items:center;gap:10px;min-width:0}
+  .status-box .ikon{
+    width:34px;height:34px;border-radius:50%;flex:0 0 auto;
+    background:var(--accent);display:flex;align-items:center;justify-content:center;
+    font-size:1rem;position:relative;
+  }
+  .status-box .ikon::after{
+    content:"";position:absolute;top:0;right:0;width:9px;height:9px;
+    border-radius:50%;background:var(--flag-merah);
+  }
+  .status-box .label{font-size:.63rem;color:var(--muted);display:block}
+  .status-box .nilai{font-size:.78rem;font-weight:700;display:block;line-height:1.3}
+  .status-box .tautan{
+    font-size:.7rem;font-weight:700;color:var(--purple-teks);
+    text-decoration:none;white-space:nowrap;flex:0 0 auto;
+  }
+
+  /* ---------------------------------------------------------------
+     KARTU UMUM
+     --------------------------------------------------------------- */
+  .blok{margin:14px 16px 0;padding:16px;border-radius:var(--radius);
+    background:#fff;box-shadow:var(--shadow-kartu);
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .blok.putih{background:#fff;border:2px solid var(--fiber-100)}
+  /* ---------------------------------------------------------------
+     WARNA PER BAGIAN
+     ---------------------------------------------------------------
+     Panduan §5.1: "setiap kotak bisa memiliki warna background yang
+     berbeda-beda". Itu yang membuat halaman ini terbaca sebagai susunan
+     blok warna, bukan tumpukan kartu putih yang seragam.
+
+     Warnanya ditulis sebagai TINT (campuran warna palet dengan putih),
+     bukan warna palet mentahnya: kotak-kotak ini memuat paragraf, dan
+     mis. #D4FF7D penuh akan membuat teks di atasnya tidak terbaca.
+     Tint-nya diambil dari palet yang sama dengan bentuk hiasannya, jadi
+     kotak dan hiasannya selalu senada.
+
+     Kelasnya dipasang di markup (hias-coral, hias-biru, ...), bukan lewat
+     :nth-of-type: urutan section di halaman ini pernah berubah, dan
+     selektor urutan akan diam-diam menukar semua warnanya kalau itu
+     terjadi lagi. */
+  .blok.hias-coral{background:#FFF1EF;border:2px solid #F7CFCA}
+  .blok.hias-biru{background:#EBF8FE;border:2px solid #C2E7FA}
+  .blok.hias-kuning{background:#FFFAE0;border:2px solid #F0E4A0}
+  .blok.hias-limau{background:#F4FBE6;border:2px solid #D6EEAA}
+  .blok.hias-ungu{background:#F6F1FE;border:2px solid #DCCEF8}
+  .blok.hias-pink{background:#FFF1F6;border:2px solid #F9CFDF}
+
+  /* Hiasan per bagian. Bentuknya dari panduan §4, dipilih menurut saran
+     pemakaiannya di tabel: matahari untuk penarik perhatian, awan untuk
+     latar teks, pita untuk sudut halaman, dan seterusnya. Ditaruh di dua
+     sudut berlawanan supaya komposisinya diagonal, bukan menumpuk di satu
+     sisi. */
+  .blok.hias-coral::before{
+    background-image:url('http://localhost/assets/images/pld2026/shapes/shape_4.png'),url('http://localhost/assets/images/pld2026/shapes/shape_2.png');
+    background-position:right -34px top -30px,left -38px bottom -34px;
+    background-size:110px 110px,92px 92px;opacity:.4;
+  }
+  .blok.hias-biru::before{
+    background-image:url('http://localhost/assets/images/pld2026/shapes/shape_3.png'),url('http://localhost/assets/images/pld2026/shapes/shape_5.png');
+    background-position:right -40px top -36px,left -44px bottom -40px;
+    background-size:128px 128px,120px 120px;opacity:.4;
+  }
+  .blok.hias-kuning::before{
+    background-image:url('http://localhost/assets/images/pld2026/shapes/shape_1.png'),url('http://localhost/assets/images/pld2026/shapes/shape_7.png');
+    background-position:right -30px top -26px,left -32px bottom -30px;
+    background-size:96px 96px,84px 84px;opacity:.42;
+  }
+  .blok.hias-limau::before{
+    background-image:url('http://localhost/assets/images/pld2026/shapes/shape_6.png'),url('http://localhost/assets/images/pld2026/shapes/shape_9.png');
+    background-position:right -38px top -32px,right -40px bottom -44px;
+    background-size:112px 112px,104px 104px;opacity:.42;
+  }
+  .blok.hias-ungu::before{
+    background-image:url('http://localhost/assets/images/pld2026/shapes/shape_2.png'),url('http://localhost/assets/images/pld2026/shapes/shape_8.png');
+    background-position:right -34px top -30px,left -38px bottom -36px;
+    background-size:100px 100px,96px 96px;opacity:.38;
+  }
+  .blok.hias-pink::before{
+    background-image:url('http://localhost/assets/images/pld2026/shapes/shape_8.png'),url('http://localhost/assets/images/pld2026/shapes/shape_1.png');
+    background-position:right -36px top -32px,left -34px bottom -32px;
+    background-size:104px 104px,88px 88px;opacity:.42;
+  }
+
+  .blok h2{font-size:1.08rem;font-weight:400;margin:0;color:var(--purple-teks);line-height:1.3}
+  .blok p{margin:0;font-size:.82rem;color:var(--fiber-800);line-height:1.7}
+  .blok .tanda{
+    font-size:.6rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--purple-teks);
+  }
+  .blok .tanda.hijau{color:var(--flag-hijau)}
+  .blok .tanda.kuning{color:var(--fiber-600)}
+
+  /* Lencana di dalam kartu */
+  .lencana{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:5px 11px;border-radius:999px;font-size:.63rem;font-weight:700;
+    background:var(--fiber-100);color:var(--fiber-800);
+  }
+  .lencana.ungu{background:rgba(201,174,247,.55);color:var(--pld-ungu-tua)}
+  .lencana.hijau{background:rgba(0,122,61,.12);color:var(--flag-hijau)}
+  .lencana.kuning{background:var(--accent);color:var(--accent-teks)}
+
+  /* Tiga sorotan mikro */
+  /* Tiga kartu sorotan — tiap kartu dapat warna paletnya sendiri, jadi
+     ketiganya terbaca sebagai tiga hal yang berbeda dan bukan satu deret
+     abu-abu. */
+  .sorotan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:2px}
+  .sorotan div{
+    background:#fff;border-radius:16px;padding:11px 7px;text-align:center;
+    border:2px solid var(--dark);box-shadow:0 3px 0 rgba(46,43,33,.14);
+  }
+  .sorotan div:nth-child(1){background:var(--pld-kuning)}
+  .sorotan div:nth-child(2){background:var(--pld-hijau-muda)}
+  .sorotan div:nth-child(3){background:var(--pld-pink)}
+  .sorotan .angka{font-size:.9rem;font-weight:400;display:block;margin-top:5px;color:var(--dark);font-family:var(--font-judul)}
+  .sorotan .ket{font-size:.62rem;color:#4C4735;line-height:1.35;display:block}
+  .sorotan .em{font-size:1.15rem}
+
+  /* ---------------------------------------------------------------
+     VIDEO TUTORIAL
+     --------------------------------------------------------------- */
+  .video-kotak{border-radius:14px;overflow:hidden;background:#000;box-shadow:var(--shadow-kartu)}
+  /* Rasio 16:9 dijaga lewat padding, bukan aspect-ratio: sebagian peramban di
+     ponsel Android lama belum mengenal aspect-ratio, dan tanpa ini videonya
+     tampil setinggi nol. */
+  .video-sampul,
+  .video-bingkai{position:relative;display:block;height:0;padding-top:56.25%}
+  .video-sampul{background:var(--fiber-200)}
+  .video-sampul img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+  .video-bingkai iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+  .video-tombol{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:54px;height:54px;border-radius:50%;
+    background:rgba(0,0,0,.6);box-shadow:0 4px 18px rgba(0,0,0,.4);
+  }
+  .video-tombol::after{
+    content:"";position:absolute;top:50%;left:50%;
+    transform:translate(-35%,-50%);
+    border-style:solid;border-width:10px 0 10px 16px;
+    border-color:transparent transparent transparent #fff;
+  }
+  .video-sampul:active .video-tombol{transform:translate(-50%,-50%) scale(.94)}
+
+  /* ---------------------------------------------------------------
+     PENDAFTARAN
+     --------------------------------------------------------------- */
+  .tab-kategori{display:flex;padding:4px;background:var(--fiber-100);border-radius:999px;border:2px solid var(--fiber-200)}
+  .tab-kategori button{
+    flex:1;padding:9px 8px;border:none;border-radius:999px;cursor:pointer;
+    background:transparent;color:var(--muted);font-family:inherit;
+    font-size:.74rem;font-weight:600;transition:background .15s,color .15s;
+  }
+  .tab-kategori button.aktif{background:var(--pld-ungu);color:var(--pld-ungu-tua);font-weight:700}
+
+  .kartu-harga{
+    border-radius:18px;padding:15px;
+    background:#fff;border:2px solid var(--dark);
+    display:flex;flex-direction:column;gap:11px;
+  }
+  /* Harga dan lencana berdampingan selama ruangnya cukup, dan itu memang
+     selalu cukup mulai lebar ~430px. Di ponsel ruangnya cuma ~264px sementara
+     keduanya butuh ~326px, jadi tanpa flex-wrap keduanya saling menekan:
+     "/ peserta" patah ke baris kedua dan "Sudah termasuk kit" jadi tiga baris.
+     Dilipat, bukan dikecilkan fontnya — mengecilkan sampai muat satu baris
+     berarti harga turun ke bawah 1.2rem. */
+  .kartu-harga .atas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px}
+  .kartu-harga .label{font-size:.68rem;font-weight:700;color:var(--purple-teks)}
+  /* nowrap: "Rp 15.000 / peserta" satu baris. Setelah dilipat, ruangnya
+     ~264px sedangkan teksnya cuma ~183px, jadi tidak akan meluap. */
+  /* Dikecilkan dari 1.7rem, walaupun Mrs Beasley terlihat lebih kecil pada
+     angka yang sama: goresannya jauh lebih tebal daripada Poppins, jadi
+     1.6rem di sini terbaca sebesar — bahkan lebih besar dari — 1.7rem yang
+     lama. Angka ini masih nowrap, dan ruangnya cuma ~224px di layar 320px. */
+  .kartu-harga .nominal{font-size:1.6rem;font-weight:400;color:var(--dark);line-height:1.15;letter-spacing:0;white-space:nowrap;font-family:var(--font-judul)}
+  .kartu-harga .nominal small{font-size:.75rem;font-weight:500;color:var(--muted);letter-spacing:0}
+  /* Lencana di kartu harga: "✓ Sudah termasuk kit" ~134px, muat di barisnya
+     sendiri maupun berdampingan dengan harga di layar lebar. */
+  .kartu-harga .lencana{white-space:nowrap}
+
+  /* ---------------------------------------------------------------
+     FASILITAS — tiga kartu bergambar, bukan lagi tiga baris teks.
+     Kartunya cuma sampul: keterangan panjang tiap isi pindah ke galeri
+     di modal, dan gambarnya dibuka penuh di sana.
+     --------------------------------------------------------------- */
+  .fasilitas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:3px}
+  .fasilitas-kartu{
+    display:flex;flex-direction:column;padding:0;cursor:pointer;
+    text-align:center;font-family:inherit;
+    background:#fff;border:2px solid var(--dark);border-radius:14px;
+    overflow:hidden;
+  }
+  .fasilitas-kartu:active{transform:scale(.97)}
+  /* Kartu kini <div role="button">, jadi garis fokusnya diatur sendiri —
+     <button> dulu memberikannya gratis. Hanya muncul untuk navigasi papan
+     tik, tidak saat kartu ditepuk dengan jari. */
+  .fasilitas-kartu:focus-visible{outline:3px solid var(--purple-2);outline-offset:2px}
+  /* ---------------------------------------------------------------
+     KOTAK GAMBAR — kenapa kartunya <div role="button">, bukan <button>.
+
+     Versi lamanya memakai height:0 + padding-top:100% dengan <img> yang
+     position:absolute. Itu gagal di Safari pada iPhone XR dan 11 (iOS
+     lama): ketiga gambar kartu tidak muncul, sementara gambar yang sama
+     TAMPIL di modal. Pembedanya bukan CSS-nya — keduanya memakai teknik
+     yang sama — melainkan leluhurnya: kartu ini sebuah <button>, modal
+     bukan.
+
+     Di dalam <button>, WebKit tidak mem-blockify elemen replaced yang
+     position:absolute (WebKit bug 120465). Di Chrome/Firefox,
+     position:absolute membuat <img> dihitung display:block; di WebKit
+     yang belum diperbaiki, ia tetap display:inline sehingga
+     width/height:100% tidak punya containing block pasti — gambarnya
+     kolaps jadi nol lalu dipotong overflow:hidden milik button. Tidak
+     ada ikon gambar rusak, cuma kotak abu-abu.
+
+     Saya sempat mencoba melepas position:absolute-nya sekaligus:
+     .bingkai diberi tinggi lewat aspect-ratio:1/1 dan <img> kembali ke
+     aliran normal. Itu DIBATALKAN — hasil pengukuran menunjukkan
+     .bingkai kartu ketiga ("No Pendaftaran QR…", namanya tiga baris)
+     membengkak jadi 86,66x117,45, rasio 1,3554, bukan persegi. Di
+     halaman lama ketiganya persis 90,66x90,66. aspect-ratio pada item
+     flex berlawanan arah ini tidak memberi tinggi yang sama dengan
+     padding-top, jadi jalur itu menggeser layout — persis yang tidak
+     boleh terjadi. padding-top dipertahankan apa adanya.
+
+     picture{display:contents} wajib: <picture> bawaannya inline, dan
+     kita tidak ingin ia jadi kotak perantara antara .bingkai dan <img>.
+     display:contents membuat <img> seolah anak langsung .bingkai. */
+  .fasilitas-kartu .bingkai{
+    position:relative;display:block;height:0;padding-top:100%;
+    background:var(--fiber-100);
+  }
+  /* Bawaan: gambar dipasang utuh dengan jarak di dalam bingkainya. Ini yang
+     aman untuk gambar apa pun yang ditambahkan kemudian — memotong tepi
+     sebuah foto isi kit bisa menyembunyikan barang yang justru sedang
+     dijelaskan. Kit makrame yang fotonya persegi dan memang pas memakai
+     kelas .penuh di bawah.
+
+     padding-nya bekerja karena *{box-sizing:border-box} di layout: kotak
+     isinya yang menyusut, jadi object-fit memasang gambarnya di dalam
+     padding itu, bukan di bawahnya. */
+  .fasilitas-kartu .bingkai img{
+    display:block;
+    position:absolute;top:0;left:0;width:100%;height:100%;
+    object-fit:contain;padding:8px;
+  }
+  .bingkai picture,.galeri-bingkai picture{display:contents}
+  .fasilitas-kartu.penuh .bingkai img{object-fit:cover;padding:0}
+  /* Nama di bawah gambar. Tinggi kartunya sendiri yang menyamakan ketiganya
+     (grid meregangkan sel), jadi "Kit Makrame" yang satu baris dan "No
+     Pendaftaran QR Barcode Presensi" yang tiga baris tetap punya alas rata. */
+  .fasilitas-kartu .nama{
+    display:block;padding:7px 5px 9px;
+    font-size:.63rem;font-weight:700;line-height:1.3;color:var(--dark);
+  }
+
+  /* ---------------------------------------------------------------
+     GALERI ISI KIT — dipakai di dalam modal #modal-fasilitas.
+     --------------------------------------------------------------- */
+  .galeri-jendela{overflow:hidden;border-radius:12px;background:#fff}
+  .galeri-trek{display:flex;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+  /* Lebar tiap slide dipatok 100% jendela lewat flex, jadi geserannya cukup
+     translateX(-100% × indeks) — tidak ada piksel yang dihitung, sehingga
+     tidak meleset saat lebar layar berubah (mis. ponsel diputar). */
+  .galeri-slide{flex:0 0 100%;min-width:100%}
+  .galeri-bingkai{
+    position:relative;display:block;height:0;padding-top:75%;
+    background:var(--fiber-100);
+  }
+  /* contain, bukan cover: isi kit difoto apa adanya, dan memotong tepinya
+     bisa menyembunyikan barang yang justru sedang dijelaskan. Di sini
+     ukurannya sudah besar, jadi yang tanpa .penuh — snack dan QR — cukup
+     diberi jarak lebih lega daripada di kartu. */
+  .galeri-bingkai img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}
+  .galeri-bingkai.padu img{padding:16px}
+  .galeri-slide h3{margin:12px 14px 0;font-size:.86rem;font-weight:800;color:var(--purple-teks);line-height:1.35}
+  .galeri-slide p{margin:5px 14px 14px;font-size:.78rem;line-height:1.6;color:var(--fiber-800)}
+  @media (prefers-reduced-motion:reduce){.galeri-trek{transition:none}}
+
+  .galeri-kaki{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+  .galeri-panah{
+    width:38px;height:38px;flex:0 0 auto;padding:0;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    background:#fff;border:1px solid var(--fiber-100);border-radius:11px;
+    color:var(--fiber-800);
+  }
+  .galeri-panah:hover{background:var(--fiber-100)}
+  .galeri-panah svg{width:16px;height:16px;display:block}
+  .galeri-tengah{display:flex;align-items:center;gap:9px}
+  .galeri-titik{display:flex;align-items:center;gap:5px}
+  .galeri-titik-butir{
+    width:6px;height:6px;border-radius:50%;background:var(--fiber-200);
+    transition:background .2s,transform .2s;
+  }
+  .galeri-titik-butir.aktif{background:var(--purple-2);transform:scale(1.35)}
+  .galeri-hitung{font-size:.7rem;font-weight:700;color:var(--muted)}
+
+  .catatan-kit{
+    background:rgba(255,255,255,.9);border-radius:14px;padding:10px 11px;
+    display:flex;align-items:flex-start;gap:8px;
+    border:2px solid var(--dark);
+    font-size:.74rem;color:var(--fiber-800);line-height:1.55;
+  }
+
+  /* Ajakan donasi — dua tawaran, masing-masing jadi kartu putihnya sendiri di
+     dalam satu kotak berwarna. Ditumpuk, bukan dijajarkan: di lebar ponsel
+     area ini cuma ~296px, dan dua judul sepanjang ini yang berdampingan akan
+     terpotong jadi tiga baris tiap kartunya. */
+  .ajakan-donasi{
+    border-radius:18px;padding:12px;
+    background:rgba(201,174,247,.4);
+    display:flex;flex-direction:column;gap:9px;
+  }
+  .ajakan-donasi .tawaran{
+    display:flex;align-items:flex-start;gap:9px;
+    background:#fff;border-radius:14px;padding:10px 11px;
+    border:2px solid var(--dark);
+  }
+  .ajakan-donasi .em{font-size:1.2rem;line-height:1;margin-top:1px}
+  /* Bendera digambar sebagai SVG, bukan emoji 🇵🇸 — Windows tidak punya glyph
+     untuk emoji bendera negara dan menampilkannya sebagai huruf "PS". */
+  .ajakan-donasi .bendera-palestina{
+    display:block;width:22px;height:15px;border-radius:2px;
+    box-shadow:0 0 0 1px rgba(0,0,0,.12);
+  }
+  /* Kotak infaq: koin masuk ke celah di tutupnya. Sama seperti bendera, ini
+     SVG — bukan emoji — supaya bentuknya pasti sama di semua perangkat. */
+  .ajakan-donasi .kotak-infaq{display:block;width:20px;height:20px}
+  .ajakan-donasi .judul{font-size:.78rem;font-weight:700;display:block;color:var(--dark);line-height:1.4}
+  /* Daftar pilihan donasi. Ditulis <ul> sungguhan, bukan <ul> di dalam <p> —
+     peramban menutup <p> lebih dulu, dan daftarnya lompat keluar dari kartu. */
+  .ajakan-donasi .ket{
+    margin:4px 0 0;padding:0;list-style:none;
+    font-size:.71rem;color:var(--fiber-800);line-height:1.55;
+  }
+  .ajakan-donasi .ket li{position:relative;padding-left:11px}
+  .ajakan-donasi .ket li + li{margin-top:2px}
+  .ajakan-donasi .ket li::before{
+    content:"";position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;
+    background:var(--flag-hijau);
+  }
+
+  /* Chip nominal donasi */
+  .donasi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .donasi-grid button{
+    padding:9px 4px;border-radius:11px;border:1px solid transparent;cursor:pointer;
+    background:var(--fiber-100);color:var(--fiber-800);
+    font-family:inherit;font-size:.7rem;font-weight:600;transition:background .15s;
+  }
+  .donasi-grid button.aktif{background:var(--accent);color:var(--accent-teks);font-weight:700;border-color:var(--accent)}
+  .ringkas-donasi{font-size:.73rem;font-weight:700;color:var(--purple-teks);text-align:right}
+
+  /* Tombol utama */
+  /* Tombol ajakan memakai hijau limau dari palet, bukan gradien ungu->kuning
+     seperti sebelumnya: panduan §5.5 meminta warna SOLID dari palet, dan
+     limau adalah satu-satunya warna palet yang kontrasnya lolos ambang 4,5:1
+     untuk teks sekecil ini ketika dipasangkan dengan teks gelap.
+     (Coral #E35555 dengan teks putih hanya 3,6:1, dan biru #11ADF0 dengan
+     teks putih 2,7:1 — keduanya gagal AA untuk teks 15px, jadi keduanya
+     tidak dipakai di sini walau lebih "pop".) */
+  .btn-utama{
+    position:relative;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;min-height:50px;padding:14px 20px;border:2px solid var(--dark);border-radius:999px;
+    background:var(--pld-limau);
+    color:#22400A;font-family:var(--font-teks);font-size:.95rem;font-weight:800;
+    text-decoration:none;cursor:pointer;
+    box-shadow:0 5px 0 rgba(46,43,33,.22);
+    transition:transform .12s, box-shadow .12s;
+    animation:denyut-glow 1.6s ease-in-out infinite;
+  }
+  .btn-utama:active{transform:translateY(2px);box-shadow:0 3px 0 rgba(46,43,33,.22)}
+  .btn-utama:hover{filter:brightness(1.04)}
+
+  /* Denyut CTA: cincin yang melebar lalu memudar, plus tombolnya sendiri
+     berdenyut terang sekali per siklus — supaya tombol ini yang pertama
+     ditangkap mata, tanpa mengedip tajam.
+     Kenapa denyut dan bukan kedip mati-nyala: kedip keras di atas 3 kali per
+     detik berbahaya bagi penderita epilepsi fotosensitif (WCAG 2.3.1), dan
+     tombol yang redup separuh waktu justru terbaca sebagai tombol nonaktif.
+     Siklus 1,6 detik = 0,6 denyut/detik, jauh di bawah batas itu — dan tetap
+     terasa "kedap-kedip" karena warnanya berubah, bukan hanya ukurannya.
+     Ditaruh di ::after, bukan di .btn-utama langsung, supaya :hover dan
+     :active di atas tetap berfungsi — animasi menang atas deklarasi biasa,
+     jadi kalau box-shadow-nya ikut dianimasikan, umpan balik hover hilang. */
+  .btn-utama::after{
+    content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    animation:denyut-cta 1.6s ease-out infinite;
+  }
+  @keyframes  denyut-cta{
+    0%{box-shadow:0 0 0 0 rgba(157,217,26,.8);opacity:1}
+    70%{box-shadow:0 0 0 16px rgba(157,217,26,0);opacity:1}
+    100%{box-shadow:0 0 0 0 rgba(157,217,26,0);opacity:0}
+  }
+  @keyframes  denyut-glow{
+    0%,100%{filter:brightness(1)}
+    50%{filter:brightness(1.18)}
+  }
+  /* Gerakan berulang bisa memicu migrain atau gangguan vestibular, jadi
+     pengguna yang memintanya diredam mendapat tombol yang tenang. */
+  @media (prefers-reduced-motion:reduce){
+    .btn-utama,.btn-utama::after{animation:none}
+    /* Pita hero berhenti berganti: transisinya dimatikan di sini, dan
+       skripnya sendiri tidak pernah mulai kalau media query ini aktif. */
+    .hero-foto span{transition:none}
+    /* Rangka tetap tampil selama menunggu — ia justru penanda bahwa ada yang
+       sedang dimuat — tapi kilaunya tidak berjalan. */
+    .hero-foto.memuat::before{animation:none}
+  }
+
+  .jaminan{
+    display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+    font-size:.64rem;color:var(--muted);
+  }
+  .jaminan span{display:inline-flex;align-items:center;gap:4px}
+
+  /* ---------------------------------------------------------------
+     STATISTIK
+     --------------------------------------------------------------- */
+  /* Section ini dulu menyajikan tiga angka lewat enam blok: dua kartu,
+     satu bungkus progres, satu catatan, dan dua kartu alokasi. Semuanya
+     terbuka sekaligus, padahal yang benar-benar dicari pengunjung cuma
+     satu: seberapa jauh acaranya sudah jalan.
+     Sekarang dipadatkan jadi satu strip, dan hanya bagian yang dibaca
+     sekali yang dilipat.
+     Pembagiannya mengikuti pertanyaan pengunjung, bukan jenis datanya:
+       * "sejauh mana?"      -> .deret + progres, SELALU terbuka
+       * "bisa dipercaya?"   -> .sumber, menempel di bawah angkanya.
+         Dipisah sedikit saja dari angkanya, tafsirnya berubah: angka yang
+         tidak bergerak jadi terbaca "acara sepi", bukan "pembayaran belum
+         diverifikasi". Karena itu ia tidak ikut dilipat.
+       * "uangnya ke mana?"  -> accordion .acc-alokasi, boleh menunggu.
+         Nama kedua kategori sudah terbaca di kartu pendaftaran di atas,
+         jadi yang disembunyikan di situ cuma kalimat uraiannya. */
+  .stat-strip{
+    background:#fff;border-radius:13px;padding:12px;
+    box-shadow:0 2px 8px rgba(107,74,43,.07);
+    display:flex;flex-direction:column;gap:9px;
+  }
+  .stat-strip .deret{display:flex;align-items:flex-start;gap:10px}
+  /* min-width:0 + flex:1 1 0: ketiga sel sama lebar, dan nominal panjang
+     ("Rp 100.000.000") dipatahkan di spasi setelah "Rp" alih-alih meluber
+     keluar kartu. Deretnya cukup dua sel kalau target belum ditetapkan. */
+  .stat-strip .butir{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .stat-strip .butir + .butir{border-left:1px solid var(--fiber-100);padding-left:10px}
+  .stat-strip .nilai{font-size:.9rem;font-weight:800;color:var(--dark);line-height:1.2}
+  .stat-strip .label{font-size:.62rem;color:var(--muted);line-height:1.35}
+  .stat-strip .sumber{
+    font-size:.62rem;color:var(--flag-hijau);font-weight:700;line-height:1.45;
+    display:inline-flex;align-items:flex-start;gap:5px;
+  }
+  .stat-strip .sumber::before{content:'✓';flex:0 0 auto}
+  /* Di layar 320px tiap sel cuma dapat ~70px, dan "Rp 75.000" butuh ~72px —
+     "Rp" jatuh sendirian ke baris kedua sementara dua sel lain masih lega.
+     Fontnya dikecilkan dan jaraknya dirapatkan supaya nominalnya tetap utuh
+     dalam satu baris; label di bawahnya boleh tetap patah dua baris. */
+  @media (max-width:360px){
+    .stat-strip .deret{gap:8px}
+    .stat-strip .butir + .butir{padding-left:8px}
+    .stat-strip .nilai{font-size:.8rem}
+  }
+
+  .progres-latar{height:9px;border-radius:999px;background:var(--fiber-100);overflow:hidden}
+  .progres-isi{height:100%;border-radius:999px;background:linear-gradient(90deg, var(--flag-hijau), var(--accent), var(--purple-2))}
+
+  /* Statistik kosong: kartunya dipertahankan supaya irama visual section ini
+     tidak runtuh, tapi isinya diturunkan jadi teks redup — bukan lagi
+     pengumuman setebal dan sepenuh perhatian kartu angka di atasnya.
+     Selektor .blok di depan perlu: `.blok p` specificity-nya lebih tinggi
+     (0,1,1) daripada `.stat-kosong` sendirian (0,1,0), jadi tanpa itu
+     ukuran dan warnanya kalah. */
+  .blok .stat-kosong{
+    background:#fff;border-radius:13px;padding:12px;
+    box-shadow:0 2px 8px rgba(107,74,43,.07);
+    font-size:.72rem;color:var(--muted);line-height:1.6;
+  }
+
+  /* Accordion alokasi. Summary-nya berbentuk pertanyaan, bukan judul:
+     pengunjung yang memilih tidak membukanya tetap tahu isinya apa —
+     itu bedanya accordion yang menyembunyikan panjang dari yang
+     menyembunyikan informasi.
+     Polanya sama dengan .acc-alur di bawah, termasuk alasan chevron 2px. */
+  .acc-alokasi{background:#fff;border-radius:13px;box-shadow:0 2px 8px rgba(107,74,43,.07)}
+  .acc-alokasi > summary{
+    list-style:none;cursor:pointer;user-select:none;
+    padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:.78rem;font-weight:700;color:var(--dark);
+  }
+  .acc-alokasi > summary::-webkit-details-marker{display:none}
+  .acc-alokasi > summary .panah{
+    width:9px;height:9px;flex:0 0 auto;margin-right:4px;
+    border-right:2px solid var(--fiber-600);border-bottom:2px solid var(--fiber-600);
+    transform:rotate(45deg);transition:transform .2s ease;
+  }
+  .acc-alokasi[open] > summary .panah{transform:rotate(-135deg)}
+  .acc-alokasi > .isi{padding:0 12px 12px;display:flex;flex-direction:column;gap:10px}
+
+  /* Kartu putihnya sudah dipikul .acc-alokasi, jadi .alokasi di sini cuma
+     baris isi — tidak lagi punya background dan shadow sendiri. */
+  .alokasi{display:flex;align-items:flex-start;gap:11px}
+  .alokasi .ikon{
+    width:38px;height:38px;border-radius:50%;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;font-size:1rem;
+  }
+  .alokasi .ikon.merah{background:rgba(228,49,43,.12)}
+  .alokasi .ikon.ungu{background:rgba(243,166,255,.45)}
+  .alokasi .judul{font-size:.78rem;font-weight:700;display:block;color:var(--dark)}
+  .alokasi p{font-size:.72rem;color:var(--fiber-800);line-height:1.6;margin:4px 0 0}
+
+  /* ---------------------------------------------------------------
+     ALUR
+     --------------------------------------------------------------- */
+  .alur{position:relative;display:flex;flex-direction:column;gap:14px}
+  .alur::before{
+    content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;
+    background:var(--fiber-100);
+  }
+  /* Namanya .tahap, bukan .langkah: layout sudah memakai .langkah untuk kartu
+     stepper-nya, dan aturan itu dimuat di halaman ini juga. */
+  .alur .tahap{position:relative;display:flex;align-items:flex-start;gap:11px}
+  .alur .nomor{
+    width:32px;height:32px;border-radius:50%;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.8rem;font-weight:800;position:relative;z-index:1;
+  }
+  .alur .nomor.satu{background:var(--purple-2);color:#3d0a63}
+  .alur .nomor.dua{background:var(--accent);color:var(--accent-teks)}
+  .alur .nomor.tiga{background:var(--flag-hijau);color:#fff}
+  .alur .isi{background:#fff;border-radius:13px;padding:12px;flex:1;
+    box-shadow:0 2px 8px rgba(107,74,43,.07)}
+  .alur .isi .judul{font-size:.78rem;font-weight:700;display:block;color:var(--dark)}
+  .alur .isi p{font-size:.73rem;color:var(--fiber-800);line-height:1.65;margin:5px 0 0}
+  .alur .isi p.rincian{display:flex;align-items:flex-start;gap:7px;margin-top:6px}
+  .alur .isi p.rincian i{width:6px;height:6px;border-radius:50%;display:block;margin-top:6px;flex:0 0 auto}
+
+  /* Alur sebagai accordion. `display:block` dipasang eksplisit karena .blok
+     membawa `display:flex` — dan flex pada <details> membuat perlakuan
+     peramban atas <summary> tidak seragam. `.acc-isi` yang memikul padding,
+     BUKAN `.alur`: `.alur::before` (garis penghubung) diposisikan `left:15px`
+     terhadap padding box .alur, jadi menambah padding di sana akan menggeser
+     lingkaran nomor tanpa menggeser garisnya. */
+  .acc-alur{display:block;padding:0}
+  .acc-alur > summary{
+    list-style:none;cursor:pointer;user-select:none;
+    padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .acc-alur > summary::-webkit-details-marker{display:none}
+  .acc-alur > summary .kepala{min-width:0}
+  /* 2px, bukan 1.5px seperti accordion di halaman pembayaran: pada layar
+     ber-DPR 1 tepi 1.5px dibulatkan ke bawah jadi 1px, dan chevron 9px
+     setipis itu praktis tidak terlihat di ponsel. */
+  .acc-alur > summary .panah{
+    width:9px;height:9px;flex:0 0 auto;margin-right:4px;
+    border-right:2px solid var(--fiber-600);border-bottom:2px solid var(--fiber-600);
+    transform:rotate(45deg);transition:transform .2s ease;
+  }
+  .acc-alur[open] > summary .panah{transform:rotate(-135deg)}
+  .acc-alur > .acc-isi{padding:0 16px 16px}
+
+  /* ---------------------------------------------------------------  
+     MAKNA WARNA — pengganti galeri foto
+     --------------------------------------------------------------- */
+  .swatch-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .swatch{
+    background:#fff;border-radius:13px;overflow:hidden;
+    box-shadow:0 2px 8px rgba(107,74,43,.07);
+  }
+  .swatch .warna{height:56px}
+  .swatch .warna.hijau{background:linear-gradient(135deg,#0a9e51,var(--flag-hijau))}
+  .swatch .warna.merah{background:linear-gradient(135deg,#f2564f,var(--flag-merah))}
+  .swatch .warna.hitam{background:linear-gradient(135deg,#3a3a3a,var(--flag-hitam))}
+  .swatch .warna.putih{background:linear-gradient(135deg,#fff,var(--fiber-100));border-bottom:1px solid var(--fiber-100)}
+  .swatch .ket{padding:10px;font-size:.68rem;line-height:1.55;color:var(--fiber-800)}
+  .swatch .ket strong{display:block;font-size:.73rem;color:var(--dark);margin-bottom:2px}
+
+  /* Gaya .faq-item tidak ada di sini: daftar FAQ sekarang tinggal di modal
+     milik layout, jadi aturannya ikut pindah ke sana. */
+
+  /* ---------------------------------------------------------------
+     FOOTER
+     ---------------------------------------------------------------
+     Susunannya mengikuti footer Palestine Day 2025
+     (resources/views/index.blade.php → .footer-gabung): satu bidang warna
+     POLOS tanpa gradien maupun tekstur, logo di kiri, blok "Alamat" dan
+     "Kontak" rata kiri di kanannya. Di 2025 bidang itu cyan #7DEEFF; di sini
+     warnanya diganti ungu muda supaya tetap satu keluarga dengan modul 2026,
+     tapi bentuknya — polos, mendatar, teks rata kiri — tidak diubah.
+
+     Tekstur makrame bg_footer.png SENGAJA tidak dipakai lagi di sini. Di
+     halaman 2025 gambar itu milik .hero-gabung (blok kolaborasi), bukan
+     footer-nya; menumpuknya di footer justru membuat teks alamat susah dibaca
+     di layar HP. */
+  footer{
+    margin:22px 16px 0;padding:18px 16px;border-radius:var(--radius);
+    background:#ddbafd;color:#3b1a5e;
+  }
+  .footer-isi{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+
+  /* Logo apa adanya di atas bidang ungu — TIDAK di-invert dan tidak diberi
+     lempeng putih. logo_all.png berisi lima logo berwarna di atas latar
+     putih, jadi filter apa pun justru menghapus logonya. */
+  .footer-logo{flex:0 0 auto;width:200px;max-width:100%;line-height:0}
+  .footer-logo img{width:100%;height:auto;display:block;border-radius:50px}
+
+  /* flex-basis 170px membuat kolom ini turun ke bawah logo begitu layar
+     terlalu sempit untuk memuat keduanya berdampingan. Di 2025 keduanya
+     dipaksa selalu berdampingan, dan di layar kecil teksnya terpotong. */
+  .footer-kanan{flex:1 1 170px;min-width:0;text-align:left}
+  .footer-kanan h4{font-size:.8rem;font-weight:700;margin:0 0 3px;color:#3b1a5e}
+  .footer-kanan p{margin:0 0 10px;font-size:.74rem;line-height:1.6;color:rgba(59,26,94,.9)}
+  .footer-kanan p:last-child{margin-bottom:0}
+  /* Tautan tampil seperti teks biasa, hanya digarisbawahi — persis
+     .contact-link di footer 2025. */
+  .footer-kanan a{color:inherit;text-decoration:underline}
+
+  .footer-bawah{
+    margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(59,26,94,.18);
+    font-size:.65rem;line-height:1.6;color:rgba(59,26,94,.72);
+  }
+  .footer-bawah strong{color:#3b1a5e;font-weight:700}
+
+  /* Tombol CS mengambang */
+  .cs-mengambang{
+    position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+    z-index:45;
+    display:inline-flex;align-items:center;gap:7px;
+    padding:12px 20px;border-radius:999px;text-decoration:none;
+    background:var(--flag-hijau);color:#fff;
+    font-size:.79rem;font-weight:700;
+    box-shadow:0 8px 22px rgba(0,122,61,.4);
+  }
+  .cs-mengambang:active{transform:translateX(-50%) scale(.96)}
+</style>
+</head>
+<body>
+<div class="main-container">
+
+  <header>
+    <a class="merek" href="http://localhost">
+      <img src="http://localhost/assets/images/pld2026/logo_all.png" alt="Palestine Day 2026">
+      <span class="teks">
+        <span class="baris-1">
+          <span class="nama">Palestine Day 2026</span>
+          <span class="bendera" aria-hidden="true"><i></i><i></i></span>
+        </span>
+        
+        <span class="sub">Beranda</span>
+      </span>
+    </a>
+
+    <div class="menu-wrapper">
+      <button type="button" class="tombol-menu" aria-label="Buka menu"
+              aria-haspopup="true" aria-expanded="false" aria-controls="menu-utama">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav class="dropdown-menu" id="menu-utama">
+        <a class="utama" href="http://localhost/pendaftaran">Daftar Sekarang</a>
+        <a href="http://localhost/histori">Histori Pendaftaran</a>
+        
+        <a href="#" id="buka-faq" aria-haspopup="dialog">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  
+  
+  
+  
+  
+  
+  <div class="bilah-mikro">
+    <span style="display:flex;align-items:center;gap:8px;min-width:0">
+      
+              <span class="lencana-live" id="lencanaDaftar" style="background:#f1efe9;color:#6b665b">
+          <i style="background:#a8a29a"></i> Pendaftaran Ditutup
+        </span>
+          </span>
+    <span class="ket"  data-hitung-batas="2026-11-04T13:56:46+07:00"           ><span data-hitung-mundur>Ditutup</span></span>
+    
+          <a class="pintasan" href="#daftar">Info Acara</a>
+      </div>
+
+  
+  <section class="hero">
+          
+      <div class="hero-foto" aria-hidden="true">
+                  <span                   class="tampil" style="background-image:url('http://localhost/assets/images/pld2026/hero/hero_bg_1.jpg')"
+                ></span>
+                  <span                   data-latar="http://localhost/assets/images/pld2026/hero/hero_bg_2.jpg"
+                ></span>
+                  <span                   data-latar="http://localhost/assets/images/pld2026/hero/hero_bg_3.jpg"
+                ></span>
+                  <span                   data-latar="http://localhost/assets/images/pld2026/hero/hero_bg_4.jpg"
+                ></span>
+                  <span                   data-latar="http://localhost/assets/images/pld2026/hero/hero_bg_5.jpg"
+                ></span>
+                  <span                   data-latar="http://localhost/assets/images/pld2026/hero/hero_bg_6.jpg"
+                ></span>
+                  <span                   data-latar="http://localhost/assets/images/pld2026/hero/hero_bg_7.jpg"
+                ></span>
+              </div>
+    
+    <img class="logo-muri" src="http://localhost/assets/images/pl/logo_muri.png"
+         alt="MURI — Museum Rekor Dunia Indonesia" width="52" height="52">
+
+    
+    <span class="lencana-muri">🧶 Diajukan sebagai pemecahan Rekor MURI</span>
+
+    <div>
+      <h1>Palestine Day 2026</h1>
+      <p class="slogan">Menyimpul Kebersamaan,<br>Mengikat Persaudaraan <span class="hati">💚</span></p>
+    </div>
+
+    <p class="ringkas">
+      Ayo bergabung dalam gerakan solidaritas membuat karya
+      makrame bernuansa Palestina dan bersama pecahkan rekor MURI!
+
+    
+    <div class="chip-grid">
+      <div class="chip chip-jadwal">
+        <span class="judul">Jadwal Acara</span>
+        <span class="isi-hariH">
+          <span class="daun" aria-hidden="true">
+            <span class="bulan-singkat">Nov</span>
+            <span class="angka">14</span>
+          </span>
+          <span class="tanggal">Sabtu, 14 November 2026</span>
+        </span>
+      </div>
+      <div class="chip">
+        <span class="judul hijau">Lokasi</span>
+        <span class="isi">Hybrid</span>
+        <span class="ket">Serentak di 6 wilayah Sekolah Rabbani di Jawa Barat &amp; DKI Jakarta</span>
+      </div>
+    </div>
+
+    
+
+          <div class="catatan-kit" style="margin-top:9px">
+        <span aria-hidden="true">🕌</span>
+        <span>
+                      Pendaftaran sudah ditutup — sampai bertemu di Puncak Palestine Day
+            pada <strong>Sabtu, 14 November 2026</strong>.
+                  </span>
+      </div>
+      </section>
+
+  
+  <section class="blok hias-coral">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      
+      <span class="lencana ungu">🥇 Ayo Bersama Pecahkan Rekor MURI</span>
+      <span class="lencana hijau">🏛️ Tingkat Nasional</span>
+    </div>
+
+    <h2>Pemecahan Rekor MURI membuat Makrame bernuansa Palestina</h2>
+    
+    
+    
+
+    <div class="sorotan">
+      <div>
+        <span class="em">👥</span>
+        <span class="angka">Serentak</span>
+        <span class="ket" style="font-size: 0.7rem">
+          ± 4.000 peserta
+        </span>
+      </div>
+      <div>
+        <span class="em">🧵</span>
+        <span class="angka">Kit Eksklusif</span>
+        <span class="ket">Diperoleh dari pendaftaran</span>
+      </div>
+      <div>
+        <span class="em">📍</span>
+        <span class="angka">Lokasi</span>
+        <span class="ket">6 Wilayah Sekolah Rabbani</span>
+      </div>
+    </div>
+  </section>
+
+  
+  
+      <section class="blok hias-pink">
+      <div>
+        <span class="tanda hijau">Gambaran Kegiatan</span>
+        <h2 style="margin-top:4px">Ayo Lihat Cara Membuatnya!</h2>
+      </div>
+
+      
+      <div class="video-kotak">
+        <a class="video-sampul"
+           href="https://www.youtube.com/watch?v=K6ZErBJmEek"
+           target="_blank" rel="noopener noreferrer"
+           data-id="K6ZErBJmEek"
+           aria-label="Putar video cara membuat makrame">
+          <img src="https://i.ytimg.com/vi/K6ZErBJmEek/hqdefault.jpg"
+               alt="" loading="lazy" decoding="async">
+          <span class="video-tombol" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+  
+  
+  <section class="blok putih hias-kuning" id="daftar">
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <span class="tanda kuning">Tiket Partisipasi</span>
+        
+                  <span class="lencana" style="background:#f1efe9;color:#6b665b">Pendaftaran Ditutup</span>
+              </div>
+      <h2 style="margin-top:6px">Pendaftaran Makrame Kit</h2>
+    </div>
+
+    
+    <div class="tab-kategori" role="tablist">
+      <button type="button" id="tab-internal" class="aktif" onclick="pilihKategori('internal')">Internal Rabbani</button>
+      <button type="button" id="tab-eksternal" onclick="pilihKategori('eksternal')">Eksternal / Umum</button>
+    </div>
+
+    <div class="kartu-harga">
+      <div class="atas">
+        <div>
+          <span class="label">Biaya Registrasi</span>
+          <div class="nominal">
+            Rp 15.000
+            <small>/ peserta</small>
+          </div>
+        </div>
+        <span class="lencana hijau">✓ Sudah termasuk kit</span>
+      </div>
+
+      
+      
+      
+      <div class="fasilitas-grid">
+                  
+          
+          <div class="fasilitas-kartu penuh"
+               role="button" tabindex="0" aria-haspopup="dialog"
+               data-indeks="0">
+            <span class="bingkai">
+              <picture>
+                                
+                <img src="http://localhost/assets/images/pld2026/asset_all_kit_new.png" alt="" width="90" height="90">
+              </picture>
+            </span>
+            <span class="nama">Kit Makrame</span>
+          </div>
+                  
+          
+          <div class="fasilitas-kartu"
+               role="button" tabindex="0" aria-haspopup="dialog"
+               data-indeks="1">
+            <span class="bingkai">
+              <picture>
+                                  <source srcset="http://localhost/assets/images/pld2026/asset_snack_rev.webp" type="image/webp">
+                                
+                <img src="http://localhost/assets/images/pld2026/asset_snack_rev.png" alt="" width="90" height="90">
+              </picture>
+            </span>
+            <span class="nama">Snack</span>
+          </div>
+                  
+          
+          <div class="fasilitas-kartu"
+               role="button" tabindex="0" aria-haspopup="dialog"
+               data-indeks="2">
+            <span class="bingkai">
+              <picture>
+                                  <source srcset="http://localhost/assets/images/pld2026/asset_qr.webp" type="image/webp">
+                                
+                <img src="http://localhost/assets/images/pld2026/asset_qr.png" alt="" width="90" height="90">
+              </picture>
+            </span>
+            <span class="nama">No Pendaftaran QR Barcode Presensi</span>
+          </div>
+              </div>
+
+      
+      <div class="catatan-kit" id="catatan-kit">
+        <span aria-hidden="true">🎒</span>
+        <span>Kit diserahkan ke siswa melalui <strong>Wali Kelas</strong> di unit Sekolah Rabbani.</span>
+      </div>
+    </div>
+
+    <div class="ajakan-donasi">
+      <div class="tawaran">
+        <span class="em" aria-hidden="true">🤝</span>
+        <span>
+          <span class="judul">Penawaran Donasi Palestine Day</span>
+          <ul class="ket">
+            <li>Kemanusiaan Palestina</li>
+            <li>Beasiswa Pendidikan</li>
+          </ul>
+        </span>
+      </div>
+      <div class="tawaran">
+        <span class="em" aria-hidden="true">
+          <svg class="kotak-infaq" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="3.9" r="1.9" fill="var(--accent)"/>
+            <rect x="2" y="7.4" width="20" height="4" rx="1.3" fill="#00512A"/>
+            <rect x="9.2" y="8.7" width="5.6" height="1.5" rx=".75" fill="#fff"/>
+            <rect x="3.6" y="11.4" width="16.8" height="9.6" rx="1.9" fill="var(--flag-hijau)"/>
+          </svg>
+        </span>
+        <span class="judul">Penawaran Kontribusi Operasional</span>
+      </div>
+    </div>
+
+    <div>
+      <a class="btn-utama" href="http://localhost/pendaftaran"
+          style="background:#c9c4b8;color:#4a463d;box-shadow:none" >
+        <span aria-hidden="true">🔒</span>
+        <span>PENDAFTARAN DITUTUP</span>
+      </a>
+      <div class="jaminan" style="margin-top:10px">
+        <span>🔒 Pembayaran QRIS</span>
+        <span>✅ Diverifikasi panitia</span>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="blok hias-limau">
+    <div>
+      <span class="tanda">Transparansi</span>
+      <h2 style="margin-top:4px">Statistik &amp; Dampak Solidaritas</h2>
+    </div>
+
+          
+      
+      <div class="stat-strip">
+        <div class="deret">
+          <span class="butir">
+            <span class="nilai">Rp 48.268.261</span>
+            <span class="label">Donasi terkumpul</span>
+          </span>
+          <span class="butir">
+            <span class="nilai">2.383</span>
+            <span class="label">Peserta terdaftar</span>
+          </span>
+                      <span class="butir">
+              <span class="nilai">59.6%</span>
+              <span class="label">dari target 4.000</span>
+            </span>
+                  </div>
+
+                  <div class="progres-latar">
+            <div class="progres-isi" style="width: 59.6%"></div>
+          </div>
+        
+        
+        <span class="sumber">
+          Dihitung dari pendaftaran yang pembayarannya sudah diverifikasi panitia.
+        </span>
+      </div>
+    
+    
+    <details class="acc-alokasi">
+      <summary>
+        <span>Ke mana donasi disalurkan?</span>
+        <span class="panah" aria-hidden="true"></span>
+      </summary>
+      <div class="isi">
+        
+        <div class="alokasi">
+          <span class="ikon merah" aria-hidden="true">🍚</span>
+          <span>
+            <span class="judul">Kemanusiaan Palestina</span>
+            <p>Bantuan pangan, penyediaan air bersih, dan kebutuhan medis darurat.</p>
+          </span>
+        </div>
+        <div class="alokasi">
+          <span class="ikon ungu" aria-hidden="true">🎓</span>
+          <span>
+            <span class="judul">Beasiswa Pendidikan</span>
+            <p>Beasiswa pendidikan bagi anak-anak berprestasi dan sangat membutuhkan.</p>
+          </span>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  
+  
+  <details class="blok putih acc-alur hias-biru">
+    <summary>
+      <span class="kepala">
+        <span class="tanda kuning">Langkah Partisipasi</span>
+        <h2 style="margin-top:4px">Alur Mengikuti Acara</h2>
+      </span>
+      <span class="panah" aria-hidden="true"></span>
+    </summary>
+
+    <div class="acc-isi">
+      <div class="alur">
+        <div class="tahap">
+          <span class="nomor satu">1</span>
+          <div class="isi">
+            <span class="judul">Pendaftaran &amp; Pembayaran</span>
+            <p>
+                Isi data diri, tentukan kategori (Internal/Eksternal) dan unit Sekolah Rabbani, lalu lakukan pembayaran. 
+                Simpan nomor pendaftaran Anda dan pastikan untuk memeriksa email (termasuk folder spam) untuk melihat semua informasi yang kami kirimkan.
+            </p>
+          </div>
+        </div>
+  
+        <div class="tahap">
+          <span class="nomor dua">2</span>
+          <div class="isi">
+            <span class="judul">Verifikasi &amp; Penyerahan Kit</span>
+            <p>Setelah panitia memverifikasi pembayaran, kit Makrame diserahkan sesuai unit pilihan Anda.</p>
+            <p class="rincian">
+              <i style="background:var(--purple-2)"></i>
+              <span><strong>Internal:</strong> diserahkan melalui Wali Kelas di unit Sekolah Rabbani.</span>
+            </p>
+            <p class="rincian">
+              <i style="background:var(--accent)"></i>
+              <span><strong>Eksternal:</strong> diambil di unit Sekolah Rabbani yang dipilih saat mendaftar.</span>
+            </p>
+          </div>
+        </div>
+  
+        <div class="tahap">
+          <span class="nomor tiga">3</span>
+          <div class="isi">
+            <span class="judul">Hari Pelaksanaan</span>
+            <p>
+              Presensi dengan scan QR di lokasi. Merajut bersama
+              instruktur secara serentak — kehadiran inilah yang dicatat untuk pencatatan rekor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  
+  
+  
+
+  
+
+  
+
+  
+
+
+
+<div class="modal" id="modal-fasilitas" role="dialog" aria-modal="true"
+     aria-labelledby="galeri-judul" hidden>
+  <div class="modal-kartu">
+    <div class="modal-kepala">
+      <div>
+        <span class="tanda">Isi Tiket</span>
+        <h2 id="galeri-judul">Yang Anda Terima</h2>
+      </div>
+      <button type="button" class="modal-tutup" aria-label="Tutup galeri isi tiket">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+             stroke-linecap="round" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19"/>
+          <line x1="19" y1="5" x2="5" y2="19"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="galeri-jendela">
+      <div class="galeri-trek" id="galeri-trek">
+                            <div class="galeri-slide">
+            <span class="galeri-bingkai">
+              <picture>
+                                <img src="http://localhost/assets/images/pld2026/asset_all_kit_new.png" alt="Isi kit makrame: pengait, benang, wristband, kerincing, dan rantai biji lada"
+                     loading="lazy" decoding="async">
+              </picture>
+            </span>
+            <h3>Kit Makrame</h3>
+            <p>Satu kit untuk setiap peserta: pengait, 4 benang nuansa Palestina, wristband, kerincing, rantai biji lada, dan barcode tutorial membuat gantungan makrame.</p>
+          </div>
+                            <div class="galeri-slide">
+            <span class="galeri-bingkai padu">
+              <picture>
+                                  <source srcset="http://localhost/assets/images/pld2026/asset_snack_rev.webp" type="image/webp">
+                                <img src="http://localhost/assets/images/pld2026/asset_snack_rev.png" alt="Snack yang disediakan selama kegiatan"
+                     loading="lazy" decoding="async">
+              </picture>
+            </span>
+            <h3>Snack</h3>
+            <p>Snack selama kegiatan, disediakan untuk setiap peserta yang hadir.</p>
+          </div>
+                            <div class="galeri-slide">
+            <span class="galeri-bingkai padu">
+              <picture>
+                                  <source srcset="http://localhost/assets/images/pld2026/asset_qr.webp" type="image/webp">
+                                <img src="http://localhost/assets/images/pld2026/asset_qr.png" alt="Nomor peserta dan QR barcode presensi"
+                     loading="lazy" decoding="async">
+              </picture>
+            </span>
+            <h3>No Pendaftaran QR Barcode Presensi</h3>
+            <p>Nomor peserta dan QR barcode untuk presensi resmi di lokasi acara.</p>
+          </div>
+              </div>
+    </div>
+
+    <div class="galeri-kaki">
+      <button type="button" class="galeri-panah" data-arah="-1" aria-label="Isi sebelumnya">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 5 8 12 15 19"/>
+        </svg>
+      </button>
+
+      <span class="galeri-tengah">
+        <span class="galeri-titik" id="galeri-titik"></span>
+        
+        <span class="galeri-hitung" id="galeri-hitung" aria-live="polite"></span>
+      </span>
+
+      <button type="button" class="galeri-panah" data-arah="1" aria-label="Isi berikutnya">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 5 16 12 9 19"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+  
+      <div class="aksi" style="margin-top:26px">
+      <a class="btn btn-garis" href="http://localhost">Kembali ke Halaman Utama</a>
+    </div>
+  
+  
+    <footer>
+    <div class="footer-isi">
+      <div class="footer-logo">
+        <img src="http://localhost/assets/images/pld2026/logo_all.png"
+             alt="Yayasan Rabbani Asyya, Sekolah Rabbani, SMP Rabbani, Sedekah Recehan, dan Palestine Day 2026">
+      </div>
+
+      <div class="footer-kanan">
+        <h4>Alamat</h4>
+        <p>Jln. A.H. Nasution No. 285, Pasanggrahan, Kec. Ujung Berung, Kota Bandung, Jawa Barat</p>
+
+        <h4>
+          <a href="https://wa.me/6285117795472" target="_blank" rel="noopener">Kontak : 0851-1779-5472</a>
+        </h4>
+        <p>
+          <a href="https://instagram.com/sekolahrabbani" target="_blank" rel="noopener">&#64;sekolahrabbani</a>
+        </p>
+      </div>
+    </div>
+
+    <p class="footer-bawah">
+      Diselenggarakan oleh <strong>Sekolah Rabbani</strong> berkolaborasi dengan <strong>Sedekah Recehan</strong>.
+    </p>
+  </footer>
+
+</div>
+
+
+<div class="modal" id="modal-faq" role="dialog" aria-modal="true"
+     aria-labelledby="modal-faq-judul" hidden>
+  <div class="modal-kartu">
+    <div class="modal-kepala">
+      <div>
+        <span class="tanda">Tanya Jawab</span>
+        <h2 id="modal-faq-judul">Pertanyaan yang Sering Diajukan</h2>
+      </div>
+      <button type="button" class="modal-tutup" aria-label="Tutup FAQ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+             stroke-linecap="round" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19"/>
+          <line x1="19" y1="5" x2="5" y2="19"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="daftar-faq">
+  <details class="faq-item">
+    <summary>Apakah peserta harus dari Sekolah Rabbani? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      Tidak. Peserta pembuatan Macrame Nuansa Palestina <strong>bukan hanya</strong>
+      dari Sekolah Rabbani — masyarakat umum juga bisa ikut bergabung.
+      Saat mendaftar, pilih kategori <strong>Internal</strong> bila Anda warga
+      Sekolah Rabbani, atau <strong>Eksternal</strong> bila dari luar.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Di mana saja kegiatan ini dilaksanakan? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      Di seluruh Sekolah Rabbani yang tersebar di wilayah Jawa Barat &amp; DKI Jakarta, yaitu di
+              <strong>Bandung, Depok, Jakarta, Purwakarta, Subang, dan Sumedang</strong>.
+            Unit tempat Anda mengikuti kegiatan dipilih saat mengisi formulir pendaftaran.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Kapan batas waktu pendaftaran berakhir? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+              Pendaftaran paling lambat
+        <strong>4 November 2026 pukul 14.00 WIB</strong>.
+        Setelah waktu itu, formulir pendaftaran ditutup otomatis.
+          </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Berapa biaya pendaftarannya? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      Biaya pendaftaran sebesar
+      <strong>Rp 15.000/peserta</strong>
+      (belum termasuk kode unik). Biaya ini dihitung per peserta, dan sudah mencakup
+      Kit Macrame serta konsumsi.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Apa saja yang didapat peserta? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      Setiap peserta mendapatkan:
+      <ol style="margin:6px 0 0;padding-left:18px">
+        <li>
+          <strong>Kit Macrame</strong> — pengait, 4 benang nuansa Palestina, wristband,
+          kerincing, rantai biji lada, dan barcode tutorial membuat gantungan macrame.
+        </li>
+        <li><strong>Konsumsi</strong> selama kegiatan.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Di mana mengambil Kit Macrame? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      <strong>Internal Sekolah Rabbani:</strong> kit akan diserahkan ke siswa Sekolah
+      Rabbani melalui <strong>Wali Kelas</strong>.
+      <br><br>
+      <strong>Eksternal Sekolah Rabbani:</strong> kit bisa diambil di unit Sekolah
+      Rabbani yang dipilih saat pendaftaran.
+      <br><br>
+      Unit ditentukan saat mengisi formulir, jadi pastikan pilihannya sudah benar.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Apa yang menarik dari kegiatan ini? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      Selain membuat macrame bersama keluarga, kegiatan ini juga kami ajukan ke
+      <strong>Museum Rekor Indonesia (MURI)</strong> sebagai kegiatan membuat gantungan
+      macrame terbanyak di Indonesia.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Apakah donasi sudah termasuk biaya pendaftaran? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      Belum — donasi <strong>terpisah</strong> dari biaya pendaftaran. Donasi diisi
+      sesuai kemampuan Anda, dan nantinya akan menambah besaran nominal yang dibayarkan.
+      Selain itu, kami juga membuka kesempatan bagi yang ingin berkontribusi untuk
+      operasional kegiatan Palestine Day 2026.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Donasi Palestine Day 2026 disalurkan untuk apa saja? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      <ol style="margin:6px 0 0;padding-left:18px">
+        <li>Bantuan pangan dan pendidikan untuk Palestina.</li>
+        <li>Beasiswa untuk anak guru/karyawan, yatim, dhuafa, dan berprestasi.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Bagaimana cara memeriksa status pendaftaran saya? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      Buka halaman <a href="http://localhost/histori" style="color:var(--purple-teks);font-weight:700">Histori Pendaftaran</a>.
+      Masukkan nomor pendaftaran bersama email yang Anda pakai saat mendaftar, atau
+      cukup emailnya saja — nomor pendaftaran akan dikirimkan ke kotak masuk Anda.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Belum bisa merajut, apakah tetap boleh ikut? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      Boleh. Kegiatan ini dipandu instruktur secara serentak dari awal, dan tujuannya
+      memang merajut bersama — bukan lomba keterampilan. Pemula justru bagian terbesar
+      dari peserta.
+    </div>
+  </details>
+</div>
+  </div>
+</div>
+
+<script>
+/* Modal FAQ — dipakai di setiap halaman. Ditulis tanpa dependensi dan tanpa
+   syarat apa pun pada markup halaman, supaya tetap bekerja walau skrip lain
+   gagal dimuat. */
+(function () {
+  'use strict';
+
+  var modal = document.getElementById('modal-faq');
+  var pembuka = document.getElementById('buka-faq');
+  if (!modal || !pembuka) return;
+
+  var tombolTutup = modal.querySelector('.modal-tutup');
+  var fokusSebelumnya = null;
+
+  function buka() {
+    // Simpan fokus asal supaya bisa dikembalikan saat modal ditutup — pembaca
+    // layar tidak terlempar ke awal halaman.
+    fokusSebelumnya = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('modal-terbuka');
+    if (tombolTutup) tombolTutup.focus();
+  }
+
+  function tutup() {
+    modal.hidden = true;
+    document.body.classList.remove('modal-terbuka');
+    if (fokusSebelumnya && typeof fokusSebelumnya.focus === 'function') {
+      fokusSebelumnya.focus();
+    }
+  }
+
+  pembuka.addEventListener('click', function (e) {
+    e.preventDefault();
+    buka();
+  });
+
+  if (tombolTutup) tombolTutup.addEventListener('click', tutup);
+
+  // Klik di latar gelap menutup; klik di dalam kartu tidak.
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) tutup();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) tutup();
+  });
+})();
+</script>
+
+<script>
+/* Menu header. Ditulis inline dan tanpa dependensi supaya tetap bekerja di
+   halaman mana pun yang memakai layout ini, termasuk saat halaman lain gagal
+   memuat skripnya sendiri. */
+(function () {
+  'use strict';
+
+  var tombol = document.querySelector('.tombol-menu');
+  var menu = document.querySelector('.dropdown-menu');
+  if (!tombol || !menu) return;
+
+  function tutup() {
+    menu.classList.remove('tampil');
+    tombol.setAttribute('aria-expanded', 'false');
+  }
+
+  tombol.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var terbuka = menu.classList.toggle('tampil');
+    tombol.setAttribute('aria-expanded', terbuka ? 'true' : 'false');
+  });
+
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) tutup();
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.menu-wrapper')) tutup();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') tutup();
+  });
+})();
+</script>
+
+<script>
+/* Skrip menu header tidak ada di sini: layout sudah menyediakannya
+   (layout.blade.php, blok <script> sebelum ), dan salinan
+   kedua di halaman ini hanya akan memasang listener yang sama dua kali. */
+
+(function () {
+  'use strict';
+
+  var BIAYA_PER_ORANG = 15000;
+
+  function rupiah(n) {
+    return 'Rp ' + Number(n).toLocaleString('id-ID');
+  }
+
+  /* ---------------------------------------------------------------
+     Kategori — hanya mengubah keterangan penyerahan kit.
+     Pilihan kategori yang sebenarnya dikirim ke sistem ditentukan di
+     formulir pendaftaran, bukan di halaman ini.
+     --------------------------------------------------------------- */
+  var catatanKit = document.getElementById('catatan-kit');
+  var tabInternal = document.getElementById('tab-internal');
+  var tabEksternal = document.getElementById('tab-eksternal');
+
+  // Dua jalur pengambilan kit sesuai FAQ: internal lewat Wali Kelas, eksternal
+  // diambil sendiri di unit yang dipilih. Satu peserta satu kit.
+  var CATATAN = {
+    internal: '<span aria-hidden="true">🎒</span><span>Kit diserahkan ke siswa melalui <strong>Wali Kelas</strong> di unit Sekolah Rabbani.</span>',
+    eksternal: '<span aria-hidden="true">🏫</span><span>Kit diambil di unit Sekolah Rabbani yang Anda pilih saat mendaftar.</span>'
+  };
+
+  window.pilihKategori = function (kategori) {
+    tabInternal.classList.toggle('aktif', kategori === 'internal');
+    tabEksternal.classList.toggle('aktif', kategori === 'eksternal');
+    catatanKit.innerHTML = CATATAN[kategori] || CATATAN.internal;
+  };
+
+  /* ---------------------------------------------------------------
+     Perkiraan total — donasi sesungguhnya diisi di formulir.
+     --------------------------------------------------------------- */
+  var ringkas = document.getElementById('ringkas-donasi');
+  var tombolDonasi = document.querySelectorAll('.donasi-grid button');
+
+  function perbaruiRingkas(nominalTambahan) {
+    // #ringkas-donasi tidak ada lagi di markup (blok donasi cepat sudah
+    // dihapus). Tanpa penjaga ini, halaman melempar TypeError di console
+    // setiap kali dibuka — panggilan di bawah selalu jalan.
+    if (!ringkas) return;
+
+    if (nominalTambahan === null) {
+      ringkas.textContent = 'Nominal donasi bebas Anda isi sendiri pada formulir pendaftaran.';
+      return;
+    }
+    ringkas.textContent = 'Perkiraan per orang: ' + rupiah(BIAYA_PER_ORANG + nominalTambahan) +
+      ' (kit ' + rupiah(BIAYA_PER_ORANG) + ' + donasi ' + rupiah(nominalTambahan) + ')';
+  }
+
+  window.pilihDonasi = function (btn, nominal) {
+    tombolDonasi.forEach(function (b) { b.classList.remove('aktif'); });
+    btn.classList.add('aktif');
+    perbaruiRingkas(nominal);
+  };
+
+  // Keadaan awal: tampilkan hitungan tanpa donasi supaya barisnya tidak kosong.
+  perbaruiRingkas(0);
+
+  /* ---------------------------------------------------------------
+     Hitung mundur penutupan pendaftaran, di dalam .ket pada bilah mikro.
+     Batasnya datang dari server sebagai ISO 8601 lengkap dengan zona
+     waktunya, jadi jam perangkat pengunjung yang meleset tidak membuat
+     hitungannya salah — yang dipakai selisih terhadap waktu perangkat,
+     bukan jam dinding WIB. Rumusnya kembar dengan blok @php di atas.
+     --------------------------------------------------------------- */
+  (function () {
+    var ket = document.querySelector('[data-hitung-batas]');
+    if (!ket) return;
+
+    var teks = ket.querySelector('[data-hitung-mundur]');
+    if (!teks) return;
+
+    var sasaran = new Date(ket.getAttribute('data-hitung-batas')).getTime();
+    if (isNaN(sasaran)) return;
+
+    var jam = null;
+
+    function duaAngka(n) { return (n < 10 ? '0' : '') + n; }
+
+    function perbarui() {
+      var sisa = Math.floor((sasaran - Date.now()) / 1000);
+
+      if (sisa <= 0) {
+        teks.textContent = 'Ditutup';
+
+        // Lencana di sebelah kiri ikut berubah: halaman yang dibiarkan
+        // terbuka sampai tenggat lewat tidak boleh terus berbunyi
+        // "Pendaftaran Dibuka" sementara hitung mundurnya sudah habis.
+        var lencana = document.getElementById('lencanaDaftar');
+        if (lencana && lencana.getAttribute('data-tutup') !== '1') {
+          lencana.setAttribute('data-tutup', '1');
+          lencana.style.background = '#f1efe9';
+          lencana.style.color = '#6b665b';
+          var titik = lencana.querySelector('i');
+          if (titik) { titik.style.background = '#a8a29a'; }
+          lencana.innerHTML = '<i style="background:#a8a29a"></i> Pendaftaran Ditutup';
+        }
+
+        if (jam) { clearInterval(jam); jam = null; }
+        return;
+      }
+
+      // Bentuknya kembar dengan blok @php di atas: hari (kalau ada) lalu
+      // jam:menit:detik. Detiknya ikut supaya angkanya terlihat hidup.
+      if (sisa >= 86400) {
+        var sisaSehari = sisa % 86400;
+        teks.textContent = Math.floor(sisa / 86400) + 'H ' + jamMenitDetik(sisaSehari);
+        return;
+      }
+
+      teks.textContent = jamMenitDetik(sisa);
+    }
+
+    function jamMenitDetik(detik) {
+      return duaAngka(Math.floor(detik / 3600)) + ':' +
+        duaAngka(Math.floor(detik % 3600 / 60)) + ':' + duaAngka(detik % 60);
+    }
+
+    perbarui();
+    jam = setInterval(perbarui, 1000);
+  })();
+
+  /* ---------------------------------------------------------------
+     Pita foto hero berganti gambar.
+
+     Gambar pertamanya sudah dipasang server; yang di sini cuma memasang
+     sisanya dan memutar gilirannya. Tiga hal yang sengaja dihindari:
+
+       * Menunggu seluruh folder terunduh sebelum halaman bisa dipakai.
+         Gambar kedua dan seterusnya baru diunduh setelah window "load",
+         dan baru DIPASANG setelah gambarnya benar-benar selesai dimuat —
+         jadi pergantian tidak pernah jatuh ke lapisan yang masih kosong.
+       * Mengganti gambar saat tidak ada yang menonton. Tab yang tidak
+         terlihat dan hero yang sudah tergulung keluar layar dua-duanya
+         mematikan pemutarnya.
+       * Bergerak bagi yang tidak menginginkannya. prefers-reduced-motion
+         menghentikannya sebelum putaran pertama.
+
+     Kalau JavaScript mati, bagian ini tidak jalan sama sekali dan yang
+     tampil hanya gambar pertama — yang memang sudah cukup.
+     --------------------------------------------------------------- */
+  (function () {
+    var pita = document.querySelector('.hero-foto');
+    if (!pita) return;
+
+    var foto = pita.querySelectorAll('span');
+    if (foto.length < 2) return;
+
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var JEDA = 7000;
+    var sekarang = 0;
+    var jam = null;
+    var terlihat = false;
+    var terpasang = false;
+
+    // Hanya gambar yang sudah selesai dimuat boleh jadi tujuan pergantian.
+    // Tanpa penjagaan ini, pada sambungan lambat pita hero sempat memudar
+    // ke warna dasar sebelum gambarnya datang.
+    function siap(el) {
+      return el.style.backgroundImage !== '';
+    }
+
+    function jalan() {
+      if (!jam) jam = setInterval(maju, JEDA);
+    }
+
+    function tahan() {
+      if (jam) { clearInterval(jam); jam = null; }
+    }
+
+    function segarkan() {
+      if (terlihat && !document.hidden) jalan(); else tahan();
+    }
+
+    function maju() {
+      var tujuan = sekarang;
+
+      for (var i = 1; i <= foto.length; i++) {
+        var calon = (sekarang + i) % foto.length;
+        if (siap(foto[calon])) { tujuan = calon; break; }
+      }
+
+      if (tujuan === sekarang) return;
+
+      foto[sekarang].classList.remove('tampil');
+      foto[tujuan].classList.add('tampil');
+      sekarang = tujuan;
+    }
+
+    function pasang() {
+      if (terpasang) return;
+      terpasang = true;
+
+      Array.prototype.forEach.call(foto, function (el) {
+        var alamat = el.getAttribute('data-latar');
+        if (!alamat) return;
+
+        var gambar = new Image();
+        gambar.onload = function () { el.style.backgroundImage = "url('" + alamat + "')"; };
+        gambar.src = alamat;
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (catatan) {
+        terlihat = catatan[0].isIntersecting;
+        segarkan();
+      }).observe(pita);
+    } else {
+      terlihat = true;
+    }
+
+    document.addEventListener('visibilitychange', segarkan);
+
+    if (document.readyState === 'complete') pasang();
+    else window.addEventListener('load', pasang);
+
+    segarkan();
+  })();
+
+  /* ---------------------------------------------------------------
+     Video tutorial — sampul diganti pemutar saat diklik.
+     Tanpa JavaScript, tautannya tetap membuka YouTube di tab baru; jadi
+     tidak ada yang kehilangan akses kalau skrip ini gagal jalan.
+     --------------------------------------------------------------- */
+  document.querySelectorAll('.video-sampul').forEach(function (sampul) {
+    sampul.addEventListener('click', function (e) {
+      var id = sampul.getAttribute('data-id');
+
+      // Tanpa ID, biarkan tautan aslinya yang bekerja.
+      if (!id) return;
+
+      e.preventDefault();
+
+      var bingkai = document.createElement('div');
+      bingkai.className = 'video-bingkai';
+
+      var iframe = document.createElement('iframe');
+      // youtube-nocookie: tidak ada kuki pelacak sampai videonya diputar.
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
+        '?autoplay=1&rel=0';
+      iframe.title = 'Video Palestine Day 2026';
+      iframe.setAttribute('allow',
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+      iframe.setAttribute('allowfullscreen', '');
+
+      bingkai.appendChild(iframe);
+      sampul.parentNode.replaceChild(bingkai, sampul);
+    });
+  });
+
+  /* ---------------------------------------------------------------
+     Galeri isi kit — kartu di bagian pendaftaran membuka modal ini
+     pada slide yang diklik, dan di dalamnya bisa digeser kiri/kanan
+     lewat tombol, tombol panah papan tik, atau usapan jari.
+
+     Isi slide-nya sudah dirender server dari array $fasilitas yang sama
+     dengan yang membuat kartu, jadi skrip ini tidak perlu tahu apa isi
+     tiap isi kit — ia cuma memindahkan posisi.
+     --------------------------------------------------------------- */
+  (function () {
+    var modal = document.getElementById('modal-fasilitas');
+    if (!modal) return;
+
+    var kartu = document.querySelectorAll('.fasilitas-kartu');
+    var trek = document.getElementById('galeri-trek');
+    if (!kartu.length || !trek) return;
+
+    var slide = trek.children;
+    if (!slide.length) return;
+
+    var hitung = document.getElementById('galeri-hitung');
+    var titikWadah = document.getElementById('galeri-titik');
+    var tombolTutup = modal.querySelector('.modal-tutup');
+    var panah = modal.querySelectorAll('.galeri-panah');
+    var fokusSebelumnya = null;
+    var posisi = 0;
+
+    // Titik penanda dibuat dari jumlah slide, bukan ditulis di markup: menambah
+    // satu isi kit di $fasilitas cukup, tidak ada daftar kedua yang harus ikut
+    // diperbarui dan bisa ketinggalan.
+    var titik = [];
+    if (titikWadah) {
+      for (var i = 0; i < slide.length; i++) {
+        var butir = document.createElement('span');
+        butir.className = 'galeri-titik-butir';
+        titikWadah.appendChild(butir);
+        titik.push(butir);
+      }
+    }
+
+    function tampilkan(indeks, segera) {
+      // Menggeser dari slide terakhir ke pertama lewat animasi berarti treknya
+      // melintas mundur sejauh dua layar — terlihat seperti salah. Melompat
+      // tanpa animasi saat membuka modal juga perlu, supaya slide yang diklik
+      // muncul langsung alih-alih menyusur dari posisi terakhir.
+      posisi = (indeks + slide.length) % slide.length;
+
+      if (segera) trek.style.transition = 'none';
+      trek.style.transform = 'translateX(' + (-posisi * 100) + '%)';
+      if (segera) {
+        // Baca satu properti memaksa peramban menerapkan gaya di atas dulu,
+        // supaya transisinya benar-benar mati untuk perubahan ini saja.
+        void trek.offsetWidth;
+        trek.style.transition = '';
+      }
+
+      if (hitung) hitung.textContent = (posisi + 1) + ' / ' + slide.length;
+
+      for (var j = 0; j < titik.length; j++) {
+        titik[j].classList.toggle('aktif', j === posisi);
+      }
+    }
+
+    function buka(indeks) {
+      fokusSebelumnya = document.activeElement;
+      tampilkan(indeks, true);
+      modal.hidden = false;
+      document.body.classList.add('modal-terbuka');
+      modal.scrollTop = 0;
+      if (tombolTutup) tombolTutup.focus();
+    }
+
+    function tutup() {
+      modal.hidden = true;
+      document.body.classList.remove('modal-terbuka');
+      if (fokusSebelumnya && typeof fokusSebelumnya.focus === 'function') {
+        fokusSebelumnya.focus();
+      }
+    }
+
+    // Kartunya <div role="button">, jadi Enter dan Spasi tidak otomatis
+    // membukanya seperti <button> dulu — keduanya diikat manual di sini.
+    Array.prototype.forEach.call(kartu, function (el) {
+      function panggil() {
+        buka(parseInt(el.getAttribute('data-indeks'), 10) || 0);
+      }
+
+      el.addEventListener('click', panggil);
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();
+          panggil();
+        }
+      });
+    });
+
+    if (tombolTutup) tombolTutup.addEventListener('click', tutup);
+
+    // Klik di latar gelap menutup; klik di dalam kartu tidak.
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) tutup();
+    });
+
+    Array.prototype.forEach.call(panah, function (el) {
+      el.addEventListener('click', function () {
+        tampilkan(posisi + parseInt(el.getAttribute('data-arah'), 10));
+      });
+    });
+
+    // Usapan jari di gambar. Arah mendatarnya harus lebih besar daripada
+    // tegaknya, supaya menggulir halaman dengan sedikit miring tidak ikut
+    // membalik slide.
+    var mulaiX = null;
+    var mulaiY = null;
+
+    trek.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { mulaiX = null; return; }
+      mulaiX = e.touches[0].clientX;
+      mulaiY = e.touches[0].clientY;
+    }, { passive: true });
+
+    trek.addEventListener('touchend', function (e) {
+      if (mulaiX === null) return;
+
+      var selesai = e.changedTouches[0];
+      var geserX = selesai.clientX - mulaiX;
+      var geserY = selesai.clientY - mulaiY;
+      mulaiX = null;
+
+      if (Math.abs(geserX) < 45 || Math.abs(geserX) < Math.abs(geserY)) return;
+      tampilkan(posisi + (geserX < 0 ? 1 : -1));
+    }, { passive: true });
+
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+
+      if (e.key === 'Escape') { tutup(); return; }
+      if (e.key === 'ArrowLeft') { tampilkan(posisi - 1); return; }
+      if (e.key === 'ArrowRight') { tampilkan(posisi + 1); }
+    });
+  })();
+})();
+</script>
+</body>
+</html>

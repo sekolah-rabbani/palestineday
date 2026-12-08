@@ -1,0 +1,313 @@
+<?php $__env->startSection('judul', 'Pendaftaran On The Spot — Palestine Day 2026'); ?>
+<?php $__env->startSection('subjudul', 'Panel Panitia'); ?>
+
+
+<?php $__env->startSection('galat-sendiri', 'ya'); ?>
+
+<?php $__env->startPush('kepala'); ?>
+  <?php echo $__env->make('pld2026._ots-lebar', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+<?php $__env->stopPush(); ?>
+
+<?php $__env->startSection('konten'); ?>
+
+<?php
+  // Kunci penyimpanan "peringatan awal sudah dibaca", DIKUNCI PER PANITIA.
+  //
+  // Peringatan itu isinya sama setiap hari, dan sebelumnya ia muncul di
+  // setiap kali formulir dimuat — artinya satu klik wajib untuk setiap
+  // pendaftar, berkali-kali lipat jumlah pendaftar yang dilayani. Yang
+  // dibuang di sini bukan peringatannya melainkan pengulangannya: bunyinya
+  // tetap utuh, dan bisa dibuka lagi kapan saja lewat tombol "Peringatan" di
+  // bilah bawah maupun tombol "?" di strip atas.
+  //
+  // Dikunci per identitas panitia supaya tablet yang dipakai bergiliran tetap
+  // memperlihatkannya kepada panitia berikutnya, dan disimpan di
+  // sessionStorage — bukan localStorage — supaya perangkat pinjaman tidak
+  // membawa penanda itu ke sesi berikutnya.
+  //
+  // Dihitung DI SINI, di luar ketiga cabang langkah, karena skrip di ujung
+  // halaman ikut dirender di langkah konfirmasi dan hasil juga, sedangkan
+  // modal peringatannya hanya ada di langkah formulir.
+  $kunciPeringatan = 'pld2026.ots.peringatan.' . $panitia->identitas();
+?>
+
+
+<?php if($langkah === 'form'): ?>
+
+  <?php
+    // Dipakai di beberapa tempat pada langkah formulir. Dihitung sekali di
+    // sini supaya tidak ada dua tempat yang menjawab pertanyaan yang sama
+    // dengan cara berbeda — perbandingan konstanta yang ditulis ulang adalah
+    // cara paling umum sebuah kondisi mulai tidak sinkron.
+    //
+    // Dihitung DI DALAM cabang ini, bukan di atas: `lokasi` hanya dikirim
+    // controller pada langkah formulir. Menaruhnya di atas membuat halaman
+    // konfirmasi dan hasil gagal dirender dengan "Undefined variable $lokasi"
+    // — di langkah yang memang tidak membutuhkannya.
+    $adaLokasi = $lokasi['status'] === \App\Services\Pld2026Karyawan::DAPAT_LOKASI;
+
+    // Baris peserta dirender DI SERVER, bukan hanya oleh JS seperti pada
+    // formulir pendaftar. Alasannya berbeda: di sana halaman selalu dimuat
+    // segar, sedangkan di sini halaman bisa kembali karena validasi gagal —
+    // dan saat itu nama-nama yang sudah diketik harus masih ada. Server
+    // merendernya dari old() supaya tidak ada satu pun nama yang hilang.
+    //
+    // Dihitung di sini, bukan di dalam blok peserta, karena bilah ringkasan di
+    // bawah formulir ikut memakainya untuk angka awalnya.
+    $pesertaLama = old('peserta');
+    $namaLama = is_array($pesertaLama)
+        ? array_values(array_map(fn ($p) => is_array($p) ? ($p['nama_lengkap'] ?? '') : '', $pesertaLama))
+        : [];
+
+    if ($namaLama === []) {
+        $namaLama = [''];
+    }
+
+    // Angka awal bilah ringkasan, dihitung server dari isian yang dikembalikan
+    // validasi. Skrip di ujung halaman akan menghitungnya ulang begitu panitia
+    // mengetik, tetapi halaman yang baru terbuka harus SUDAH benar: bilah yang
+    // sempat berbunyi "Rp 0" di depan antrean terbaca sebagai tagihan yang
+    // gagal tersimpan.
+    $rupiah = fn (int $angka) => 'Rp ' . number_format($angka, 0, ',', '.');
+
+    $biayaAwal = $biayaPerOrang * count($namaLama);
+    $donasiAwal = \App\Services\Pld2026Uang::nominalRupiah(old('donasi'));
+    $operasionalAwal = \App\Services\Pld2026Uang::nominalRupiah(old('operasional'));
+  ?>
+
+  <div class="page-head">
+    <span class="tanda">Panel Panitia</span>
+    <h1>Pendaftaran On The Spot</h1>
+    <p>
+      Untuk peserta yang datang langsung ke lokasi. Pendaftaran di sini
+      langsung tercatat lunas, hadir, dan sudah menerima kit.
+    </p>
+  </div>
+
+  
+  <div class="ots-strip">
+    <span class="inisial"><?php echo e(mb_strtoupper(mb_substr(trim((string) $panitia->nama_tampil), 0, 1))); ?></span>
+
+    <span class="siapa">
+      <b><?php echo e($panitia->nama_tampil); ?></b>
+      <small><?php echo e($panitia->identitas()); ?></small>
+    </span>
+
+    
+    <?php if($adaLokasi): ?>
+      <span class="ots-cip"><?php echo e($lokasi['unit_nama']); ?> · <?php echo e($lokasi['unit']); ?></span>
+    <?php else: ?>
+      <span class="ots-cip ragu">Unit dipilih manual</span>
+    <?php endif; ?>
+
+    <span class="aksi">
+      <button type="button" class="btn-kecil bulat" id="btn-bantuan"
+              title="Bantuan &amp; sumber unit" aria-label="Bantuan">?</button>
+
+      
+      <form method="POST" action="<?php echo e(route('pld2026.panitia.keluar')); ?>" style="margin:0">
+        <?php echo csrf_field(); ?>
+        <button type="submit" class="btn-kecil">Keluar</button>
+      </form>
+    </span>
+  </div>
+
+  
+  <?php if($draftBerjalan): ?>
+    <div class="kartu" style="margin-bottom:14px;border:1.5px solid var(--accent)">
+      <h2 style="margin:0 0 6px">Ada pendaftaran yang belum selesai</h2>
+      <p class="ket" style="margin-top:0">
+        <?php echo e($draftBerjalan->peserta->pluck('nama_lengkap')->implode(', ')); ?>
+
+        — <?php echo e($draftBerjalan->jumlah_peserta); ?> peserta,
+        dimulai <?php echo e($draftBerjalan->ots_at?->diffForHumans() ?? 'beberapa saat lalu'); ?>.
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <a class="btn btn-utama" style="flex:1 1 200px;text-decoration:none"
+           href="<?php echo e(route('pld2026.ots.konfirmasi', $draftBerjalan->id_pendaftaran)); ?>">
+          Lanjutkan yang ini
+        </a>
+        <span class="ket" style="margin:0">
+          Mengisi formulir di bawah membuat pendaftaran <strong>baru</strong>.
+        </span>
+      </div>
+    </div>
+  <?php endif; ?>
+
+  <form method="POST" action="<?php echo e(route('pld2026.ots.simpan')); ?>" id="form-ots" novalidate>
+    <?php echo csrf_field(); ?>
+
+    
+    <div class="kartu">
+      <h2>Pendaftar</h2>
+
+      
+      <div class="ots-dua">
+        <div class="field <?php $__errorArgs = ['no_kontak'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> salah <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>">
+          <label for="no_kontak">Nomor WhatsApp <span class="wajib">*</span></label>
+          <input type="tel" name="no_kontak" id="no_kontak" value="<?php echo e(old('no_kontak')); ?>"
+                 inputmode="numeric" autocomplete="off" maxlength="25" required>
+          <?php $__errorArgs = ['no_kontak'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><p class="galat"><?php echo e($message); ?></p><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+        </div>
+
+        <div class="field <?php $__errorArgs = ['email'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> salah <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>">
+          <label for="email">Email <span class="opsional">(opsional)</span></label>
+          <input type="email" name="email" id="email" value="<?php echo e(old('email')); ?>"
+                 autocomplete="off" maxlength="150">
+          <?php $__errorArgs = ['email'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><p class="galat"><?php echo e($message); ?></p><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+        </div>
+      </div>
+
+      
+      <details style="margin-top:9px">
+        <summary class="ket" style="cursor:pointer">
+          Kalau email dikosongkan, apa akibatnya?
+        </summary>
+        <p class="ket" style="margin:7px 0 0">
+          Pendaftaran <strong>tetap bisa dilanjutkan</strong>, tetapi pendaftar
+          <strong>tidak akan menerima informasi apa pun lewat email</strong>,
+          termasuk tiketnya. Sebutkan hal ini ke pendaftar sebelum melanjutkan,
+          dan pastikan nomor WhatsApp-nya benar — hanya lewat nomor itu panitia
+          bisa menghubunginya setelah acara.
+        </p>
+      </details>
+
+      <div class="field" style="margin-top:14px">
+        <span class="judul-field">Kategori Peserta <span class="wajib">*</span></span>
+
+        
+        <div class="ots-segmen" role="radiogroup" aria-label="Kategori peserta">
+          <label>
+            <input type="radio" name="kategori_peserta" value="eksternal"
+                   <?php echo e(old('kategori_peserta', 'eksternal') === 'eksternal' ? 'checked' : ''); ?>>
+            <span>Eksternal · tamu</span>
+          </label>
+          <label>
+            <input type="radio" name="kategori_peserta" value="internal"
+                   <?php echo e(old('kategori_peserta') === 'internal' ? 'checked' : ''); ?>>
+            <span>Internal · siswa</span>
+          </label>
+        </div>
+
+        <p class="bantuan">
+          Bawaannya Eksternal. Pilih Internal hanya bila pendaftar memang siswa
+          Sekolah Rabbani.
+        </p>
+        <?php $__errorArgs = ['kategori_peserta'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><p class="galat"><?php echo e($message); ?></p><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+      </div>
+
+      <div class="field" style="margin-top:16px">
+        <span class="judul-field">Peserta <span class="wajib">*</span></span>
+
+        <?php echo e(-- Isi barisnya dirender server dari old('peserta') — lihat blok <?php
+             di kepala langkah formulir. --}}
+        <div id="wadah-peserta">
+          @foreach ($namaLama as $i => $nama)
+            <div class="ots-peserta">
+              <span class="nomor">{{ $i + 1 }}</span>
+              <input type="text" name="peserta[{{ $i }}][nama_lengkap]"
+                     value="{{ $nama }}" placeholder="Nama lengkap"
+                     autocomplete="off" maxlength="150" required>
+              <button type="button" class="btn-hapus" title="Hapus peserta">×</button>
+            </div>
+          @endforeach
+        </div>
+
+        <button type="button" class="btn-tambah" id="btn-tambah-peserta">+ Tambah peserta</button>
+        <p class="bantuan">
+          Maksimal <strong>{{ $maksPeserta }}</strong> peserta, tersisa
+          <strong id="teks-sisa">{{ $maksPeserta - count($namaLama) }}</strong>.
+          Tekan <strong>Enter</strong> di kolom nama untuk menambah baris berikutnya.
+        </p>
+        @error('peserta')<p class="galat">{{ $message }}</p>@enderror
+        @error('peserta.*.nama_lengkap')<p class="galat">{{ $message }}</p>@enderror
+      </div>
+    </div>
+
+    {{-- ==================== KARTU 2: UNIT (hanya bila perlu) ====================
+         Tidak muncul sama sekali saat unit kerja panitia berhasil dibaca dari
+         data kepegawaian — dan itu keadaan yang diharapkan. Kartu ini adalah
+         jalur cadangan, bukan bagian tetap dari formulir. --}}
+    @unless ($adaLokasi)
+      <div class="kartu" style="margin-top:14px">
+        <h2>Unit</h2>
+
+        @php
+          // Dikelompokkan per kota supaya urutannya terbaca. Seluruh unit
+          // dikirim server di dalam HTML — jumlahnya belasan, dan memilih kota
+          // lebih dulu berarti satu putaran jaringan tambahan di depan antrean.
+          $unitPerKota = collect($daftarUnit)->groupBy('kota')->sortKeys();
+        ?>
+
+        <div class="field <?php $__errorArgs = ['unit'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> salah <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>">
+          <label for="unit">Unit Sekolah Rabbani <span class="wajib">*</span></label>
+          <select name="unit" id="unit" required>
+            <option value="">— pilih unit —</option>
+            <?php $__currentLoopData = $unitPerKota; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $kota => $daftarKotaIni): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+              <optgroup label="{{ $kota); ?>">
+                <?php $__currentLoopData = $daftarKotaIni; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $u): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                  <option value="<?php echo e($u['id']); ?>"
+                          <?php echo e(old('unit') === $u['id'] ? 'selected' : ''); ?>><?php echo e($u['nama']); ?></option>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+              </optgroup>
+            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+          </select>
+          <p class="bantuan">
+            Unit tempat pendaftar ini berada. <strong>Ujung kode unik</strong>
+            mengikuti unit yang dipilih di sini; kotanya ditentukan otomatis.
+          </p>
+          <?php $__errorArgs = ['unit'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><p class="galat"><?php echo e($message); ?></p><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+        </div>
+      </div>
+    <?php endif; ?>
+
+<?php echo $__env->make('pld2026.layout', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>

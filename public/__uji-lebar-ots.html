@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Uji lebar halaman OTS</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 0; padding: 12px; background: #111; color: #eee; }
+  .bingkai { border: 1px solid #666; background: #fff; display: block; margin-bottom: 16px; }
+  #keluaran { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="keluaran">mengukur…</div>
+
+<div id="wadah"></div>
+
+<script>
+// Lebar diuji lewat <iframe>, bukan dengan mengubah ukuran jendela: Chrome di
+// Windows menolak jendela lebih sempit dari ~500px dan diam-diam merender pada
+// lebar lain, sehingga hasilnya tidak bisa dipercaya.
+// SATU lebar per proses Chrome. Tiga iframe sekaligus pernah membuat dua di
+// antaranya belum selesai saat anggaran waktu virtual habis, sehingga hasilnya
+// hanya sebagian — dan sebagian yang diam-diam dianggap "semua lulus" justru
+// lebih berbahaya daripada gagal terang-terangan.
+var LEBAR = [parseInt(new URLSearchParams(location.search).get('lebar') || '400', 10)];
+var selesai = 0;
+var laporan = [];
+
+function periksa(lebar, doc) {
+  var akar = doc.documentElement;
+
+  // scrollWidth > clientWidth = ada sesuatu yang lebih lebar dari layar.
+  var meluap = akar.scrollWidth > akar.clientWidth + 1;
+
+  var terlebar = null;
+  var maks = 0;
+  doc.querySelectorAll('body *').forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.width > maks) { maks = r.width; terlebar = el; }
+  });
+
+  return {
+    lebar: lebar,
+    scrollWidth: akar.scrollWidth,
+    clientWidth: akar.clientWidth,
+    meluap: meluap,
+    terlebar: terlebar
+      ? terlebar.tagName.toLowerCase() + '.' + (terlebar.className || '(tanpa kelas)')
+        + ' = ' + Math.round(maks) + 'px'
+      : '-'
+  };
+}
+
+LEBAR.forEach(function (lebar) {
+  var bingkai = document.createElement('iframe');
+  bingkai.className = 'bingkai';
+  bingkai.width = lebar;
+  bingkai.height = 1400;
+  bingkai.src = '__ots-render.html';
+
+  bingkai.addEventListener('load', function () {
+    // Beri satu putaran supaya CSS dan skrip di dalam bingkai selesai.
+    setTimeout(function () {
+      var lap = periksa(lebar, bingkai.contentDocument);
+      laporan.push(lap);
+      selesai++;
+
+      if (selesai === LEBAR.length) {
+        laporan.sort(function (a, b) { return a.lebar - b.lebar; });
+        document.getElementById('keluaran').textContent = laporan.map(function (l) {
+          return l.lebar + 'px : scrollWidth=' + l.scrollWidth
+            + ' clientWidth=' + l.clientWidth
+            + ' meluap=' + (l.meluap ? 'YA' : 'TIDAK')
+            + '  elemen terlebar: ' + l.terlebar;
+        }).join('\n');
+      }
+    }, 1200);
+  });
+
+  document.getElementById('wadah').appendChild(bingkai);
+});
+</script>
+</body>
+</html>

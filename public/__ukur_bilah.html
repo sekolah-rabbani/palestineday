@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0">
+<div id="keluar">HASIL::
+::SELESAI</div>
+<script>
+var lebar = [320, 360, 412];
+var garis = [];
+var i = 0;
+function jalan() {
+  if (i >= lebar.length) {
+    document.getElementById('keluar').textContent = 'HASIL::' + garis.join('\n') + '::SELESAI';
+    return;
+  }
+  var w = lebar[i++];
+  var f = document.createElement('iframe');
+  f.style.cssText = 'width:' + w + 'px;height:900px;border:0;display:block';
+  f.src = '/pld2026';
+  f.onload = function () {
+    var d = f.contentDocument;
+    var bilah = d.querySelector('.bilah-mikro');
+    var ket = d.querySelector('.bilah-mikro .ket');
+    var len = d.querySelector('.lencana-live');
+    var pin = d.querySelector('.bilah-mikro .pintasan');
+    var cs = f.contentWindow.getComputedStyle(bilah);
+    var dalam = bilah.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var isi = Array.prototype.reduce.call(bilah.children, function (a, el) {
+      return a + el.getBoundingClientRect().width;
+    }, 0) + parseFloat(cs.gap || 0) * (bilah.children.length - 1);
+    var kt = ket.getBoundingClientRect();
+    var pt = pin.getBoundingClientRect();
+    garis.push(
+      'layar=' + w +
+      ' dalam=' + dalam.toFixed(2) +
+      ' isi=' + isi.toFixed(2) +
+      ' luap=' + (isi > dalam + 0.5) +
+      ' | lencana=' + len.getBoundingClientRect().width.toFixed(1) +
+      ' ket=' + kt.width.toFixed(1) + 'x' + kt.height.toFixed(1) +
+      ' tombol=' + pt.width.toFixed(1) +
+      ' | ketKanan=' + kt.right.toFixed(1) + ' tombolKiri=' + pt.left.toFixed(1) +
+      ' tabrakan=' + (kt.right > pt.left + 0.5) +
+      ' | tinggiBilah=' + bilah.getBoundingClientRect().height.toFixed(1)
+    );
+    f.remove();
+    jalan();
+  };
+  document.body.appendChild(f);
+}
+jalan();
+</script>

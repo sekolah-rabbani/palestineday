@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#888">
+<div id="keluar" style="display:none">HASIL::
+::SELESAI</div>
+<div id="panggung" style="overflow:hidden"></div>
+<script>
+var mode = location.hash.replace('#', '') || 'ringkas';
+var w = (location.search.match(/w=(d+)/) || [0,390])[1];
+var f = document.createElement('iframe');
+f.style.cssText = 'width:' + w + 'px;height:1400px;border:0;display:block;background:#fff';
+f.src = '/pld2026';
+f.onload = function () {
+  var d = f.contentDocument, win = f.contentWindow;
+  var blok = null;
+  Array.prototype.some.call(d.querySelectorAll('section.blok'), function (s) {
+    if (s.textContent.indexOf('Transparansi') !== -1) { blok = s; return true; }
+    return false;
+  });
+  var det = d.querySelector('.acc-alokasi');
+  if (mode === 'buka') det.open = true;
+
+  var garis = [];
+  function ukur(tag, el) {
+    if (!el) { garis.push(tag + '=TIDAK ADA'); return; }
+    var r = el.getBoundingClientRect();
+    garis.push(tag + '=' + r.width.toFixed(1) + 'x' + r.height.toFixed(1));
+  }
+  ukur('blok', blok);
+  ukur('strip', d.querySelector('.stat-strip'));
+  ukur('deret', d.querySelector('.stat-strip .deret'));
+  ukur('sumber', d.querySelector('.stat-strip .sumber'));
+  ukur('acc-tertutup', det);
+  det.open = true;
+  ukur('acc-terbuka', det);
+  det.open = (mode === 'buka');
+  garis.push('sel=' + d.querySelectorAll('.stat-strip .butir').length);
+  var luber = false;
+  Array.prototype.forEach.call(d.querySelectorAll('.stat-strip .nilai, .stat-strip .label, .acc-alokasi summary'), function (el) {
+    if (el.scrollWidth > el.clientWidth + 1) luber = true;
+  });
+  garis.push('teks-terpotong=' + luber);
+
+  // Panggung digeser lewat margin negatif, bukan scrollTo: headless
+  // menangkap frame sebelum scroll sempat dilukis ulang. Iframe-nya harus
+  // setinggi seluruh halaman dulu, kalau tidak ia ikut tergeser keluar layar.
+  f.style.height = d.documentElement.scrollHeight + 'px';
+  var y = Math.max(0, blok.getBoundingClientRect().top - 40);
+  f.style.marginTop = '-' + y.toFixed(1) + 'px';
+  document.getElementById('panggung').style.height = '760px';
+
+  document.getElementById('keluar').textContent = 'HASIL::' + garis.join('\n') + '::SELESAI';
+};
+document.getElementById('panggung').appendChild(f);
+</script>

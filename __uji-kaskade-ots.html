@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Uji kaskade kota → unit halaman OTS</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 0; padding: 12px; background: #111; color: #eee; }
+  .bingkai { border: 1px solid #666; background: #fff; display: block; }
+  #keluaran { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div id="keluaran">mengukur…</div>
+<div id="wadah"></div>
+
+<script>
+/*
+ * Yang diuji: apakah daftar Unit Sekolah Rabbani benar-benar TERISI setelah
+ * kota dipilih. Sebelum perbaikan, select-nya `disabled` selamanya dan tidak
+ * ada satu pun kode yang memuat isinya — jadi formulir tidak pernah bisa
+ * dikirim, tanpa pesan galat apa pun.
+ *
+ * Dibuktikan lewat peramban sungguhan, bukan dengan membaca kode: satu-satunya
+ * cara mempercayai kaskade adalah melihat `<option>` benar-benar muncul.
+ */
+var bingkai = document.createElement('iframe');
+bingkai.className = 'bingkai';
+bingkai.width = 1200;
+bingkai.height = 1400;
+bingkai.src = '__ots-render.html';
+
+var catatan = [];
+
+function lapor(teks) {
+  catatan.push(teks);
+  document.getElementById('keluaran').textContent = catatan.join('\n');
+}
+
+bingkai.addEventListener('load', function () {
+  var doc = bingkai.contentDocument;
+  var kota = doc.getElementById('kota');
+  var unit = doc.getElementById('unit');
+
+  if (!kota || !unit) {
+    lapor('GAGAL: select kota/unit tidak ditemukan di halaman');
+    return;
+  }
+
+  lapor('sebelum memilih — kota: ' + kota.options.length + ' opsi,'
+    + ' unit: ' + unit.options.length + ' opsi, unit.disabled=' + unit.disabled);
+
+  // Pilih kota pertama yang punya nilai, lalu beri tahu halaman itu — persis
+  // seperti panitia memilih dari daftar.
+  var kotaUji = null;
+  for (var i = 0; i < kota.options.length; i++) {
+    if (kota.options[i].value) { kotaUji = kota.options[i].value; break; }
+  }
+
+  if (kotaUji === null) {
+    lapor('GAGAL: tidak ada kota yang bisa dipilih');
+    return;
+  }
+
+  kota.value = kotaUji;
+  kota.dispatchEvent(new Event('change', { bubbles: true }));
+
+  // Kaskade memanggil API lewat jaringan, jadi hasilnya ditunggu dengan
+  // polling — bukan dengan jeda tetap yang menebak-nebak.
+  // Ditunggu dengan rantai setTimeout, bukan requestAnimationFrame: di Chrome
+  // headless dengan --virtual-time-budget, rAF baru dilayani saat anggaran
+  // waktunya habis — sehingga putaran pollingnya tidak pernah sempat menulis
+  // hasil. Lihat catatan yang sama di memori proyek.
+  var putaran = 0;
+
+  function tunggu() {
+    putaran++;
+    var sudah = unit.options.length > 1;
+
+    if (sudah || putaran > 40) {
+      lapor('kota dipilih : "' + kotaUji + '"');
+      lapor('sesudah memilih — unit: ' + unit.options.length + ' opsi,'
+        + ' unit.disabled=' + unit.disabled);
+
+      var daftar = [];
+      for (var j = 0; j < Math.min(unit.options.length, 8); j++) {
+        daftar.push('[' + unit.options[j].value + '] ' + unit.options[j].textContent.trim());
+      }
+      lapor('opsi unit    : ' + (daftar.length ? daftar.join(' | ') : '(kosong)'));
+
+      var pesanGalat = doc.querySelector('.galat, .pesan-galat, [role="alert"]');
+      lapor('pesan di halaman: ' + (pesanGalat ? pesanGalat.textContent.trim() : '(tidak ada)'));
+
+      lapor(sudah && !unit.disabled
+        ? '>>> LULUS: unit terisi dan bisa dipilih'
+        : '>>> GAGAL: unit tetap kosong/terkunci');
+      return;
+    }
+
+    setTimeout(tunggu, 250);
+  }
+
+  tunggu();
+});
+
+document.getElementById('wadah').appendChild(bingkai);
+</script>
+</body>
+</html>

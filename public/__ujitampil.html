@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="keluar">HASIL::
+::SELESAI</div>
+<iframe id="f" src="/pld2026" style="width:390px;height:600px;border:0"></iframe>
+<script>
+document.getElementById('f').onload = function () {
+  var d = this.contentDocument, win = this.contentWindow;
+  var s = d.querySelectorAll('.hero-foto span'), n = -1, alamat = '';
+  Array.prototype.forEach.call(s, function (el, i) {
+    if (el.classList.contains('tampil')) { n = i; alamat = el.style.backgroundImage; }
+  });
+  var p = d.querySelector('.hero-foto').getBoundingClientRect();
+  document.getElementById('keluar').textContent = 'HASIL::indeks=' + n +
+    '\npita=' + p.width.toFixed(0) + 'x' + p.height.toFixed(0) +
+    '\nalamat=' + alamat + '::SELESAI';
+};
+</script>

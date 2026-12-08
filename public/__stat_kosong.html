@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#888">
+<div id="keluar" style="display:none">HASIL::
+::SELESAI</div>
+<div id="panggung" style="overflow:hidden"></div>
+<script>
+var f = document.createElement('iframe');
+f.style.cssText = 'width:320px;border:0;display:block;background:#fff';
+f.src = '/pld2026';
+f.onload = function () {
+  var d = f.contentDocument;
+  var blok = null;
+  Array.prototype.some.call(d.querySelectorAll('section.blok'), function (s) {
+    if (s.textContent.indexOf('Transparansi') !== -1) { blok = s; return true; }
+    return false;
+  });
+  var strip = blok.querySelector('.stat-strip');
+  strip.outerHTML = '<p class="stat-kosong">Statistik peserta dan donasi akan tampil di sini begitu pendaftaran pertama terverifikasi panitia.</p>';
+  var k = blok.querySelector('.stat-kosong');
+  var cs = f.contentWindow.getComputedStyle(k);
+  var garis = [
+    'font-size=' + cs.fontSize,
+    'color=' + cs.color,
+    'line-height=' + cs.lineHeight,
+    'lebar=' + k.getBoundingClientRect().width.toFixed(1),
+    'tinggi=' + k.getBoundingClientRect().height.toFixed(1)
+  ];
+  f.style.height = d.documentElement.scrollHeight + 'px';
+  var y = Math.max(0, blok.getBoundingClientRect().top - 40);
+  f.style.marginTop = '-' + y.toFixed(1) + 'px';
+  document.getElementById('panggung').style.height = '200px';
+  document.getElementById('keluar').textContent = 'HASIL::' + garis.join('\n') + '::SELESAI';
+};
+document.getElementById('panggung').appendChild(f);
+</script>

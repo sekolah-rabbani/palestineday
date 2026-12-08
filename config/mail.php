@@ -45,6 +45,89 @@ return [
             'auth_mode' => null,
         ],
 
+        /*
+        |----------------------------------------------------------------------
+        | Palestine Day 2026 — mailer terpisah
+        |----------------------------------------------------------------------
+        | Modul 2026 sengaja TIDAK memakai mailer default di atas.
+        |
+        | Default dibiarkan apa adanya (di .env masih `mailhog`) supaya
+        | perilaku pengiriman email Palestine Day 2025 tidak berubah sama
+        | sekali. Kredensial 2026 dibaca dari variabel PLD2026_MAIL_* yang
+        | terpisah, dan dipanggil eksplisit lewat Mail::mailer('pld2026').
+        |
+        | Karena Laravel hanya meresolusi mail.mailers.<nama> saat dipanggil
+        | eksplisit, penambahan entri ini tidak menyentuh jalur 2025.
+        */
+        'pld2026' => [
+            /*
+            | Transport-nya bisa diganti lewat .env, dan itu ADA PERLUNYA.
+            |
+            | Jaringan kantor/sekolah banyak yang menutup port SMTP (25, 465,
+            | 587) ke luar. Di mesin seperti itu SETIAP host SMTP gagal dengan
+            | "Connection could not be established", dan yang terlihat di meja
+            | pendaftaran cuma "Tiket GAGAL dikirim" — pesan yang sama persis
+            | dengan kegagalan kata sandi, sehingga menyesatkan. Diperiksa
+            | 2026-09-27 di mesin pengembangan: smtp.gmail.com, smtp.sendgrid.net,
+            | smtp.mailgun.org, dan mail.rabbani.sch.id semuanya timeout
+            | (HTTPS ke luar normal).
+            |
+            | Dengan PLD2026_MAIL_TRANSPORT=log, isi suratnya ditulis ke
+            | storage/logs/laravel.log sehingga SELURUH alur tiket — tautan
+            | akses, lampiran QR, halaman hasil — tetap bisa diuji tanpa
+            | jaringan SMTP sama sekali.
+            |
+            | BAWAANNYA 'smtp' dan di server tidak perlu diisi apa pun. Jangan
+            | pernah menyetelnya ke 'log' di server: pendaftar tidak akan
+            | menerima tiketnya, dan tidak ada satu pun galat yang muncul.
+            */
+            'transport' => env('PLD2026_MAIL_TRANSPORT', 'smtp'),
+            'host' => env('PLD2026_MAIL_HOST'),
+            'port' => env('PLD2026_MAIL_PORT', 587),
+            'encryption' => env('PLD2026_MAIL_ENCRYPTION', 'tls'),
+            'username' => env('PLD2026_MAIL_USERNAME'),
+            'password' => env('PLD2026_MAIL_PASSWORD'),
+
+            /*
+            | Batas waktu menyambung ke SMTP, dalam detik.
+            |
+            | SEBELUMNYA null, dan itu bukan "tanpa batas" melainkan "ikuti
+            | default_socket_timeout" — 60 detik di hampir semua pemasangan PHP.
+            | Di meja on-the-spot, panitia menekan "Konfirmasi Selesai" sambil
+            | pendaftar berdiri di depannya: satu percobaan yang menggantung
+            | satu menit berarti antrean berhenti, dan yang terlihat cuma
+            | halaman yang tidak kunjung berpindah.
+            |
+            | 12 detik cukup untuk SMTP yang sehat — sambungan Gmail lazimnya
+            | di bawah 2 detik — dan cukup pendek untuk menyerah pada jaringan
+            | yang memang tidak bisa dihubungi. Bila hosting-nya lambat dan
+            | email sehat ikut terputus, naikkan lewat PLD2026_MAIL_TIMEOUT
+            | tanpa menyentuh berkas ini.
+            */
+            'timeout' => (int) (env('PLD2026_MAIL_TIMEOUT') ?: 12),
+
+            'auth_mode' => null,
+
+            /*
+            | Domain yang dipakai menyusun Message-ID.
+            |
+            | Ini BUKAN kosmetik. Kalau kuncinya tidak ada, Laravel tidak
+            | menyetel apa pun (lihat MailManager::createSwiftMailer), dan
+            | SwiftMailer jatuh ke $_SERVER['SERVER_NAME']. Di server sungguhan
+            | nilainya domain asli, tapi lewat `php artisan serve` nilainya
+            | 127.0.0.1 — dan Message-ID yang terkirim jadi:
+            |
+            |     Message-ID: <a1b2c3...@127.0.0.1>
+            |
+            | Penerima memperlakukannya sebagai tanda surat dibuat mesin lokal,
+            | jadi bobot spamnya naik. Menyetelnya di sini membuat Message-ID
+            | sama di mana pun aplikasinya dijalankan.
+            |
+            | Isi dengan domain pengirimnya (bagian setelah @ pada from_address).
+            */
+            'domain' => env('PLD2026_MAIL_DOMAIN', 'rabbani.sch.id'),
+        ],
+
         'ses' => [
             'transport' => 'ses',
         ],

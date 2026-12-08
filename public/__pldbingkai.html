@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#888}
+/* Tinggi iframe dipatok tinggi sekali, lalu digeser ke atas dengan
+   margin-top negatif (?y=1200). Menggeser elemennya sendiri di dokumen
+   pembungkus — bukan menggulir isinya — supaya tidak bergantung pada
+   peristiwa scroll yang di headless baru dilayani saat anggaran waktu habis.
+
+   ?p=/pld2026/baru/histori untuk memeriksa halaman selain beranda. */
+iframe{width:360px;height:9000px;border:0;display:block;margin:0 auto;background:#fff}
+</style></head>
+<body>
+<iframe id="f"></iframe>
+<script>
+var q = location.search;
+var p = (q.match(/[?&]p=([^&]+)/) || [0, '/pld2026/baru'])[1];
+var y = parseInt((q.match(/[?&]y=(\d+)/) || [0, 0])[1], 10);
+var f = document.getElementById('f');
+f.src = p;
+f.style.marginTop = (-y) + 'px';
+</script>
+</body></html>

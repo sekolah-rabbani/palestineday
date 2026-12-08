@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="keluar">HASIL::
+::SELESAI</div>
+<iframe id="f" src="/pld2026" style="width:390px;height:600px;border:0"></iframe>
+<script>
+var g = [];
+function indeks(d) {
+  var s = d.querySelectorAll('.hero-foto span'), n = -1;
+  Array.prototype.forEach.call(s, function (el, i) { if (el.classList.contains('tampil')) n = i; });
+  return n;
+}
+function geser(win, x1, x2, y) {
+  var pita = win.document.querySelector('.hero-foto');
+  var o = { bubbles: true, cancelable: true, pointerType: 'touch', clientY: y, buttons: 1 };
+  pita.dispatchEvent(new win.PointerEvent('pointerdown', Object.assign({}, o, { clientX: x1 })));
+  for (var x = x1; x !== x2; x += (x2 > x1 ? 10 : -10)) {
+    pita.dispatchEvent(new win.PointerEvent('pointermove', Object.assign({}, o, { clientX: x })));
+  }
+  pita.dispatchEvent(new win.PointerEvent('pointermove', Object.assign({}, o, { clientX: x2 })));
+  pita.dispatchEvent(new win.PointerEvent('pointerup', Object.assign({}, o, { clientX: x2, buttons: 0 })));
+}
+document.getElementById('f').onload = function () {
+  var d = this.contentDocument, win = this.contentWindow;
+  var pita = d.querySelector('.hero-foto');
+  setTimeout(function () {
+    var s = pita.querySelectorAll('span'), n = 0;
+    Array.prototype.forEach.call(s, function (el) { if (el.style.backgroundImage) n++; });
+    g.push('gambar-siap=' + n + '/' + s.length);
+    g.push('tampil-awal=' + indeks(d));
+    // Geser di tengah pita (jauh dari lencana yang menindih di bawah).
+    geser(win, 300, 120, 250);
+    g.push('setelah-geser-kiri=' + indeks(d));
+    geser(win, 120, 300, 250);
+    g.push('setelah-geser-kanan=' + indeks(d));
+    g.push('halaman-masih-utuh=' + (d.querySelector('.hero h1') ? 'ya' : 'TIDAK'));
+    document.getElementById('keluar').textContent = 'HASIL::' + g.join('\n') + '::SELESAI';
+  }, 6000);
+};
+</script>

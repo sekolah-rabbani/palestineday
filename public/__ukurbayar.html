@@ -1,0 +1,234 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ukur bayar</title>
+<style>html,body{margin:0;font:12px monospace}iframe{width:390px;height:6000px;border:0;display:block;visibility:hidden}</style>
+</head>
+<body>
+<pre id="hasil">menunggu…</pre>
+<div id="panggung"></div>
+<script>
+/*
+ * Membandingkan tiga keadaan halaman pembayaran pada lebar 390 px:
+ *
+ *   A. kerangka  — gambar belum tiba (endpoint lambat 30 detik)
+ *   B. termuat   — gambar sudah tiba
+ *   C. kendali   — markup lama: tanpa pembungkus .bingkai-tiket, tanpa
+ *                  atribut width/height, tanpa <span class="tiket-muat">,
+ *                  dan tanpa latar/animasi skeleton
+ *
+ * Yang harus terbukti:
+ *   - A.tiket-gambar tinggi > 0  → kotaknya benar-benar dipesan, bukan nol
+ *   - A.tiket-gambar == B.tiket-gambar  → tidak ada lompatan saat tiket tiba
+ *   - B == C untuk .pld-tiket, .muatan, .aksi, dan tinggi dokumen
+ *     → setelah termuat, tata letaknya sama persis dengan sebelumnya
+ *
+ * Hasil ditulis ke DOM, bukan console.log: headless Chrome tidak
+ * mengembalikan console.log ke stdout.
+ */
+
+var baris = [];
+
+// Tanpa ini, satu galat di tengah rantai membuat halaman diam saja dan tidak
+// ada petunjuk apa pun — hasilnya cuma "menunggu…" selamanya.
+var jejak = [];
+function kirim(t) { fetch('/__uji-hasil.php?d=' + encodeURIComponent(t)); }
+function tanda(t) { jejak.push(t); kirim('jejak: ' + jejak.join(' > ')); }
+
+window.addEventListener('error', function (e) {
+  kirim('GALAT: ' + e.message + '\n' + (e.filename || '') + ':' + (e.lineno || '') +
+        '\njejak: ' + jejak.join(' > '));
+});
+
+function ukur(d, tag) {
+  function kotak(sel) {
+    var el = d.querySelector(sel);
+    if (!el) return null;
+    var r = el.getBoundingClientRect();
+    return { w: +r.width.toFixed(2), h: +r.height.toFixed(2), t: +r.top.toFixed(2) };
+  }
+  var o = {
+    tag: tag,
+    tiket: kotak('.pld-tiket'),
+    bingkai: kotak('.bingkai-tiket'),
+    gambar: kotak('.tiket-gambar'),
+    muatan: kotak('.muatan'),
+    aksi: kotak('.aksi'),
+    muat: kotak('.tiket-muat'),
+    dok: d.documentElement.scrollHeight,
+    natural: (function () { var i = d.querySelector('.tiket-gambar'); return i ? i.naturalWidth + 'x' + i.naturalHeight : '-'; })(),
+    kelas: (function () { var i = d.querySelector('.tiket-gambar'); return i ? i.className : '-'; })()
+  };
+  return o;
+}
+
+// String() wajib: .padEnd hanya ada pada string, sedangkan .t dan .h di sini
+// bertipe angka.
+function pd(v, n) { return String(v).padEnd(n); }
+function wh(b) { return b ? b.w + 'x' + b.h : '-'; }
+
+function tulis(o) {
+  baris.push(pd(o.tag, 11) +
+    ' tiket ' + pd(wh(o.tiket), 16) +
+    ' bingkai ' + pd(wh(o.bingkai), 16) +
+    ' gambar ' + pd(wh(o.gambar), 16) +
+    ' muatan.top ' + pd(o.muatan ? o.muatan.t : '-', 9) +
+    ' aksi.top ' + pd(o.aksi ? o.aksi.t : '-', 9) +
+    ' dok ' + o.dok + '  [' + o.kelas + '] ' + o.natural);
+}
+
+function panggung() {
+  var f = document.createElement('iframe');
+  document.getElementById('panggung').appendChild(f);
+  return f;
+}
+
+// Jangan menunggu kejadian 'load' pada iframe: kejadian itu baru menyala
+// setelah SEMUA gambarnya selesai dimuat, sedangkan di sini justru keadaan
+// "gambar belum tiba" yang harus diukur — kejadiannya tidak akan pernah
+// menyala selama endpoint lambatnya menahan permintaan. Yang ditunggu cukup
+// dokumennya terbentuk dan <img>-nya sudah ada.
+function muat(f, url, siap) {
+  f.src = '/__uji-bayar.html';
+
+  var coba = setInterval(function () {
+    var d;
+    try { d = f.contentDocument; } catch (e) { return; }
+    if (!d) return;
+
+    var img = d.querySelector('.tiket-gambar');
+    if (!img) return;
+
+    clearInterval(coba);
+
+    if (siap) siap(d);
+
+    // Selalu arahkan ke berkas sendiri: alamat di dalam HTML statis menunjuk
+    // ke http://localhost/... yang belum tentu hidup dari sini.
+    if (url) img.src = url;
+  }, 15);
+}
+
+// Elemennya dipungut ulang tiap putaran: dipanggil tepat setelah iframe dibuat,
+// dokumennya sering masih kosong pada putaran pertama.
+function tungguGambar(f, lanjut) {
+  var mulai = Date.now();
+
+  (function cek() {
+    var d;
+    try { d = f.contentDocument; } catch (e) { d = null; }
+
+    var img = d && d.querySelector('.tiket-gambar');
+
+    if (img && img.complete && img.naturalWidth > 0) return lanjut();
+
+    // Berhenti kalau gagal memuat, supaya tidak menggantung selamanya tanpa
+    // jejak apa pun.
+    if (Date.now() - mulai > 15000) {
+      kirim('GAGAL memuat gambar di iframe\njejak: ' + jejak.join(' > '));
+      return;
+    }
+
+    setTimeout(cek, 60);
+  })();
+}
+
+// --- C: kendali, markup lama -------------------------------------------
+function jadikanLama(d) {
+  // Buka pembungkusnya.
+  var bingkai = d.querySelector('.bingkai-tiket');
+  if (bingkai) {
+    var induk = bingkai.parentNode;
+    while (bingkai.firstChild) induk.insertBefore(bingkai.firstChild, bingkai);
+    induk.removeChild(bingkai);
+  }
+
+  var sp = d.querySelector('.tiket-muat');
+  if (sp) sp.remove();
+
+  d.querySelectorAll('.tiket-gambar, #fs-src-tiket img').forEach(function (i) {
+    i.removeAttribute('width');
+    i.removeAttribute('height');
+  });
+}
+
+// Latar dan animasi tidak mungkin menggeser kotak, tapi dinolkan juga supaya
+// perbandingannya benar-benar bersih.
+var CSS_LAMA = '.pld-tiket .tiket-gambar{background:none !important;animation:none !important}';
+
+// Endpoint lambatnya sengaja dilayani proses PHP KEDUA (porta 8902): server
+// bawaan PHP di Windows melayani satu permintaan pada satu waktu, jadi
+// permintaan yang ditahan 30 detik akan memblokir seluruh halaman kalau
+// dilayani proses yang sama.
+var URL_LAMBAT = 'http://127.0.0.1:8902/__uji-lambat.php';
+
+function jalankan() {
+  var fA = panggung();
+
+  tanda('mulai');
+
+  muat(fA, URL_LAMBAT, function () {
+    tanda('A.gambar-diarahkan');
+    // Ukur SEKARANG: permintaannya masih ditahan 30 detik di server, jadi
+    // gambarnya pasti belum tiba.
+    setTimeout(function () {
+      tanda('A.ukur');
+      var oA = ukur(fA.contentDocument, 'A.kerangka');
+      tulis(oA);
+      tanda('A.selesai');
+
+      tanda('C.mulai');
+      var fC = panggung();
+      muat(fC, '/__uji-tiket.png', function (d) {
+        jadikanLama(d);
+        var s = d.createElement('style');
+        s.textContent = CSS_LAMA;
+        d.head.appendChild(s);
+      });
+
+      tungguGambar(fC, function () {
+        tanda('C.termuat');
+        var oC = ukur(fC.contentDocument, 'C.kendali');
+        tulis(oC);
+
+        var fB = panggung();
+        muat(fB, '/__uji-tiket.png');
+        tungguGambar(fB, function () {
+          tanda('B.termuat');
+          var dB = fB.contentDocument;
+          var oB = ukur(dB, 'B.termuat');
+          tulis(oB);
+
+          // JS halaman aslinya baru menambahkan .siap setelah 'load'; pastikan
+          // kelasnya memang terpasang di B.
+          var imgB = dB.querySelector('.tiket-gambar');
+          var bingkaiB = dB.querySelector('.bingkai-tiket');
+          baris.push('');
+          baris.push('B .tiket-gambar  kelas  : ' + imgB.className);
+          baris.push('B .bingkai-tiket kelas  : ' + (bingkaiB ? bingkaiB.className : '-'));
+          baris.push('B .tiket-muat    opacity: ' +
+            dB.defaultView.getComputedStyle(dB.querySelector('.tiket-muat')).opacity);
+
+          baris.push('');
+          baris.push('tinggi gambar  A=' + oA.gambar.h + '  B=' + oB.gambar.h +
+            '  selisih ' + Math.abs(oA.gambar.h - oB.gambar.h).toFixed(2));
+          baris.push('pld-tiket      B=' + oB.tiket.h + '  C=' + oC.tiket.h +
+            '  selisih ' + Math.abs(oB.tiket.h - oC.tiket.h).toFixed(2));
+          baris.push('muatan.top     B=' + oB.muatan.t + '  C=' + oC.muatan.t +
+            '  selisih ' + Math.abs(oB.muatan.t - oC.muatan.t).toFixed(2));
+          baris.push('aksi.top       B=' + oB.aksi.t + '  C=' + oC.aksi.t +
+            '  selisih ' + Math.abs(oB.aksi.t - oC.aksi.t).toFixed(2));
+          baris.push('tinggi dokumen B=' + oB.dok + '  C=' + oC.dok +
+            '  selisih ' + Math.abs(oB.dok - oC.dok));
+
+          // Kirim balik ke server: headless Chrome tidak mengembalikan
+          // console.log ke stdout, dan --dump-dom hanya mau mencetak setelah
+          // halaman selesai dimuat.
+          kirim('SELESAI\n' + baris.join('\n'));
+        });
+      });
+    }, 700);
+  });
+}
+
+jalankan();
+</script>
+</body></html>

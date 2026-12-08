@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="description" content="Palestine Day 2026 — Merajut Asa untuk Palestina. Aksi Macrame serentak bersama Sekolah Rabbani untuk pemecahan rekor MURI." />
+
+
+<link href="http://localhost/assets/images/pl/icon.png" rel="icon">
+
+<title>Palestine Day 2026 — Merajut Asa untuk Palestina</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Palet brand — disalin dari layout.blade.php supaya landing page dan
+       halaman pendaftaran terlihat satu keluarga. */
+    --purple-1:#f3a6ff;
+    --purple-2:#d88dff;
+    --purple-teks:#5c2f8f;
+    --accent:#FFB52E;
+    --accent-teks:#4a2d00;
+    --white:#ffffff;
+    --muted:#777;
+    --dark:#111;
+
+    /* Nuansa serat alami untuk tema macrame. */
+    --fiber-50:#FBF6EF;
+    --fiber-100:#F3E9DC;
+    --fiber-200:#E0C9A6;
+    --fiber-600:#A87E52;
+    --fiber-800:#6B4A2B;
+
+    /* Warna bendera Palestina — dipakai sebagai aksen identitas, bukan hiasan.
+       Sengaja terpisah dari --hijau/--merah di layout.blade.php yang dipakai
+       untuk status pembayaran (itu warna fungsional, ini warna identitas). */
+    --flag-merah:#E4312B;
+    --flag-hijau:#007A3D;
+    --flag-hitam:#000000;
+
+    --radius:16px;
+    --shadow-kartu:0 4px 14px rgba(107,74,43,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Poppins',sans-serif;
+    margin:0;
+    color:var(--dark);
+    background:var(--fiber-50);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+  ::-webkit-scrollbar{display:none}
+
+  /* CONTAINER UTAMA */
+  .main-container{
+    max-width:480px;
+    width:100%;
+    margin:0 auto;
+    position:relative;
+    background:#fff;
+    min-height:100vh;
+    padding-bottom:96px; /* ruang untuk tombol CS yang mengambang */
+  }
+
+  /* ---------------------------------------------------------------
+     HEADER
+     --------------------------------------------------------------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    padding:10px 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--fiber-100);
+  }
+  .merek{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;min-width:0}
+  .merek img{height:32px;width:auto;object-fit:contain;flex:0 0 auto}
+  .merek .teks{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .merek .baris-1{display:flex;align-items:center;gap:5px}
+  .merek .nama{font-size:.8rem;font-weight:800;color:var(--purple-teks);white-space:nowrap}
+  .merek .sub{font-size:.68rem;color:var(--muted)}
+  /* Dua titik merah-hijau: penanda identitas, bukan indikator status. */
+  .bendera{display:inline-flex;gap:3px;flex:0 0 auto}
+  .bendera i{width:6px;height:6px;border-radius:50%;display:block}
+  .bendera i:nth-child(1){background:var(--flag-merah)}
+  .bendera i:nth-child(2){background:var(--flag-hijau)}
+
+  .nav-kanan{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .nav-kanan a{
+    min-height:40px;padding:0 12px;display:flex;align-items:center;
+    font-size:.72rem;font-weight:600;color:var(--fiber-800);text-decoration:none;
+    background:var(--fiber-50);border-radius:999px;white-space:nowrap;
+  }
+  .nav-kanan a:hover{background:var(--fiber-100)}
+
+  /* ---------------------------------------------------------------
+     BILAH MIKRO — status acara + pintasan daftar
+     --------------------------------------------------------------- */
+  .bilah-mikro{
+    position:sticky;top:53px;z-index:30;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:9px 16px;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--fiber-100);
+  }
+  .lencana-live{
+    display:inline-flex;align-items:center;gap:5px;
+    background:var(--fiber-100);border-radius:999px;padding:4px 9px;
+    font-size:.63rem;font-weight:700;color:var(--fiber-800);
+  }
+  .lencana-live i{width:6px;height:6px;border-radius:50%;background:var(--flag-merah);display:block}
+  .bilah-mikro .ket{font-size:.63rem;color:var(--muted)}
+  .bilah-mikro .pintasan{
+    padding:6px 12px;border-radius:999px;text-decoration:none;
+    background:var(--accent);color:var(--accent-teks);
+    font-size:.68rem;font-weight:700;white-space:nowrap;
+  }
+
+  /* ---------------------------------------------------------------
+     HERO
+     --------------------------------------------------------------- */
+  .hero{margin:14px 16px 0;padding:18px 16px;border-radius:var(--radius);position:relative;overflow:hidden;
+    background:linear-gradient(135deg, rgba(243,166,255,.35) 0%, var(--fiber-50) 55%, rgba(255,181,46,.28) 100%);
+    box-shadow:var(--shadow-kartu);display:flex;flex-direction:column;gap:14px;
+  }
+  /* Ornamen simpul macrame — murni SVG, tidak butuh berkas gambar. */
+  .ornamen{position:absolute;right:-46px;bottom:-40px;width:176px;height:176px;opacity:.18;pointer-events:none;color:var(--purple-teks)}
+  .ornamen svg{width:100%;height:100%}
+  .hero > *{position:relative;z-index:1}
+
+  .lencana-muri{
+    align-self:flex-start;display:inline-flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.92);border-radius:999px;padding:6px 12px;
+    font-size:.65rem;font-weight:700;color:var(--fiber-800);
+    box-shadow:0 2px 8px rgba(107,74,43,.1);
+  }
+  .hero h1{font-size:1.75rem;font-weight:800;line-height:1.15;margin:0;color:#4a1f7a;letter-spacing:-.01em}
+  .hero .slogan{font-size:1.02rem;font-weight:700;color:var(--purple-teks);margin:0;display:flex;align-items:center;gap:6px}
+  .hero .slogan .hati{color:var(--flag-hijau);font-size:1rem}
+  .hero .ringkas{font-size:.83rem;color:var(--fiber-800);line-height:1.65;margin:0}
+
+  /* Panggung ornamen — pengganti foto banner. Lihat catatan di kepala file. */
+  .panggung-ornamen{
+    height:132px;border-radius:14px;overflow:hidden;position:relative;
+    background:
+      repeating-linear-gradient(115deg, rgba(0,122,61,.10) 0 10px, rgba(228,49,43,.10) 10px 20px, rgba(255,255,255,.5) 20px 30px),
+      linear-gradient(160deg, var(--fiber-100), var(--fiber-200));
+    display:flex;align-items:flex-end;
+  }
+  .panggung-ornamen .selubung{
+    width:100%;padding:9px 11px;
+    background:linear-gradient(180deg, transparent, rgba(0,0,0,.62));
+    color:#fff;font-size:.68rem;line-height:1.4;
+  }
+  .panggung-ornamen .simpul-dekor{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-58%);
+    width:62px;height:62px;border-radius:50%;
+    border:3px dashed rgba(107,74,43,.4);
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.75);font-size:1.6rem;
+  }
+
+  /* Chip jadwal & lokasi */
+  .chip-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .chip{
+    background:rgba(255,255,255,.95);border-radius:13px;padding:11px;
+    display:flex;flex-direction:column;gap:3px;
+    box-shadow:0 2px 8px rgba(107,74,43,.08);
+  }
+  .chip .judul{font-size:.6rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--purple-teks)}
+  .chip .judul.hijau{color:var(--flag-hijau)}
+  .chip .isi{font-size:.8rem;font-weight:600;color:var(--dark)}
+  .chip .ket{font-size:.68rem;color:var(--muted);line-height:1.4}
+
+  /* Kotak status pendaftaran */
+  .status-box{
+    background:rgba(255,255,255,.95);border-radius:13px;padding:11px 12px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    box-shadow:0 2px 8px rgba(107,74,43,.08);
+  }
+  .status-box .kiri{display:flex;align-items:center;gap:10px;min-width:0}
+  .status-box .ikon{
+    width:34px;height:34px;border-radius:50%;flex:0 0 auto;
+    background:var(--accent);display:flex;align-items:center;justify-content:center;
+    font-size:1rem;position:relative;
+  }
+  .status-box .ikon::after{
+    content:"";position:absolute;top:0;right:0;width:9px;height:9px;
+    border-radius:50%;background:var(--flag-merah);
+  }
+  .status-box .label{font-size:.63rem;color:var(--muted);display:block}
+  .status-box .nilai{font-size:.78rem;font-weight:700;display:block;line-height:1.3}
+  .status-box .tautan{
+    font-size:.7rem;font-weight:700;color:var(--purple-teks);
+    text-decoration:none;white-space:nowrap;flex:0 0 auto;
+  }
+
+  /* ---------------------------------------------------------------
+     KARTU UMUM
+     --------------------------------------------------------------- */
+  .blok{margin:14px 16px 0;padding:16px;border-radius:var(--radius);
+    background:var(--fiber-50);box-shadow:var(--shadow-kartu);
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .blok.putih{background:#fff;border:1px solid var(--fiber-100)}
+  .blok h2{font-size:1.02rem;font-weight:800;margin:0;color:var(--purple-teks);line-height:1.3}
+  .blok p{margin:0;font-size:.82rem;color:var(--fiber-800);line-height:1.7}
+  .blok .tanda{
+    font-size:.6rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--purple-teks);
+  }
+  .blok .tanda.hijau{color:var(--flag-hijau)}
+  .blok .tanda.kuning{color:var(--fiber-600)}
+
+  /* Lencana di dalam kartu */
+  .lencana{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:5px 11px;border-radius:999px;font-size:.63rem;font-weight:700;
+    background:var(--fiber-100);color:var(--fiber-800);
+  }
+  .lencana.ungu{background:rgba(243,166,255,.4);color:#4a1f7a}
+  .lencana.hijau{background:rgba(0,122,61,.12);color:var(--flag-hijau)}
+  .lencana.kuning{background:var(--accent);color:var(--accent-teks)}
+
+  /* Tiga sorotan mikro */
+  .sorotan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:2px}
+  .sorotan div{
+    background:#fff;border-radius:12px;padding:11px 7px;text-align:center;
+    box-shadow:0 2px 8px rgba(107,74,43,.07);
+  }
+  .sorotan .angka{font-size:.86rem;font-weight:800;display:block;margin-top:5px;color:var(--dark)}
+  .sorotan .ket{font-size:.62rem;color:var(--muted);line-height:1.35;display:block}
+  .sorotan .em{font-size:1.15rem}
+
+  /* ---------------------------------------------------------------
+     PENDAFTARAN
+     --------------------------------------------------------------- */
+  .tab-kategori{display:flex;padding:4px;background:var(--fiber-100);border-radius:999px}
+  .tab-kategori button{
+    flex:1;padding:9px 8px;border:none;border-radius:999px;cursor:pointer;
+    background:transparent;color:var(--muted);font-family:inherit;
+    font-size:.74rem;font-weight:600;transition:background .15s,color .15s;
+  }
+  .tab-kategori button.aktif{background:#fff;color:var(--dark);font-weight:700;box-shadow:0 1px 4px rgba(107,74,43,.14)}
+
+  .kartu-harga{
+    border-radius:14px;padding:15px;
+    background:linear-gradient(135deg, var(--fiber-50), rgba(255,181,46,.22));
+    display:flex;flex-direction:column;gap:11px;
+  }
+  .kartu-harga .atas{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .kartu-harga .label{font-size:.68rem;font-weight:700;color:var(--purple-teks)}
+  .kartu-harga .nominal{font-size:1.7rem;font-weight:800;color:var(--dark);line-height:1.1;letter-spacing:-.02em}
+  .kartu-harga .nominal small{font-size:.75rem;font-weight:500;color:var(--muted);letter-spacing:0}
+
+  .fasilitas{display:flex;flex-direction:column;gap:9px;padding-top:3px}
+  .fasilitas .baris{display:flex;align-items:flex-start;gap:9px}
+  .fasilitas .tanda-centang{
+    width:20px;height:20px;border-radius:50%;flex:0 0 auto;margin-top:1px;
+    background:rgba(243,166,255,.55);color:#4a1f7a;
+    display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;
+  }
+  .fasilitas .teks{font-size:.79rem;font-weight:500;line-height:1.5;color:#3d2b1f}
+
+  .catatan-kit{
+    background:rgba(255,255,255,.85);border-radius:11px;padding:10px 11px;
+    display:flex;align-items:flex-start;gap:8px;
+    font-size:.74rem;color:var(--fiber-800);line-height:1.55;
+  }
+
+  /* Ajakan donasi */
+  .ajakan-donasi{
+    border-radius:14px;padding:13px;
+    background:rgba(243,166,255,.25);
+    display:flex;align-items:flex-start;gap:10px;
+  }
+  .ajakan-donasi .em{font-size:1.15rem;line-height:1.2}
+  .ajakan-donasi .judul{font-size:.79rem;font-weight:700;display:block;color:var(--dark)}
+  .ajakan-donasi .ket{font-size:.72rem;color:var(--fiber-800);line-height:1.6;margin:3px 0 0}
+
+  /* Chip nominal donasi */
+  .donasi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .donasi-grid button{
+    padding:9px 4px;border-radius:11px;border:1px solid transparent;cursor:pointer;
+    background:var(--fiber-100);color:var(--fiber-800);
+    font-family:inherit;font-size:.7rem;font-weight:600;transition:background .15s;
+  }
+  .donasi-grid button.aktif{background:var(--accent);color:var(--accent-teks);font-weight:700;border-color:var(--accent)}
+  .ringkas-donasi{font-size:.73rem;font-weight:700;color:var(--purple-teks);text-align:right}
+
+  /* Tombol utama */
+  .btn-utama{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;min-height:50px;padding:14px 20px;border:none;border-radius:999px;
+    background:linear-gradient(90deg, var(--purple-2), var(--accent));
+    color:var(--accent-teks);font-family:inherit;font-size:.92rem;font-weight:800;
+    text-decoration:none;cursor:pointer;
+    box-shadow:0 8px 20px rgba(216,141,255,.42);
+    transition:transform .12s, box-shadow .12s;
+  }
+  .btn-utama:active{transform:scale(.98)}
+  .btn-utama:hover{box-shadow:0 10px 24px rgba(216,141,255,.5)}
+
+  .jaminan{
+    display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+    font-size:.64rem;color:var(--muted);
+  }
+  .jaminan span{display:inline-flex;align-items:center;gap:4px}
+
+  /* ---------------------------------------------------------------
+     STATISTIK
+     --------------------------------------------------------------- */
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat-kartu{
+    background:#fff;border-radius:13px;padding:12px;
+    box-shadow:0 2px 8px rgba(107,74,43,.07);
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .stat-kartu .kepala{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+  .stat-kartu .ikon{
+    width:28px;height:28px;border-radius:50%;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;font-size:.82rem;
+  }
+  .stat-kartu .ikon.kuning{background:var(--accent)}
+  .stat-kartu .ikon.ungu{background:rgba(243,166,255,.5)}
+  .stat-kartu .label{font-size:.68rem;color:var(--muted)}
+  .stat-kartu .angka{font-size:1.02rem;font-weight:800;color:var(--dark);line-height:1.25}
+  .stat-kartu .penanda{font-size:.6rem;font-weight:700;color:var(--flag-hijau);display:inline-flex;align-items:center;gap:4px}
+  .stat-kartu .penanda i{width:5px;height:5px;border-radius:50%;background:var(--flag-hijau);display:block}
+
+  .progres-bungkus{background:#fff;border-radius:13px;padding:12px;box-shadow:0 2px 8px rgba(107,74,43,.07);
+    display:flex;flex-direction:column;gap:7px}
+  .progres-bungkus .baris{display:flex;justify-content:space-between;gap:10px;font-size:.7rem;font-weight:700}
+  .progres-bungkus .baris .kanan{color:var(--flag-hijau)}
+  .progres-latar{height:9px;border-radius:999px;background:var(--fiber-100);overflow:hidden}
+  .progres-isi{height:100%;border-radius:999px;background:linear-gradient(90deg, var(--flag-hijau), var(--accent), var(--purple-2))}
+  .progres-bungkus .catatan{font-size:.68rem;color:var(--muted);line-height:1.5}
+
+  .alokasi{
+    background:#fff;border-radius:13px;padding:12px;
+    box-shadow:0 2px 8px rgba(107,74,43,.07);
+    display:flex;align-items:flex-start;gap:11px;
+  }
+  .alokasi .ikon{
+    width:38px;height:38px;border-radius:50%;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;font-size:1rem;
+  }
+  .alokasi .ikon.merah{background:rgba(228,49,43,.12)}
+  .alokasi .ikon.ungu{background:rgba(243,166,255,.45)}
+  .alokasi .judul{font-size:.78rem;font-weight:700;display:block;color:var(--dark)}
+  .alokasi p{font-size:.72rem;color:var(--fiber-800);line-height:1.6;margin:4px 0 0}
+
+  /* Pemberitahuan kalau statistik tidak bisa dihitung */
+  .stat-kosong{
+    background:#fff;border-radius:13px;padding:14px;
+    box-shadow:0 2px 8px rgba(107,74,43,.07);
+    font-size:.76rem;color:var(--fiber-800);line-height:1.65;text-align:center;
+  }
+
+  /* ---------------------------------------------------------------
+     ALUR
+     --------------------------------------------------------------- */
+  .alur{position:relative;display:flex;flex-direction:column;gap:14px}
+  .alur::before{
+    content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;
+    background:var(--fiber-100);
+  }
+  .alur .langkah{position:relative;display:flex;align-items:flex-start;gap:11px}
+  .alur .nomor{
+    width:32px;height:32px;border-radius:50%;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.8rem;font-weight:800;position:relative;z-index:1;
+  }
+  .alur .nomor.satu{background:var(--purple-2);color:#3d0a63}
+  .alur .nomor.dua{background:var(--accent);color:var(--accent-teks)}
+  .alur .nomor.tiga{background:var(--flag-hijau);color:#fff}
+  .alur .isi{background:#fff;border-radius:13px;padding:12px;flex:1;
+    box-shadow:0 2px 8px rgba(107,74,43,.07)}
+  .alur .isi .judul{font-size:.78rem;font-weight:700;display:block;color:var(--dark)}
+  .alur .isi p{font-size:.73rem;color:var(--fiber-800);line-height:1.65;margin:5px 0 0}
+  .alur .isi p.rincian{display:flex;align-items:flex-start;gap:7px;margin-top:6px}
+  .alur .isi p.rincian i{width:6px;height:6px;border-radius:50%;display:block;margin-top:6px;flex:0 0 auto}
+
+  /* ---------------------------------------------------------------
+     MAKNA WARNA — pengganti galeri foto
+     --------------------------------------------------------------- */
+  .swatch-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .swatch{
+    background:#fff;border-radius:13px;overflow:hidden;
+    box-shadow:0 2px 8px rgba(107,74,43,.07);
+  }
+  .swatch .warna{height:56px}
+  .swatch .warna.hijau{background:linear-gradient(135deg,#0a9e51,var(--flag-hijau))}
+  .swatch .warna.merah{background:linear-gradient(135deg,#f2564f,var(--flag-merah))}
+  .swatch .warna.hitam{background:linear-gradient(135deg,#3a3a3a,var(--flag-hitam))}
+  .swatch .warna.putih{background:linear-gradient(135deg,#fff,var(--fiber-100));border-bottom:1px solid var(--fiber-100)}
+  .swatch .ket{padding:10px;font-size:.68rem;line-height:1.55;color:var(--fiber-800)}
+  .swatch .ket strong{display:block;font-size:.73rem;color:var(--dark);margin-bottom:2px}
+
+  /* ---------------------------------------------------------------
+     FAQ
+     --------------------------------------------------------------- */
+  .faq-item{
+    background:#fff;border-radius:13px;overflow:hidden;
+    box-shadow:0 2px 8px rgba(107,74,43,.07);
+  }
+  .faq-item summary{
+    padding:13px 14px;cursor:pointer;list-style:none;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:.78rem;font-weight:700;color:var(--dark);line-height:1.45;
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary .tanda-buka{
+    color:var(--purple-2);font-size:1.1rem;font-weight:700;flex:0 0 auto;
+    transition:transform .25s ease;line-height:1;
+  }
+  .faq-item[open] summary .tanda-buka{transform:rotate(45deg)}
+  .faq-item .jawab{
+    padding:0 14px 13px;font-size:.74rem;color:var(--fiber-800);line-height:1.75;
+  }
+  .faq-item .jawab strong{color:var(--dark)}
+
+  /* ---------------------------------------------------------------
+     KOLABORASI & FOOTER
+     --------------------------------------------------------------- */
+  .kolaborasi{text-align:center;align-items:center}
+  .kolaborasi img{height:42px;width:auto;object-fit:contain;max-width:100%}
+  .kolaborasi .ket{font-size:.72rem;color:var(--fiber-800);line-height:1.7;max-width:340px;margin:0 auto}
+
+  footer{
+    margin:22px 16px 0;padding:20px 16px;border-radius:var(--radius);
+    background:var(--flag-hitam);color:rgba(255,255,255,.78);
+    display:flex;flex-direction:column;gap:14px;text-align:center;
+  }
+  footer img{height:38px;width:auto;object-fit:contain;margin:0 auto;filter:brightness(0) invert(1)}
+  footer .judul{font-size:1rem;font-weight:800;color:#fff;margin:0}
+  footer .slogan{font-size:.74rem;color:rgba(255,255,255,.62);margin:3px 0 0}
+  footer .alamat{font-size:.7rem;color:rgba(255,255,255,.5);line-height:1.65;margin:6px 0 0}
+  footer .kanal{display:flex;flex-direction:column;gap:9px}
+  footer .kanal a{
+    min-height:46px;padding:0 16px;border-radius:999px;text-decoration:none;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    font-size:.79rem;font-weight:700;
+  }
+  footer .kanal .wa{background:var(--accent);color:var(--accent-teks)}
+  footer .kanal .ig{background:rgba(255,255,255,.12);color:#fff}
+
+  /* Tombol CS mengambang */
+  .cs-mengambang{
+    position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+    z-index:45;
+    display:inline-flex;align-items:center;gap:7px;
+    padding:12px 20px;border-radius:999px;text-decoration:none;
+    background:var(--flag-hijau);color:#fff;
+    font-size:.79rem;font-weight:700;
+    box-shadow:0 8px 22px rgba(0,122,61,.4);
+  }
+  .cs-mengambang:active{transform:translateX(-50%) scale(.96)}
+
+  /* Penyesuaian layar lebar */
+  @media (min-width:900px){
+    body{background:#efe7f7}
+    .main-container{
+      margin:24px auto;border-radius:22px;overflow:hidden;
+      box-shadow:0 18px 50px rgba(76,31,122,.18);
+    }
+  }
+</style>
+</head>
+<body>
+<div class="main-container">
+
+  
+  <header>
+    <a class="merek" href="http://localhost/pld2026">
+      <img src="http://localhost/assets/images/pl/logo_all.png" alt="Palestine Day 2026">
+      <span class="teks">
+        <span class="baris-1">
+          <span class="nama">Palestine Day 2026</span>
+          <span class="bendera" aria-hidden="true"><i></i><i></i></span>
+        </span>
+        <span class="sub">Beranda</span>
+      </span>
+    </a>
+    <nav class="nav-kanan">
+      <a href="http://localhost/pld2026/cek">Cek Pendaftaran</a>
+    </nav>
+  </header>
+
+  
+  <div class="bilah-mikro">
+    <span style="display:flex;align-items:center;gap:8px;min-width:0">
+      <span class="lencana-live"><i></i> Pendaftaran Dibuka</span>
+      <span class="ket">Rekor MURI Macrame</span>
+    </span>
+    <a class="pintasan" href="#daftar">Daftar Rp 15.000</a>
+  </div>
+
+  
+  <section class="hero">
+    <div class="ornamen" aria-hidden="true">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 100 100">
+        <path d="M10,10 C30,40 20,70 50,90 C80,70 70,40 90,10"/>
+        <path d="M20,10 C40,40 30,70 50,85 C70,70 60,40 80,10"/>
+        <circle cx="50" cy="50" r="8" fill="currentColor" fill-opacity="0.2"/>
+        <line x1="50" y1="58" x2="50" y2="98" stroke-dasharray="2 2"/>
+      </svg>
+    </div>
+
+    <span class="lencana-muri">🏆 Pemecahan Rekor MURI Macrame</span>
+
+    <div>
+      <h1>Palestine Day 2026</h1>
+      <p class="slogan">Merajut Asa untuk Palestina <span class="hati">💚</span></p>
+    </div>
+
+    <p class="ringkas">
+      Satu simpul, sejuta harapan. Bergabung dalam gerakan solidaritas membuat karya
+      macrame bernuansa Palestina bersama ribuan saudara se-Indonesia.
+    </p>
+
+    
+    <div class="panggung-ornamen">
+      <div class="simpul-dekor" aria-hidden="true">🧶</div>
+      <div class="selubung">
+        Simbol keteguhan &amp; rajutan perdamaian — warna bendera Palestina pada setiap simpul
+      </div>
+    </div>
+
+    
+    <div class="chip-grid">
+      <div class="chip">
+        <span class="judul">Jadwal Acara</span>
+        <span class="isi">Segera Diumumkan</span>
+        <span class="ket">Menunggu penetapan panitia</span>
+      </div>
+      <div class="chip">
+        <span class="judul hijau">Lokasi</span>
+        <span class="isi">Hybrid</span>
+        <span class="ket">Serentak di unit Sekolah Rabbani</span>
+      </div>
+    </div>
+
+    <div class="status-box">
+      <span class="kiri">
+        <span class="ikon">⏱️</span>
+        <span>
+          <span class="label">Status Pendaftaran</span>
+          <span class="nilai">Dibuka — Kit Macrame tersedia</span>
+        </span>
+      </span>
+      <a class="tautan" href="http://localhost/pld2026/pendaftaran">Amankan →</a>
+    </div>
+  </section>
+
+  
+  <section class="blok">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <span class="lencana ungu">🥇 Kandidat Resmi MURI</span>
+      <span class="lencana hijau">Persiapan Matang</span>
+    </div>
+
+    <h2>Aksi Nyata Merajut Bersama Se-Indonesia</h2>
+    <p>
+      Aksi nyata pembuatan Macrame serentak bernuansa Palestina di seluruh unit
+      Sekolah Rabbani, terkoneksi secara hybrid menuju pencatatan rekor nasional.
+    </p>
+
+    <div class="sorotan">
+      <div>
+        <span class="em">👥</span>
+        <span class="angka">Serentak</span>
+        <span class="ket">Peserta se-Indonesia</span>
+      </div>
+      <div>
+        <span class="em">🧵</span>
+        <span class="angka">Kit Eksklusif</span>
+        <span class="ket">Benang macrame lengkap</span>
+      </div>
+      <div>
+        <span class="em">📜</span>
+        <span class="angka">E-Sertifikat</span>
+        <span class="ket">Bagi peserta terverifikasi</span>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="blok putih" id="daftar">
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <span class="tanda kuning">Tiket Partisipasi</span>
+        <span class="lencana kuning">Slot Terbatas</span>
+      </div>
+      <h2 style="margin-top:6px">Pendaftaran Macrame Kit</h2>
+      <p style="margin-top:5px;font-size:.76rem;color:var(--muted)">
+        Pilih jalur kepesertaan Anda, lalu lengkapi data peserta pada formulir.
+      </p>
+    </div>
+
+    
+    <div class="tab-kategori" role="tablist">
+      <button type="button" id="tab-internal" class="aktif" onclick="pilihKategori('internal')">Internal Rabbani</button>
+      <button type="button" id="tab-eksternal" onclick="pilihKategori('eksternal')">Eksternal / Umum</button>
+    </div>
+
+    <div class="kartu-harga">
+      <div class="atas">
+        <div>
+          <span class="label">Biaya Investasi Kit Resmi</span>
+          <div class="nominal">
+            Rp 15.000
+            <small>/ orang</small>
+          </div>
+        </div>
+        <span class="lencana hijau">✓ Sudah termasuk kit</span>
+      </div>
+
+      <div class="fasilitas">
+        <div class="baris">
+          <span class="tanda-centang">✓</span>
+          <span class="teks">Kit Macrame bernuansa Palestina — benang dan bahan praktek lengkap</span>
+        </div>
+        <div class="baris">
+          <span class="tanda-centang">✓</span>
+          <span class="teks">Nomor peserta &amp; QR barcode untuk presensi resmi</span>
+        </div>
+        <div class="baris">
+          <span class="tanda-centang">✓</span>
+          <span class="teks">E-sertifikat bagi peserta yang terverifikasi hadir pada hari pelaksanaan</span>
+        </div>
+      </div>
+
+      <div class="catatan-kit" id="catatan-kit">
+        <span aria-hidden="true">🚚</span>
+        <span>Kit diserahkan langsung melalui unit Sekolah Rabbani yang Anda pilih saat mendaftar.</span>
+      </div>
+    </div>
+
+    <div class="ajakan-donasi">
+      <span class="em" aria-hidden="true">🤲</span>
+      <span>
+        <span class="judul">Donasi Palestine Day</span>
+        <p class="ket">
+          Biaya Rp 15.000 murni untuk perlengkapan
+          Macrame. Donasi kemanusiaan diisi terpisah pada formulir pendaftaran.
+        </p>
+      </span>
+    </div>
+
+    
+    <div>
+      <span style="font-size:.74rem;font-weight:700;color:var(--dark)">Perkiraan total jika menambah donasi:</span>
+      <div class="donasi-grid" style="margin-top:9px">
+                  <button type="button" onclick="pilihDonasi(this, 25000)">
+            +25rb
+          </button>
+                  <button type="button" onclick="pilihDonasi(this, 50000)">
+            +50rb
+          </button>
+                  <button type="button" onclick="pilihDonasi(this, 100000)">
+            +100rb
+          </button>
+                <button type="button" onclick="pilihDonasi(this, null)">Bebas</button>
+      </div>
+      <p class="ringkas-donasi" id="ringkas-donasi" style="margin-top:8px"></p>
+    </div>
+
+    <div>
+      <a class="btn-utama" href="http://localhost/pld2026/pendaftaran">
+        <span aria-hidden="true">📝</span>
+        <span>DAFTAR SEKARANG</span>
+      </a>
+      <div class="jaminan" style="margin-top:10px">
+        <span>🔒 Pembayaran QRIS / Transfer</span>
+        <span>✅ Diverifikasi panitia</span>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="blok">
+    <div>
+      <span class="tanda">Transparansi</span>
+      <h2 style="margin-top:4px">Statistik &amp; Dampak Solidaritas</h2>
+    </div>
+
+          
+      <div class="stat-kosong">
+        Statistik peserta dan donasi akan tampil di sini begitu pendaftaran
+        pertama terverifikasi panitia.
+      </div>
+    
+    <div>
+      <span style="font-size:.76rem;font-weight:700;color:var(--dark)">Alokasi penyaluran donasi:</span>
+      <div style="display:flex;flex-direction:column;gap:9px;margin-top:9px">
+        <div class="alokasi">
+          <span class="ikon merah" aria-hidden="true">🩺</span>
+          <span>
+            <span class="judul">Bantuan Kemanusiaan &amp; Medis</span>
+            <p>Penyediaan pangan darurat, air bersih, obat-obatan, dan kebutuhan musim dingin bagi keluarga di kamp pengungsian Palestina.</p>
+          </span>
+        </div>
+        <div class="alokasi">
+          <span class="ikon ungu" aria-hidden="true">🎓</span>
+          <span>
+            <span class="judul">Beasiswa Generasi Harapan</span>
+            <p>Dukungan dana pendidikan anak guru/karyawan, anak yatim, dhuafa, dan santri berprestasi.</p>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="blok putih">
+    <div>
+      <span class="tanda kuning">Langkah Partisipasi</span>
+      <h2 style="margin-top:4px">Alur Mengikuti Acara</h2>
+    </div>
+
+    <div class="alur">
+      <div class="langkah">
+        <span class="nomor satu">1</span>
+        <div class="isi">
+          <span class="judul">Pendaftaran &amp; Pembayaran</span>
+          <p>
+            Isi formulir data diri, tentukan kategori (Internal/Eksternal) beserta unit
+            Sekolah Rabbani, lalu selesaikan pembayaran. Simpan nomor pendaftaran Anda.
+          </p>
+        </div>
+      </div>
+
+      <div class="langkah">
+        <span class="nomor dua">2</span>
+        <div class="isi">
+          <span class="judul">Verifikasi &amp; Penyerahan Kit</span>
+          <p>Setelah panitia memverifikasi pembayaran, kit Macrame diserahkan sesuai unit pilihan Anda.</p>
+          <p class="rincian">
+            <i style="background:var(--purple-2)"></i>
+            <span><strong>Internal:</strong> diserahkan melalui unit Sekolah Rabbani masing-masing.</span>
+          </p>
+          <p class="rincian">
+            <i style="background:var(--accent)"></i>
+            <span><strong>Eksternal:</strong> diambil di unit Sekolah Rabbani yang dipilih saat mendaftar.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="langkah">
+        <span class="nomor tiga">3</span>
+        <div class="isi">
+          <span class="judul">Hari Pelaksanaan</span>
+          <p>
+            Presensi dengan scan QR di lokasi atau tautan daring. Merajut bersama
+            instruktur secara serentak — kehadiran inilah yang dicatat untuk
+            e-sertifikat dan pencatatan rekor.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  
+  <section class="blok">
+    <div>
+      <span class="tanda hijau">Makna Karya</span>
+      <h2 style="margin-top:4px">Warna Palestina pada Setiap Simpul</h2>
+      <p style="margin-top:5px;font-size:.76rem">
+        Setiap kit memuat benang dengan empat warna yang menyusun identitas Palestina.
+      </p>
+    </div>
+
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="warna hitam"></div>
+        <div class="ket"><strong>Hitam</strong>Keteguhan dan kesabaran menghadapi kesulitan.</div>
+      </div>
+      <div class="swatch">
+        <div class="warna putih"></div>
+        <div class="ket"><strong>Putih</strong>Harapan dan perdamaian yang terus dijaga.</div>
+      </div>
+      <div class="swatch">
+        <div class="warna hijau"></div>
+        <div class="ket"><strong>Hijau</strong>Kesuburan tanah dan keberkahan yang dirawat bersama.</div>
+      </div>
+      <div class="swatch">
+        <div class="warna merah"></div>
+        <div class="ket"><strong>Merah</strong>Keberanian dan pengorbanan yang tidak dilupakan.</div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="blok">
+    <div>
+      <span class="tanda">Tanya Jawab</span>
+      <h2 style="margin-top:4px">Pertanyaan yang Sering Diajukan</h2>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <details class="faq-item">
+        <summary>Siapa saja yang boleh ikut? <span class="tanda-buka">+</span></summary>
+        <div class="jawab">
+          Terbuka bagi siapa saja — siswa, guru, orang tua murid, keluarga besar
+          Sekolah Rabbani, maupun masyarakat umum dan komunitas perajut di seluruh
+          Indonesia. Saat mendaftar, pilih kategori <strong>Internal</strong> bila Anda
+          warga Sekolah Rabbani, atau <strong>Eksternal</strong> bila dari luar.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Bagaimana cara mengambil kit Macrame? <span class="tanda-buka">+</span></summary>
+        <div class="jawab">
+          Peserta <strong>Internal</strong> menerima kit melalui unit Sekolah Rabbani
+          masing-masing. Peserta <strong>Eksternal</strong> mengambil kit di unit
+          Sekolah Rabbani yang dipilih saat mendaftar. Unit ditentukan saat mengisi
+          formulir, jadi pastikan pilihannya sudah benar.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Apakah donasi sudah termasuk biaya Rp 15.000? <span class="tanda-buka">+</span></summary>
+        <div class="jawab">
+          Belum. Biaya Rp 15.000 per orang murni
+          untuk pengadaan kit Macrame. Donasi Palestine Day diisi terpisah pada formulir
+          pendaftaran, dan disalurkan untuk program kemanusiaan Palestina.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Apakah peserta mendapat e-sertifikat? <span class="tanda-buka">+</span></summary>
+        <div class="jawab">
+          Ya. Peserta terdaftar yang <strong>kehadirannya terverifikasi</strong> pada hari
+          pelaksanaan akan menerima e-sertifikat. Karena itu presensi dengan scan QR
+          penting untuk dilakukan — kehadiran yang tidak tercatat tidak bisa diterbitkan
+          sertifikatnya di kemudian hari.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Bagaimana cara memeriksa status pendaftaran saya? <span class="tanda-buka">+</span></summary>
+        <div class="jawab">
+          Buka halaman <a href="http://localhost/pld2026/cek" style="color:var(--purple-teks);font-weight:700">Cek Pendaftaran</a>.
+          Masukkan nomor pendaftaran bersama email yang Anda pakai saat mendaftar, atau
+          cukup emailnya saja — nomor pendaftaran akan dikirimkan ke kotak masuk Anda.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Belum bisa merajut, apakah tetap boleh ikut? <span class="tanda-buka">+</span></summary>
+        <div class="jawab">
+          Boleh. Kegiatan ini dipandu instruktur secara serentak dari awal, dan tujuannya
+          memang merajut bersama — bukan lomba keterampilan. Pemula justru bagian terbesar
+          dari peserta.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  
+  <section class="blok kolaborasi">
+    <span class="tanda kuning">Kolaborasi Kemanusiaan</span>
+    <img src="http://localhost/assets/images/pl/logo_all.png" alt="Sekolah Rabbani, Sedekah Recehan, dan Palestine Day 2026">
+    <p class="ket">
+      Diselenggarakan oleh <strong>Sekolah Rabbani</strong>, berkolaborasi dengan
+      <strong>Sedekah Recehan</strong>.
+    </p>
+  </section>
+
+  
+  <footer>
+    <img src="http://localhost/assets/images/pl/logo_all.png" alt="Palestine Day 2026">
+    <div>
+      <p class="judul">Palestine Day 2026</p>
+      <p class="slogan">Merajut Asa untuk Palestina</p>
+      <p class="alamat">Jln. A.H. Nasution No. 285, Pasirwangi, Kec. Ujung Berung, Kota Bandung, Jawa Barat</p>
+    </div>
+    <div class="kanal">
+      <a class="wa" href="https://wa.me/6285117795472" target="_blank" rel="noopener">
+        <span aria-hidden="true">💬</span>
+        <span>Hubungi Panitia</span>
+      </a>
+      <a class="ig" href="https://instagram.com/sekolahrabbani" target="_blank" rel="noopener">
+        <span aria-hidden="true">📷</span>
+        <span>&#64;sekolahrabbani</span>
+      </a>
+    </div>
+  </footer>
+
+</div>
+
+
+<a class="cs-mengambang"
+   href="https://wa.me/6285117795472?text=Halo%20Admin%20Palestine%20Day%202026%2C%20saya%20ingin%20bertanya%20seputar%20pendaftaran."
+   target="_blank" rel="noopener">
+  <span aria-hidden="true">💬</span>
+  <span>Bantuan CS</span>
+</a>
+
+<script>
+(function () {
+  'use strict';
+
+  var BIAYA_PER_ORANG = 15000;
+
+  function rupiah(n) {
+    return 'Rp ' + Number(n).toLocaleString('id-ID');
+  }
+
+  /* ---------------------------------------------------------------
+     Kategori — hanya mengubah keterangan penyerahan kit.
+     Pilihan kategori yang sebenarnya dikirim ke sistem ditentukan di
+     formulir pendaftaran, bukan di halaman ini.
+     --------------------------------------------------------------- */
+  var catatanKit = document.getElementById('catatan-kit');
+  var tabInternal = document.getElementById('tab-internal');
+  var tabEksternal = document.getElementById('tab-eksternal');
+
+  var CATATAN = {
+    internal: '<span aria-hidden="true">🚚</span><span>Kit diserahkan langsung melalui unit Sekolah Rabbani yang Anda pilih saat mendaftar.</span>',
+    eksternal: '<span aria-hidden="true">🏫</span><span>Kit diambil di unit Sekolah Rabbani yang Anda tentukan pada formulir pendaftaran.</span>'
+  };
+
+  window.pilihKategori = function (kategori) {
+    tabInternal.classList.toggle('aktif', kategori === 'internal');
+    tabEksternal.classList.toggle('aktif', kategori === 'eksternal');
+    catatanKit.innerHTML = CATATAN[kategori] || CATATAN.internal;
+  };
+
+  /* ---------------------------------------------------------------
+     Perkiraan total — donasi sesungguhnya diisi di formulir.
+     --------------------------------------------------------------- */
+  var ringkas = document.getElementById('ringkas-donasi');
+  var tombolDonasi = document.querySelectorAll('.donasi-grid button');
+
+  function perbaruiRingkas(nominalTambahan) {
+    if (nominalTambahan === null) {
+      ringkas.textContent = 'Nominal donasi bebas Anda isi sendiri pada formulir pendaftaran.';
+      return;
+    }
+    ringkas.textContent = 'Perkiraan per orang: ' + rupiah(BIAYA_PER_ORANG + nominalTambahan) +
+      ' (kit ' + rupiah(BIAYA_PER_ORANG) + ' + donasi ' + rupiah(nominalTambahan) + ')';
+  }
+
+  window.pilihDonasi = function (btn, nominal) {
+    tombolDonasi.forEach(function (b) { b.classList.remove('aktif'); });
+    btn.classList.add('aktif');
+    perbaruiRingkas(nominal);
+  };
+
+  // Keadaan awal: tampilkan hitungan tanpa donasi supaya barisnya tidak kosong.
+  perbaruiRingkas(0);
+})();
+</script>
+</body>
+</html>

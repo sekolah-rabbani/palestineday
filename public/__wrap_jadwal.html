@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body{margin:0;background:#888}iframe{width:360px;height:1150px;border:0;display:block}
+#hasil{font:12px monospace;background:#000;color:#0f0;padding:8px;white-space:pre;margin:0}</style>
+<pre id="hasil">menunggu...</pre>
+<iframe id="f" src="/pld2026"></iframe>
+<script>
+// Sengaja memakai setTimeout berulang, bukan requestAnimationFrame: di
+// headless, rAF baru dilayani saat --virtual-time-budget habis, jadi
+// pengukuran di dalamnya tidak pernah tercetak sebelum DOM dibuang.
+var out = [], coba = 0;
+function ukur() {
+  coba++;
+  var f = document.getElementById('f');
+  var d = f.contentDocument;
+  var chip = d && d.querySelector('.chip-jadwal');
+  var tgl  = d && d.querySelector('.isi-hariH .tanggal');
+  if (!chip || !tgl) {
+    if (coba < 60) { setTimeout(ukur, 100); } else { document.getElementById('hasil').textContent = 'GAGAL: elemen tidak ditemukan'; }
+    return;
+  }
+  var lh = parseFloat(getComputedStyle(tgl).lineHeight);
+  var h  = tgl.getBoundingClientRect().height;
+  out.push('lebar chip   : ' + chip.clientWidth);
+  out.push('tinggi chip  : ' + chip.getBoundingClientRect().height.toFixed(1));
+  out.push('tinggi teks  : ' + h.toFixed(1) + '  (line-height ' + lh.toFixed(1) + ')');
+  out.push('baris tanggal: ' + Math.round(h / lh));
+  out.push('teks         : ' + JSON.stringify(tgl.textContent.trim()));
+  out.push('chip meluap? : ' + (chip.scrollWidth > chip.clientWidth ? 'YA' : 'tidak'));
+  out.push('halaman meluap? : ' + (d.documentElement.scrollWidth > d.documentElement.clientWidth ? 'YA' : 'tidak'));
+  document.getElementById('hasil').textContent = out.join('\n');
+}
+setTimeout(ukur, 100);
+</script>

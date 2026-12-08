@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0">
+<div id="hasil" style="font:12px monospace;white-space:pre-wrap"></div>
+<div style="display:none"><span class="ket" data-hitung-batas=""><span data-hitung-mundur>x</span></span></div>
+<script>
+var out=[], tulis=function(s){out.push(s);};
+var lebar=[320,360,412], i=0, dokAkhir=null;
+
+function ukur(){
+  if(i>=lebar.length) return ujiSkrip();
+  var w=lebar[i++];
+  var f=document.createElement('iframe');
+  f.width=w; f.style.cssText='height:900px;border:0;display:block'; f.src='/pld2026';
+  f.onload=function(){
+    try{
+      var d=f.contentDocument;
+      var k=d.querySelector('.bilah-mikro .ket'), bar=d.querySelector('.bilah-mikro');
+      var l=d.querySelector('.lencana-live'), b=d.querySelector('.bilah-mikro .pintasan');
+      tulis('NYATA layar='+w+' lencana='+l.offsetWidth+'px ket="'+k.textContent.trim()+
+            '" ketLuas='+Math.round(k.getBoundingClientRect().width)+
+            'px pintasan='+b.offsetWidth+'px | bilahDalam='+(bar.clientWidth-32)+
+            'px totalIsi='+(l.offsetWidth+k.getBoundingClientRect().width+b.offsetWidth+18)+
+            'px MELUAP='+((l.offsetWidth+k.getBoundingClientRect().width+b.offsetWidth+18)>(bar.clientWidth-32))+
+            ' tinggiBilah='+Math.round(bar.getBoundingClientRect().height));
+      if(w===412) dokAkhir=d;
+    }catch(e){ tulis('GALAT NYATA '+w+': '+e.message); }
+    f.remove(); ukur();
+  };
+  document.body.appendChild(f);
+}
+
+function ujiSkrip(){
+  try{
+    var kode=null, skrip=dokAkhir.querySelectorAll('script');
+    for(var s=0;s<skrip.length;s++){
+      var t=skrip[s].textContent, m=t.indexOf('Hitung mundur penutupan pendaftaran');
+      if(m===-1) continue;
+      var buka=t.indexOf('(function () {',m), j=buka, dalam=0, akhir=-1;
+      for(;j<t.length;j++){
+        if(t.substr(j,14)==='(function () {'){dalam++;j+=13;}
+        else if(t.substr(j,5)==='})();'){dalam--;if(dalam===0){akhir=j+5;break;}j+=4;}
+      }
+      kode=t.slice(buka,akhir); break;
+    }
+    tulis('\nSKRIP ASLI '+kode.length+' karakter, punyaPenanda='+(kode.indexOf('jamMenitDetik')>-1));
+    var ket=document.querySelector('[data-hitung-batas]');
+    var teks=ket.querySelector('[data-hitung-mundur]');
+    var DASAR=Date.UTC(2026,10,4,7,0,0);
+    ket.setAttribute('data-hitung-batas',new Date(DASAR).toISOString());
+    var cb=null;
+    window.setInterval=function(fn){cb=fn;return 1;}; window.clearInterval=function(){cb=null;};
+    var sekarang=DASAR-3*86400*1000; Date.now=function(){return sekarang;};
+    new Function(kode)();
+    var jalan=function(sisa){sekarang=DASAR-sisa*1000;if(cb)cb();
+      tulis('sisa='+String(sisa).padStart(9)+'s -> "'+teks.textContent+'"  jamJalan='+(cb!==null));};
+    jalan(41*86400+5*3600+12*60+34);
+    jalan(86430); jalan(86400); jalan(86399); jalan(3661); jalan(3);
+    tulis('--- lewat tenggat ---');
+    jalan(-1); jalan(-7200);
+  }catch(e){ tulis('GALAT SKRIP: '+e.message); }
+  selesai();
+}
+function selesai(){ document.getElementById('hasil').textContent='HASIL::\n'+out.join('\n')+'\n::SELESAI'; }
+ukur();
+</script>

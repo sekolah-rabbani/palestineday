@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="keluar">HASIL::
+::SELESAI</div>
+<iframe id="f" src="/pld2026" style="width:390px;height:600px;border:0"></iframe>
+<script>
+var g = [];
+document.getElementById('f').onload = function () {
+  var d = this.contentDocument, win = this.contentWindow;
+  var pita = d.querySelector('.hero-foto');
+
+  g.push('kelas=' + pita.className);
+  g.push('opacity-sekarang=' + win.getComputedStyle(pita, '::before').opacity);
+  g.push('animasi=' + win.getComputedStyle(pita, '::before').animationName);
+
+  // Aturan mana saja yang mengenai ::before elemen ini?
+  var aturan = [];
+  for (var i = 0; i < d.styleSheets.length; i++) {
+    var ss = d.styleSheets[i];
+    var daftar;
+    try { daftar = ss.cssRules; } catch (e) { continue; }
+    for (var j = 0; j < daftar.length; j++) {
+      var r = daftar[j];
+      if (r.selectorText && r.selectorText.indexOf('hero-foto') !== -1) {
+        aturan.push(r.selectorText + '  { ' + r.style.cssText.slice(0, 70) + ' }');
+      }
+    }
+  }
+  g.push('--- aturan hero-foto ---');
+  g = g.concat(aturan);
+
+  // Coba lepas kelasnya paksa, lihat apakah opacity ikut turun.
+  pita.classList.remove('memuat');
+  g.push('setelah-dilepas-paksa=' + win.getComputedStyle(pita, '::before').opacity);
+
+  document.getElementById('keluar').textContent = 'HASIL::' + g.join('\n') + '::SELESAI';
+};
+</script>

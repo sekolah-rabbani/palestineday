@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="keluar">HASIL::
+::SELESAI</div>
+<iframe id="f" src="/pld2026" style="border:0"></iframe>
+<script>
+var lebar = parseInt(location.search.replace(/\D/g,''),10) || 390;
+var f = document.getElementById('f');
+f.style.width = lebar + 'px'; f.style.height = '700px';
+f.onload = function () {
+  var d = f.contentDocument, win = this.contentWindow;
+  var pita = d.querySelector('.hero-foto').getBoundingClientRect();
+  var len = d.querySelector('.lencana-muri').getBoundingClientRect();
+  var hero = d.querySelector('.hero').getBoundingClientRect();
+  var g = [
+    'lebar=' + lebar,
+    'pita=' + pita.width.toFixed(0) + 'x' + pita.height.toFixed(0),
+    'tindih=' + (pita.bottom - len.top).toFixed(0) + 'px',
+    'lencana-lebar=' + len.width.toFixed(0) + ' (muat=' + (len.width <= hero.width - 32 ? 'ya' : 'TIDAK') + ')',
+    'kartu-hero=' + hero.height.toFixed(1),
+    'halaman=' + d.documentElement.scrollHeight,
+    'luapan=' + (d.documentElement.scrollWidth > win.innerWidth ? 'ADA' : 'tidak ada')
+  ];
+  document.getElementById('keluar').textContent = 'HASIL::' + g.join('\n') + '::SELESAI';
+};
+</script>

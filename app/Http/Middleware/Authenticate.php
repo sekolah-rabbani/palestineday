@@ -15,7 +15,11 @@ class Authenticate extends Middleware
     protected function redirectTo($request)
     {
         if (! $request->expectsJson()) {
-            return route('login');
+            // Proyek ini tidak punya route bernama `login`; memanggilnya
+            // melempar RouteNotFoundException, sehingga halaman yang seharusnya
+            // mengalihkan pengunjung berakhir error 500. Yang ada adalah
+            // halaman masuk panitia, jadi ke sanalah pengalihannya.
+            return route('pld2026.panitia.masuk');
         }
     }
 }

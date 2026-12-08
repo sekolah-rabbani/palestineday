@@ -1,0 +1,87 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#888">
+<div id="keluar">HASIL::
+::SELESAI</div>
+<div id="panggung"></div>
+<script>
+var CSS_LAMA = `
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-kartu{background:#fff;border-radius:13px;padding:12px;box-shadow:0 2px 8px rgba(107,74,43,.07);display:flex;flex-direction:column;gap:2px}
+.stat-kartu .kepala{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.stat-kartu .ikon{width:28px;height:28px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:.82rem}
+.stat-kartu .ikon.kuning{background:var(--accent)}
+.stat-kartu .ikon.ungu{background:rgba(243,166,255,.5)}
+.stat-kartu .label{font-size:.68rem;color:var(--muted)}
+.stat-kartu .angka{font-size:1.02rem;font-weight:800;color:var(--dark);line-height:1.25}
+.stat-kartu .penanda{font-size:.6rem;font-weight:700;color:var(--flag-hijau);display:inline-flex;align-items:center;gap:4px}
+.stat-kartu .penanda i{width:5px;height:5px;border-radius:50%;background:var(--flag-hijau);display:block}
+.progres-bungkus{background:#fff;border-radius:13px;padding:12px;box-shadow:0 2px 8px rgba(107,74,43,.07);display:flex;flex-direction:column;gap:7px}
+.progres-bungkus .baris{display:flex;justify-content:space-between;gap:10px;font-size:.7rem;font-weight:700}
+.progres-bungkus .baris .kanan{color:var(--flag-hijau)}
+.progres-latar{height:9px;border-radius:999px;background:var(--fiber-100);overflow:hidden}
+.progres-isi{height:100%;border-radius:999px;background:linear-gradient(90deg, var(--flag-hijau), var(--accent), var(--purple-2))}
+.progres-bungkus .catatan{font-size:.68rem;color:var(--muted);line-height:1.5}
+.alokasi{background:#fff;border-radius:13px;padding:12px;box-shadow:0 2px 8px rgba(107,74,43,.07);display:flex;align-items:flex-start;gap:11px}
+.alokasi .ikon{width:38px;height:38px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.alokasi .ikon.merah{background:rgba(228,49,43,.12)}
+.alokasi .ikon.ungu{background:rgba(243,166,255,.45)}
+.alokasi .judul{font-size:.78rem;font-weight:700;display:block;color:var(--dark)}
+.alokasi p{font-size:.72rem;color:var(--fiber-800);line-height:1.6;margin:4px 0 0}
+`;
+
+var MARKUP_LAMA = `
+<div class="stat-grid">
+  <div class="stat-kartu">
+    <div class="kepala"><span class="ikon kuning" aria-hidden="true">&#129330;</span><span class="penanda"><i></i> Terverifikasi</span></div>
+    <span class="label">Donasi Terkumpul</span>
+    <span class="angka">Rp 12.450.000</span>
+  </div>
+  <div class="stat-kartu">
+    <div class="kepala"><span class="ikon ungu" aria-hidden="true">&#128101;</span><span style="font-size:.6rem;font-weight:700;color:var(--purple-teks)">Target 2.000</span></div>
+    <span class="label">Peserta Terdaftar</span>
+    <span class="angka">830 orang</span>
+  </div>
+</div>
+<div class="progres-bungkus">
+  <div class="baris"><span>Progres menuju target 2.000 peserta</span><span class="kanan">41%</span></div>
+  <div class="progres-latar"><div class="progres-isi" style="width:41%"></div></div>
+  <span class="catatan">Dihitung dari pendaftaran yang pembayarannya sudah diverifikasi panitia. Angka diperbarui berkala, bukan hitungan detik.</span>
+</div>
+<div>
+  <span style="font-size:.76rem;font-weight:700;color:var(--dark)">Alokasi penyaluran donasi:</span>
+  <div style="display:flex;flex-direction:column;gap:9px;margin-top:9px">
+    <div class="alokasi"><span class="ikon merah" aria-hidden="true">&#127858;</span><span><span class="judul">Kemanusiaan Palestina</span><p>Bantuan pangan, penyediaan air bersih, dan kebutuhan medis darurat.</p></span></div>
+    <div class="alokasi"><span class="ikon ungu" aria-hidden="true">&#127891;</span><span><span class="judul">Beasiswa Pendidikan</span><p>Beasiswa pendidikan bagi anak-anak berprestasi dan sangat membutuhkan.</p></span></div>
+  </div>
+</div>`;
+
+var f = document.createElement('iframe');
+f.style.cssText = 'width:390px;height:900px;border:0;display:block;background:#fff';
+f.src = '/pld2026';
+f.onload = function () {
+  var d = f.contentDocument, win = f.contentWindow;
+  var blok = null;
+  Array.prototype.some.call(d.querySelectorAll('section.blok'), function (s) {
+    if (s.textContent.indexOf('Transparansi') !== -1) { blok = s; return true; }
+    return false;
+  });
+
+  var st = d.createElement('style');
+  st.textContent = CSS_LAMA;
+  d.head.appendChild(st);
+
+  var kepala = blok.querySelector('div');
+  var det = blok.querySelector('.acc-alokasi');
+  if (det) det.remove();
+  var strip = blok.querySelector('.stat-strip');
+  if (strip) strip.remove();
+  // buang blok alokasi baru kalau ada
+  blok.insertAdjacentHTML('beforeend', MARKUP_LAMA);
+
+  var garis = [];
+  garis.push('tinggi-blok=' + blok.getBoundingClientRect().height.toFixed(1));
+
+  win.scrollTo(0, blok.getBoundingClientRect().top + win.scrollY - 60);
+  document.getElementById('keluar').textContent = 'HASIL::' + garis.join('\n') + '::SELESAI';
+};
+document.getElementById('panggung').appendChild(f);
+</script>

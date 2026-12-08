@@ -1,0 +1,90 @@
+73	        {{-- Kepala --}}
+74	        <tr>
+75	          <td style="background:#5c2f8f;padding:22px 24px;">
+76	            <div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#f3a6ff;font-weight:bold;">Palestine Day</div>
+77	            <div style="font-size:24px;font-weight:bold;color:#ffffff;margin-top:2px;line-height:1.2;">2026</div>
+78	            <div style="font-size:13px;color:#e8d5ff;margin-top:6px;line-height:1.5;">Rekor MURI Macrame Bernuansa Palestina</div>
+79	          </td>
+80	        </tr>
+81	
+82	        {{-- Pita warna: pemisah tipis, bukan hiasan yang merepotkan klien email. --}}
+83	        <tr>
+84	          <td style="font-size:0;line-height:0;background:#5c2f8f;">
+85	            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+86	              <tr>
+87	                <td width="34%" height="4" style="background:#FFB52E;font-size:0;line-height:0;">&nbsp;</td>
+88	                <td width="33%" height="4" style="background:#ffffff;font-size:0;line-height:0;">&nbsp;</td>
+89	                <td width="33%" height="4" style="background:#1E7A4B;font-size:0;line-height:0;">&nbsp;</td>
+90	              </tr>
+91	            </table>
+92	          </td>
+93	        </tr>
+94	
+95	        {{-- Isi --}}
+96	        <tr>
+97	          <td class="sel-isi" style="padding:26px 24px;">
+98	
+99	            <p class="teks-isi" style="margin:0 0 14px;font-size:16px;line-height:1.65;color:#111111;">Assalamualaikum,</p>
+100	
+101	            <p class="teks-isi" style="margin:0 0 18px;font-size:16px;line-height:1.65;color:#333333;">
+102	              Terima kasih sudah mendaftar <strong>Palestine Day 2026</strong>. Berikut nomor pendaftaran
+103	              untuk email <strong style="word-break:break-all;">{{ $email }}</strong>.
+104	            </p>
+105	
+106	            @if (count($daftarId) > 1)
+107	              <p class="teks-isi" style="margin:0 0 18px;font-size:16px;line-height:1.65;color:#333333;">
+108	                Email ini dipakai <strong>{{ count($daftarId) }} kali</strong>, jadi ada
+109	                {{ count($daftarId) }} nomor pendaftaran. Semuanya bisa dibuka dari tautan di email ini.
+110	              </p>
+111	            @endif
+112	
+113	            {{-- ============================================================
+114	                 NOMOR PENDAFTARAN
+115	                 Ditulis di badan email, bukan hanya di balik tombol: inilah
+116	                 satu-satunya tempat pendaftar bisa menemukannya kembali, dan
+117	                 halaman Histori Pendaftaran memang meminta nomor ini.
+118	                 Tiap nomor juga sudah berupa tautan ke halamannya sendiri,
+119	                 jadi tidak perlu menyalin lalu menempel.
+120	                 ============================================================ --}}
+121	            @if (!empty($daftarId))
+122	              <p class="judul-kecil" style="margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8a6a4a;font-weight:bold;">
+123	                Nomor Pendaftaran Anda
+124	              </p>
+125	
+126	              @foreach ($daftarId as $item)
+127	                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+128	                       style="margin:0 0 10px;background:#FBF6EF;border:1px solid #EAD9C8;border-radius:10px;">
+129	                  <tr>
+130	                    <td>
+131	                      <a href="{{ $item['tautan'] }}"
+132	                         style="display:block;padding:15px 16px;text-decoration:none;min-height:48px;">
+133	                        <span class="nomor-id" style="display:block;font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace;font-size:17px;font-weight:bold;color:#5c2f8f;letter-spacing:.01em;word-break:break-all;">{{ $item['id'] }}</span>
+134	                        <span style="display:block;font-size:13px;line-height:1.5;color:#8a6a4a;margin-top:4px;">Ketuk untuk membuka halaman pendaftaran ini</span>
+135	                      </a>
+136	                    </td>
+137	                  </tr>
+138	                </table>
+139	              @endforeach
+140	            @endif
+141	
+142	            {{-- ============================================================
+143	                 TOMBOL UTAMA
+144	                 ============================================================ --}}
+145	            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="tombol-utama"
+146	                   style="margin:22px 0 10px;">
+147	              <tr>
+148	                <td align="center" style="background:#FFB52E;border-radius:10px;">
+149	                  <a href="{{ $tautan }}"
+150	                     style="display:block;padding:17px 28px;font-size:16px;font-weight:bold;color:#4a2d00;text-decoration:none;text-align:center;">
+151	                    Buka Semua Pendaftaran Saya
+152	                  </a>
+153	                </td>
+154	              </tr>
+155	            </table>
+156	
+157	            <p style="margin:0 0 22px;font-size:13px;line-height:1.6;color:#777777;text-align:center;">
+158	              Menampilkan seluruh pendaftaran dari email ini dalam satu halaman.
+159	            </p>
+160	
+161	            {{-- ============================================================
+162	                 YANG BISA DILAKUKAN

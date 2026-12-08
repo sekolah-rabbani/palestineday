@@ -12,6 +12,9 @@ class VerifyCsrfToken extends Middleware
      * @var array<int, string>
      */
     protected $except = [
-        //
+        'https://palestineday.sedekahrecehan.id/tripay-callback',
+        '/tripay-callback',
+        'tripay-callback',
+        'tripay-callback/*',
     ];
 }

@@ -4,7 +4,7 @@
 
 <div class="container">
     <div class="d-flex" style="justify-content: space-between">
-        <a href="{{route('index')}}" class="mt-3" style="text-decoration: none; color: black">
+        <a href="{{route('pld2025.home')}}" class="mt-3" style="text-decoration: none; color: black">
             <i class="fa-solid fa-arrow-left"></i>
         </a>
         <img src="{{asset('assets/images/logo_palestine_day.png')}}" alt="logo_palestineday" width="50px" height="50px" >

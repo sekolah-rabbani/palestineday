@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8">
+<body style="margin:0;background:#666">
+<div style="height:340px;overflow:hidden;position:relative">
+  <iframe id="f" src="/pld2026" width="360" style="height:4000px;border:0;display:block;position:absolute;top:-2140px"></iframe>
+</div>
+<script>
+// Bekukan animasi di fase tertentu supaya tangkapan layarnya bisa dibandingkan.
+const fase=location.hash.slice(1)||'puncak';
+document.getElementById('f').onload=()=>{
+  const d=document.getElementById('f').contentDocument;
+  const s=d.createElement('style');
+  s.textContent = fase==='puncak'
+    ? '.btn-utama{animation-delay:-.8s!important;animation-play-state:paused!important}'
+     +'.btn-utama::after{animation-delay:-.52s!important;animation-play-state:paused!important}'
+    : '.btn-utama{animation-delay:0s!important;animation-play-state:paused!important}'
+     +'.btn-utama::after{animation-delay:-1.55s!important;animation-play-state:paused!important}';
+  d.head.appendChild(s);
+};
+</script>

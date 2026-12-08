@@ -40,6 +40,25 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        /*
+        | Panel panitia Palestine Day 2026 (halaman pendaftaran on-the-spot).
+        |
+        | Guard KEDUA, berdampingan dengan `web` — bukan penggantinya. Guard
+        | `web` beserta App\Models\User dan seluruh route yang bergantung
+        | padanya tidak disentuh sama sekali, sehingga sesi panitia 2026 dan
+        | sesi aplikasi sekolah bisa hidup bersamaan tanpa saling mengusik.
+        |
+        | Yang membedakan hanya provider-nya: `pld2026_panitia` menunjuk ke
+        | App\Models\Pld2026Panitia, yang membawa $connection = 'mysql_secondary'
+        | dan karenanya membaca tabel `users` di database sekolah. Provider
+        | `eloquent` menghormati $connection milik modelnya, jadi tidak ada
+        | yang perlu diatur soal koneksi di berkas ini.
+        */
+        'panitia' => [
+            'driver' => 'session',
+            'provider' => 'pld2026_panitia',
+        ],
     ],
 
     /*
@@ -63,6 +82,19 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => App\Models\User::class,
+        ],
+
+        /*
+        | Panitia Palestine Day 2026 — tabel `users` yang SAMA dengan provider
+        | di atas, tetapi dibaca lewat model yang berbeda dan dari koneksi yang
+        | berbeda (sekolah_db).
+        |
+        | Model itu sengaja tidak bisa menulis apa pun ke tabelnya; lihat
+        | catatan panjang di App\Models\Pld2026Panitia.
+        */
+        'pld2026_panitia' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Pld2026Panitia::class,
         ],
 
         // 'users' => [

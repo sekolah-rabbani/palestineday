@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0">
+<pre id="out" style="font:12px monospace"></pre>
+<script>
+const f=document.createElement('iframe');
+f.width=360; f.style.cssText='height:4000px;border:0;display:block';
+f.src='/pld2026';
+f.onload=()=>{
+  const d=f.contentDocument;
+  const b=d.querySelector('.btn-utama');
+  const cs=getComputedStyle(b);
+  const af=getComputedStyle(b,'::after');
+  document.getElementById('out').textContent=
+    `offsetTop=${Math.round(b.getBoundingClientRect().top+ f.contentWindow.scrollY)} `+
+    `lebar=${b.offsetWidth} tinggi=${b.offsetHeight} `+
+    `animTombol=${cs.animationName}/${cs.animationDuration} `+
+    `animCincin=${af.animationName}/${af.animationDuration} `+
+    `filter=${cs.filter}`;
+};
+document.body.appendChild(f);
+</script>

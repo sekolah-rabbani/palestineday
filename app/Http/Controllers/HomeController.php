@@ -3,8 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Donatur;
+use App\Models\DaftarDonasi;
 use App\Models\ListDonasi;
+use App\Models\Lokasi;
 use App\Models\Nominal;
+use App\Models\DataJersey;
+use App\Models\UkuranJersey;
+use App\Models\PendaftaranPeserta;
+use App\Models\Pendaftaran;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Telegram\Bot\Laravel\Facades\Telegram;
@@ -13,13 +19,52 @@ class HomeController extends Controller
 {
     public function index()
     {
+        $donasiTerkumpul = Pendaftaran::where('status_bayar', 'PAID')->sum('nominal_donasi');
+        $data_pendaftar = PendaftaranPeserta::get()->count();
+
+        $pendaftar = floor($data_pendaftar / 10) * 10;
+
+        return view('index', compact('donasiTerkumpul', 'pendaftar'));
+    }
+
+    /**
+     * Halaman transisi / intermezzo menuju Palestine Day 2026.
+     *
+     * Halaman berdiri sendiri (view: intermezzo) — bukan salinan halaman
+     * lain. Datanya tetap diambil dari sumber yang sama supaya angka
+     * donasi & peserta tidak punya dua sumber kebenaran.
+     */
+    public function homeTransisi()
+    {
+        $donasiTerkumpul = Pendaftaran::where('status_bayar', 'PAID')->sum('nominal_donasi');
+        $data_pendaftar = PendaftaranPeserta::get()->count();
+
+        $pendaftar = floor($data_pendaftar / 10) * 10;
+
+        return view('intermezzo', compact('donasiTerkumpul', 'pendaftar'));
+    }
+
+    public function indexTEST()
+    {
+        $donasiTerkumpul = Pendaftaran::where('status_bayar', 'PAID')->sum('nominal_donasi');
+        $data_pendaftar = PendaftaranPeserta::get()->count();
+
+        $pendaftar = floor($data_pendaftar / 10) * 10;
+
+        // dd($pendaftar);
+
+        return view('index-not-use', compact('donasiTerkumpul', 'pendaftar'));
+    }
+
+    public function donasiOnly()
+    {
         $opsi_nominal = Nominal::all();
 
         $nama_siswa = Donatur::select('nama_anak', 'sekolah_id', 'lok.lokasi')
                             ->leftJoin('m_lokasi as lok', 'lok.id', 'm_siswa_aktif.sekolah_id' )
                             ->get();
 
-        return view('index', compact('opsi_nominal', 'nama_siswa'));
+        return view('donasi_only', compact('opsi_nominal', 'nama_siswa'));
     }
 
     public function simpan_donasi(Request $request) {
@@ -81,7 +126,7 @@ Alhamdulillah saat ini dana sudah terkumpul *Rp. $jumlah_donasi*";
         ]);
 
         $last_id = $store_donasi->id;
-        return redirect()->route('berhasil', [$last_id]);
+        return redirect()->route('pld2025.berhasil', [$last_id]);
 
     }
 
@@ -97,7 +142,7 @@ Alhamdulillah saat ini dana sudah terkumpul *Rp. $jumlah_donasi*";
     {
         $dataSending = array();
         $dataSending["api_key"] = "VDSVRW87NW812KD7";
-        $dataSending["number_key"] = "W4xdrM0YM6eD7UwF";
+        $dataSending["number_key"] = "ytGtLg5CrGmwTWED";
         $dataSending["phone_no"] = $no_wha;
         $dataSending["message"] = $message;
         $curl = curl_init();

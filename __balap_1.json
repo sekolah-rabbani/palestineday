@@ -1,0 +1,1 @@
+{"id_pendaftaran":"PLD26UJIBALAP102722","baru":true,"status_bayar":"terverifikasi","langkah":{"status":true,"donasi":true,"email":false},"donasi_id":9368,"ke":"uji-balapan@contoh.invalid","catatan":"Status tersimpan dan donasi tercatat, tetapi emailnya gagal terkirim. Lihat storage\/logs\/laravel.log \u2014 pendaftar perlu diberi tahu manual."}

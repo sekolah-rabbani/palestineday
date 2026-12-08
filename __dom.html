@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;padding:0;background:#111;color:#0f0;font:12px monospace}
+  #lapis{padding:8px;white-space:pre;line-height:1.5}
+  iframe{display:block;border:0;background:#fff}
+</style></head>
+<body>
+<div id="lapis">lebar=390  scrollY=1850  peristiwa=awal  (3/3)
+== KARTU ==
+  [kartu] asset_all_kit.webp  tampil=91x91  natural=1254x1254  complete=true  bingkai=91x91  display=block pad=0px fit=cover
+  [kartu] asset_snack.webp  tampil=91x91  natural=881x716  complete=true  bingkai=91x91  display=block pad=8px fit=contain
+  [kartu] asset_qr.webp  tampil=91x91  natural=764x829  complete=true  bingkai=91x91  display=block pad=8px fit=contain
+== MODAL ==
+  [modal] asset_all_kit.webp  tampil=0x0  natural=1254x1254  complete=true  bingkai=0x0  display=block pad=0px fit=contain
+  [modal] asset_snack.webp  tampil=0x0  natural=881x716  complete=true  bingkai=0x0  display=block pad=16px fit=contain
+  [modal] asset_qr.webp  tampil=0x0  natural=764x829  complete=true  bingkai=0x0  display=block pad=16px fit=contain</div>
+<iframe id="f" src="/pld2026" style="width: 390px; height: 1400px;"></iframe>
+<script>
+  var LEBAR = parseInt(location.hash.slice(1) || '390', 10);
+  var f = document.getElementById('f');
+  f.style.width  = LEBAR + 'px';
+  f.style.height = '1400px';
+
+  function ukur(doc, akar, label) {
+    return [].slice.call(akar.querySelectorAll('img')).map(function (im) {
+      var r  = im.getBoundingClientRect();
+      var in_ = im.closest('.bingkai,.galeri-bingkai');
+      var ri = in_ ? in_.getBoundingClientRect() : null;
+      var cs = getComputedStyle(im);
+      return '  [' + label + '] ' + (im.currentSrc || im.src).split('/').pop()
+        + '  tampil=' + Math.round(r.width) + 'x' + Math.round(r.height)
+        + '  natural=' + im.naturalWidth + 'x' + im.naturalHeight
+        + '  complete=' + im.complete
+        + '  bingkai=' + (ri ? Math.round(ri.width) + 'x' + Math.round(ri.height) : '-')
+        + '  display=' + cs.display + ' pad=' + cs.padding + ' fit=' + cs.objectFit;
+    }).join('\n');
+  }
+
+  function tulis(doc, grid, catatan) {
+    document.getElementById('lapis').textContent =
+      'lebar=' + LEBAR + '  ' + catatan + '\n'
+      + '== KARTU ==\n' + ukur(doc, grid, 'kartu')
+      + '\n== MODAL ==\n' + ukur(doc, doc.querySelector('#modal-fasilitas') || doc.body, 'modal');
+  }
+
+  f.addEventListener('load', function () {
+    var doc  = f.contentDocument;
+    doc.documentElement.style.scrollBehavior = 'auto';          // jebakan #2
+    var grid = doc.querySelector('.fasilitas-grid');
+    var imgs = [].slice.call(grid.querySelectorAll('img'));
+
+    // paksa muat segera; jangan bergantung pada lazy-load di headless
+    imgs.forEach(function (im) { im.loading = 'eager'; });
+
+    var y = grid.getBoundingClientRect().top + doc.documentElement.scrollTop - 40;
+    f.contentWindow.scrollTo(0, y);
+
+    var selesai = 0;
+    function lapor(tag) {
+      tulis(doc, grid, 'scrollY=' + f.contentWindow.scrollY
+        + '  peristiwa=' + tag + '  (' + selesai + '/' + imgs.length + ')');
+    }
+    imgs.forEach(function (im, i) {
+      function selesaiSatu(ev) {
+        selesai++;
+        im.dataset.ev = ev.type + ':' + im.naturalWidth + 'x' + im.naturalHeight;
+        lapor('img' + i + ' ' + ev.type);
+      }
+      if (im.complete && im.naturalWidth > 0) { selesai++; }
+      else {
+        im.addEventListener('load',  selesaiSatu, { once: true });
+        im.addEventListener('error', selesaiSatu, { once: true });
+      }
+    });
+    lapor('awal');   // laporan pertama langsung, sebelum apa pun termuat
+  });
+</script>
+
+</body></html>

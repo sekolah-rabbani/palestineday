@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- Berkas sementara untuk MENGUKUR lebar tombol tiket. HAPUS setelah selesai.
+     Hasilnya ditulis ke dalam <pre id="hasil"> supaya bisa dibaca dengan
+     chrome --headless --dump-dom. -->
+<html><body style="margin:0;background:#888">
+<iframe id="f" style="width:390px;height:1060px;border:0;display:block"
+        src="/pld2026/baru/pendaftaran/PLD26INDPK202609170001?email=idlofizahir86@gmail.com"></iframe>
+<pre id="hasil" style="color:#fff;font:12px monospace"></pre>
+<script>
+  document.getElementById('f').addEventListener('load', function () {
+    var d = this.contentDocument;
+    var baris = d.querySelector('.pld-tiket .aksi');
+    var ls = [];
+
+    if (!baris) { ls.push('BARIS TIDAK DITEMUKAN'); }
+    else {
+      var rbaris = baris.getBoundingClientRect();
+      ls.push('viewport      : ' + d.documentElement.clientWidth + 'px');
+      ['html', 'body', '.pld-page', '.pld-tiket-rail', '.pld-tiket'].forEach(function (s) {
+        var e = s === 'html' ? d.documentElement : (s === 'body' ? d.body : d.querySelector(s));
+        if (e) ls.push('  lebar ' + s + ' : ' + Math.round(e.getBoundingClientRect().width) + 'px');
+      });
+      ls.push('kotak baris   : ' + Math.round(rbaris.width) + 'px');
+      var gs = d.defaultView.getComputedStyle(baris);
+      ls.push('  gaya baris  : margin ' + gs.marginLeft + '/' + gs.marginRight +
+              ' padding ' + gs.paddingLeft + '/' + gs.paddingRight);
+      var gk = d.defaultView.getComputedStyle(baris.parentElement);
+      ls.push('  induk       : ' + baris.parentElement.className +
+              ' margin ' + gk.marginLeft + '/' + gk.marginRight +
+              ' padding ' + gk.paddingLeft + '/' + gk.paddingRight);
+      ls.push('isi dipakai   : ' + baris.scrollWidth + 'px');
+
+      var anak = baris.children, atas = [];
+      for (var i = 0; i < anak.length; i++) {
+        var r = anak[i].getBoundingClientRect();
+        // <template id="fs-src-tiket"> juga anak dari .aksi, tapi tidak
+        // digambar — lebarnya 0 dan titik atasnya 0. Ikut dihitung, ia
+        // selalu melaporkan "TIDAK sebaris" walau tombolnya sudah sebaris.
+        if (r.width === 0 && r.height === 0) {
+          ls.push('  - (dilewati: ' + anak[i].tagName.toLowerCase() + ' kosong)');
+          continue;
+        }
+        atas.push(Math.round(r.top));
+        ls.push('  - ' + anak[i].textContent.trim() +
+                ' : lebar ' + Math.round(r.width) + 'px, atas ' + Math.round(r.top));
+      }
+
+      // Semua anak satu baris kalau titik atasnya sama semua.
+      var sebaris = atas.every(function (t) { return t === atas[0]; });
+      ls.push('SEBARIS?      : ' + (sebaris ? 'YA' : 'TIDAK (ada yang turun)'));
+    }
+
+    document.getElementById('hasil').textContent = ls.join('\n');
+  });
+</script>
+</body></html>

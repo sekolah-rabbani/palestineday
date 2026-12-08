@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- Berkas sementara untuk memeriksa tampilan. HAPUS setelah selesai. -->
+<html><body style="margin:0;background:#888">
+<iframe id="f" style="width:390px;height:640px;border:0;display:block"
+        src="/pld2026/baru/pendaftaran/PLD26INDPK202609170001?email=idlofizahir86@gmail.com"></iframe>
+<script>
+  document.getElementById('f').addEventListener('load', function () {
+    var w = this.contentWindow, d = this.contentDocument;
+    d.documentElement.style.scrollBehavior = 'auto';
+    var t = d.querySelector('.pld-tiket .aksi');
+    if (t) w.scrollTo(0, t.getBoundingClientRect().top + w.scrollY - 330);
+  });
+</script>
+</body></html>

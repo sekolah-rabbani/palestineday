@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>x</title></head><body><script>
+(function () {
+  var POLA_KONTAK = "\/^628[0-9]{7,11}$\/";
+  function normalisasiKontak(nomor) {
+    var angka = String(nomor).replace(/[^0-9]/g, '');
+    if (angka.indexOf('0') === 0) return '62' + angka.slice(1);
+    if (angka.indexOf('8') === 0) return '62' + angka;
+    if (angka.indexOf('620') === 0) return '62' + angka.slice(3);
+    if (angka.indexOf('628') === 0) return angka;
+    return angka;
+  }
+  function kontakSah(nomor) {
+    return new RegExp(POLA_KONTAK.replace(/^\//, '').replace(/\/$/, '')).test(normalisasiKontak(nomor));
+  }
+  var masuk = ["081320969090","81320969090","+62 813 2096 9090","0813-2096-9090","6281320969090","62081320969090","+62 0813 2096 9090","620813-2096-9090","0211234567","12345","0813209690901",""];
+  var keluar = [];
+  for (var i = 0; i < masuk.length; i++) {
+    keluar.push(normalisasiKontak(masuk[i]) + '|' + (kontakSah(masuk[i]) ? 'sah' : 'tolak'));
+  }
+  document.title = 'HASIL|' + keluar.join('@@');
+})();
+</script></body></html>

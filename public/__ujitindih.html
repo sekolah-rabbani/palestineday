@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="keluar">HASIL::
+::SELESAI</div>
+<iframe id="f" src="/pld2026" style="width:390px;height:600px;border:0"></iframe>
+<script>
+document.getElementById('f').onload = function () {
+  var d = this.contentDocument, win = this.contentWindow;
+  var pita = d.querySelector('.hero-foto').getBoundingClientRect();
+  var len = d.querySelector('.lencana-muri').getBoundingClientRect();
+  var h1 = d.querySelector('.hero h1').getBoundingClientRect();
+  var hero = d.querySelector('.hero');
+  var g = [];
+  g.push('pita      : atas ' + pita.top.toFixed(0) + '  bawah ' + pita.bottom.toFixed(0));
+  g.push('lencana   : atas ' + len.top.toFixed(0) + '  bawah ' + len.bottom.toFixed(0));
+  g.push('tumpang-tindih-lencana = ' + (pita.bottom - len.top).toFixed(0) + 'px');
+  g.push('judul h1  : atas ' + h1.top.toFixed(0));
+  g.push('judul-masih-di-dalam-pita = ' + (h1.top < pita.bottom ? 'ya' : 'tidak'));
+  g.push('tinggi-kartu-hero = ' + hero.getBoundingClientRect().height.toFixed(1));
+  g.push('luapan-mendatar = ' + (d.documentElement.scrollWidth > win.innerWidth ? 'ADA' : 'tidak ada'));
+
+  // Apakah pitanya masih bisa digeser dari titik yang tidak tertutup?
+  var x = pita.right - 20, y = pita.bottom - 6;
+  var el = d.elementFromPoint(x, y);
+  g.push('penerima-sentuh-di-kanan-bawah-pita = ' + (el ? (el.className || el.tagName) : 'null'));
+  document.getElementById('keluar').textContent = 'HASIL::' + g.join('\n') + '::SELESAI';
+};
+</script>

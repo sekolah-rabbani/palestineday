@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>lihat</title>
+<style>
+  body{margin:0;background:#222}
+  iframe{border:0;background:#fff;display:block;height:1000px;width:360px}
+</style></head>
+<body>
+<iframe id="b" src="http://127.0.0.1:8899/pld2026"></iframe>
+<script>
+var q = location.hash.slice(1).split(',');
+var SEL = q[0] || '.kartu-harga';
+var LEBAR = parseInt(q[1], 10) || 360;
+var b = document.getElementById('b');
+b.style.width = LEBAR + 'px';
+b.onload = function () {
+  var d = b.contentDocument, W = b.contentWindow;
+  d.documentElement.style.scrollBehavior = 'auto';
+  // digeser di akhir anggaran waktu, setelah gambar selesai dimuat
+  setTimeout(function () {
+    var el = d.querySelector(SEL);
+    var hdr = d.querySelector('header');
+    var h = hdr ? hdr.getBoundingClientRect().height : 0;
+    var bilah = d.querySelector('.bilah-mikro');
+    if (bilah) h += bilah.getBoundingClientRect().height;
+    W.scrollTo(0, el.getBoundingClientRect().top + W.scrollY - h - 6);
+  }, 0);
+};
+</script>
+</body></html>

@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="keluar">HASIL::
+::SELESAI</div>
+<iframe id="f" src="/pld2026" style="border:0"></iframe>
+<script>
+var lebar = parseInt(location.search.replace(/\D/g,''),10) || 390;
+var f = document.getElementById('f');
+f.style.width = lebar + 'px';
+f.style.height = '600px';
+f.onload = function () {
+  var d = f.contentDocument, win = f.contentWindow;
+  var pita = d.querySelector('.hero-foto').getBoundingClientRect();
+  var hero = d.querySelector('.hero').getBoundingClientRect();
+  var jendela = win.innerHeight;
+  var g = [
+    'lebar-jendela=' + lebar,
+    'pita=' + pita.width.toFixed(1) + 'x' + pita.height.toFixed(1),
+    'kartu-hero-tinggi=' + hero.height.toFixed(1),
+    'kartu-hero-lebar=' + hero.width.toFixed(1),
+    'halaman-tinggi=' + d.documentElement.scrollHeight,
+    'hero-menutup-layar=' + (hero.height >= jendela ? 'ya' : 'tidak'),
+    'porsi-layar=' + (100 * hero.height / jendela).toFixed(0) + '%'
+  ];
+  document.getElementById('keluar').textContent = 'HASIL::' + g.join('\n') + '::SELESAI';
+};
+</script>

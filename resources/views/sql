@@ -1,0 +1,210 @@
+-- Tabel data jersey
+CREATE TABLE pl_data_jersey (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama_jersey VARCHAR(255) NOT NULL,
+    alt_jersey VARCHAR(255) NOT NULL,
+    deskripsi TEXT,
+    status BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Tabel data ukuran jersey
+CREATE TABLE pl_data_ukuran_jersey (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_jersey INT NOT NULL,
+    barcode VARCHAR(100) NOT NULL,
+    ukuran ENUM('XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL', '6XL') NOT NULL,
+    harga_awal DECIMAL(10,2) NOT NULL,
+    persen_diskon DECIMAL(5,2) DEFAULT 0,
+    status BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_jersey) REFERENCES pl_data_jersey(id) ON DELETE CASCADE,
+    UNIQUE KEY unique_barcode (barcode),
+    UNIQUE KEY unique_jersey_ukuran (id_jersey, ukuran)
+);
+
+CREATE TABLE pl_data_voucher(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    kode_voucher VARCHAR(50) UNIQUE NOT NULL,
+    deskripsi TEXT,
+    nominal_diskon DECIMAL(10,2) DEFAULT 0,
+    persen_diskon DECIMAL(5,2) DEFAULT 0,
+    is_aktif BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Insert data jersey
+INSERT INTO pl_data_jersey (nama_jersey, alt_jersey, deskripsi, status) VALUES
+('Ikhwan Dewasa', 'ikhwan_dewasa', 'Jersey khusus untuk ikhwan dewasa dengan desain modern dan nyaman dipakai. Terbuat dari bahan berkualitas tinggi yang menyerap keringat.', TRUE),
+('Akhwat Dewasa', 'akhwat_dewasa', 'Jersey khusus untuk akhwat dewasa dengan desain modest dan elegan. Bahan nyaman dan sesuai untuk aktivitas outdoor.', TRUE),
+('Ikhwan Kids', 'ikhwan_kids', 'Jersey untuk anak ikhwan dengan desain colorful dan fun. Aman dan nyaman untuk anak-anak beraktivitas.', TRUE),
+('Akhwat Kids', 'akhwat_kids', 'Jersey untuk anak akhwat dengan desain cute dan modest. Bahan lembut dan aman untuk kulit anak.', TRUE);
+INSERT INTO pl_data_jersey (nama_jersey, alt_jersey, deskripsi, status) VALUES
+('Ikhwan Dewasa', 'ikhwan_dewasa', 'Jersey khusus untuk ikhwan dewasa dengan desain modern dan nyaman dipakai. Terbuat dari bahan berkualitas tinggi yang menyerap keringat.', TRUE),
+('Akhwat Dewasa', 'akhwat_dewasa', 'Jersey khusus untuk akhwat dewasa dengan desain modest dan elegan. Bahan nyaman dan sesuai untuk aktivitas outdoor.', TRUE),
+('Ikhwan Kids', 'ikhwan_kids', 'Jersey untuk anak ikhwan dengan desain colorful dan fun. Aman dan nyaman untuk anak-anak beraktivitas.', TRUE),
+('Akhwat Kids', 'akhwat_kids', 'Jersey untuk anak akhwat dengan desain cute dan modest. Bahan lembut dan aman untuk kulit anak.', TRUE);
+
+
+-- Insert ukuran untuk Ikhwan Dewasa
+INSERT INTO pl_data_ukuran_jersey (id_jersey, barcode, ukuran, harga_awal, persen_diskon, status) VALUES
+(1, 'IKD-S-001', 'S', 125000, 10, TRUE),
+(1, 'IKD-M-002', 'M', 125000, 10, TRUE),
+(1, 'IKD-L-003', 'L', 125000, 10, TRUE),
+(1, 'IKD-XL-004', 'XL', 135000, 10, TRUE),
+(1, 'IKD-XXL-005', 'XXL', 135000, 10, TRUE);
+
+-- Insert ukuran untuk Akhwat Dewasa
+INSERT INTO pl_data_ukuran_jersey (id_jersey, barcode, ukuran, harga_awal, persen_diskon, status) VALUES
+(2, 'AKD-S-001', 'S', 120000, 15, TRUE),
+(2, 'AKD-M-002', 'M', 120000, 15, TRUE),
+(2, 'AKD-L-003', 'L', 120000, 15, TRUE),
+(2, 'AKD-XL-004', 'XL', 130000, 15, TRUE),
+(2, 'AKD-XXL-005', 'XXL', 130000, 15, TRUE);
+
+-- Insert ukuran untuk Ikhwan Kids
+INSERT INTO pl_data_ukuran_jersey (id_jersey, barcode, ukuran, harga_awal, persen_diskon, status) VALUES
+(3, 'IKK-S-001', 'S', 95000, 20, TRUE),
+(3, 'IKK-M-002', 'M', 95000, 20, TRUE),
+(3, 'IKK-L-003', 'L', 95000, 20, TRUE),
+(3, 'IKK-XL-004', 'XL', 105000, 20, TRUE);
+
+-- Insert ukuran untuk Akhwat Kids
+INSERT INTO pl_data_ukuran_jersey (id_jersey, barcode, ukuran, harga_awal, persen_diskon, status) VALUES
+(4, 'AKK-S-001', 'S', 90000, 20, TRUE),
+(4, 'AKK-M-002', 'M', 90000, 20, TRUE),
+(4, 'AKK-L-003', 'L', 90000, 20, TRUE),
+(4, 'AKK-XL-004', 'XL', 100000, 20, TRUE);
+
+INSERT INTO pl_data_ukuran_jersey (id_jersey, barcode, ukuran, harga_awal, persen_diskon, status) VALUES
+(6, 'IKD-PENDEK-S-001', 'S', 90000, 20, TRUE),
+(6, 'IKD-PENDEK-M-002', 'M', 90000, 20, TRUE),
+(6, 'IKD-PENDEK-L-003', 'L', 90000, 20, TRUE),
+(6, 'IKD-PENDEK-XL-004', 'XL', 100000, 20, TRUE);
+
+INSERT INTO pl_data_ukuran_jersey (id_jersey, barcode, ukuran, harga_awal, persen_diskon, status) VALUES
+(7, 'AKD-PENDEK-S-001', 'S', 90000, 20, TRUE),
+(7, 'AKD-PENDEK-M-002', 'M', 90000, 20, TRUE),
+(7, 'AKD-PENDEK-L-003', 'L', 90000, 20, TRUE),
+(7, 'AKD-PENDEK-XL-004', 'XL', 100000, 20, TRUE);
+
+INSERT INTO pl_data_ukuran_jersey (id_jersey, barcode, ukuran, harga_awal, persen_diskon, status) VALUES
+(8, 'IKK-PENDEK-S-001', 'S', 90000, 20, TRUE),
+(8, 'IKK-PENDEK-M-002', 'M', 90000, 20, TRUE),
+(8, 'IKK-PENDEK-L-003', 'L', 90000, 20, TRUE),
+(8, 'IKK-PENDEK-XL-004', 'XL', 100000, 20, TRUE);
+
+INSERT INTO pl_data_ukuran_jersey (id_jersey, barcode, ukuran, harga_awal, persen_diskon, status) VALUES
+(9, 'AKK-PENDEK-S-001', 'S', 90000, 20, TRUE),
+(9, 'AKK-PENDEK-M-002', 'M', 90000, 20, TRUE),
+(9, 'AKK-PENDEK-L-003', 'L', 90000, 20, TRUE),
+(9, 'AKK-PENDEK-XL-004', 'XL', 100000, 20, TRUE);
+-- =============================================
+-- CREATE TABLES
+-- =============================================
+
+-- Tabel utama pendaftaran
+CREATE TABLE pl_pendaftaran (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_pendaftaran VARCHAR(50) UNIQUE NOT NULL,
+    kode_lokasi VARCHAR(20) NOT NULL,
+    kategori ENUM('fun_run', 'fun_walk') NOT NULL,
+    biaya_pendaftaran DECIMAL(10,2) NOT NULL DEFAULT 0,
+    nominal_donasi DECIMAL(10,2) NOT NULL DEFAULT 0,
+    kontribusi_operasional DECIMAL(10,2) NOT NULL DEFAULT 0,
+    nominal_potongan DECIMAL(10,2) NOT NULL DEFAULT 0,
+    kode_voucher VARCHAR(50) NULL,
+    total_pembayaran DECIMAL(10,2) NOT NULL DEFAULT 0,
+    via_bayar VARCHAR(50) NOT NULL,
+    status_bayar VARCHAR(50) NOT NULL DEFAULT 'PENDING',
+    tgl_konfirmasi TIMESTAMP NULL,
+    reference VARCHAR(100) NULL,
+    tripay_ref VARCHAR(100) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE `sekolah_db`.`pl_pendaftaran`
+  ADD COLUMN `total_fee` DECIMAL (10, 2) DEFAULT 0.00 NULL AFTER `status_bayar`,
+  ADD COLUMN `amount_received` DECIMAL (10, 2) DEFAULT 0.00 NULL AFTER `total_fee`;
+
+-- Tabel peserta pendaftaran
+CREATE TABLE pl_pendaftaran_peserta (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_pendaftaran VARCHAR(50) NOT NULL,
+    id_urutan TINYINT NOT NULL,
+    nama_lengkap VARCHAR(255) NOT NULL,
+    alamat_lengkap TEXT NOT NULL,
+    no_kontak VARCHAR(20) NOT NULL,
+    no_kontak_darurat VARCHAR(20) NOT NULL,
+    golongan_darah ENUM('A', 'B', 'AB', 'O') NOT NULL,
+    id_jersey INT NOT NULL,
+    id_ukuran_jersey INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_pendaftaran) REFERENCES pl_pendaftaran(id_pendaftaran) ON DELETE CASCADE,
+    FOREIGN KEY (id_jersey) REFERENCES pl_data_jersey(id) ON DELETE RESTRICT,
+    FOREIGN KEY (id_ukuran_jersey) REFERENCES pl_data_ukuran_jersey(id) ON DELETE RESTRICT,
+    UNIQUE KEY unique_pendaftaran_urutan (id_pendaftaran, id_urutan)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- =============================================
+-- CREATE INDEXES FOR BETTER PERFORMANCE
+-- =============================================
+
+-- Index untuk pl_pendaftaran
+CREATE INDEX idx_pl_pendaftaran_status_bayar ON pl_pendaftaran(status_bayar);
+CREATE INDEX idx_pl_pendaftaran_kode_lokasi ON pl_pendaftaran(kode_lokasi);
+CREATE INDEX idx_pl_pendaftaran_created_at ON pl_pendaftaran(created_at);
+CREATE INDEX idx_pl_pendaftaran_reference ON pl_pendaftaran(reference);
+CREATE INDEX idx_pl_pendaftaran_tripay_ref ON pl_pendaftaran(tripay_ref);
+
+-- Index untuk pl_pendaftaran_peserta
+CREATE INDEX idx_pl_peserta_id_pendaftaran ON pl_pendaftaran_peserta(id_pendaftaran);
+CREATE INDEX idx_pl_peserta_id_jersey ON pl_pendaftaran_peserta(id_jersey);
+CREATE INDEX idx_pl_peserta_id_ukuran_jersey ON pl_pendaftaran_peserta(id_ukuran_jersey);
+CREATE INDEX idx_pl_peserta_no_kontak ON pl_pendaftaran_peserta(no_kontak);
+
+CREATE TABLE pl_po_jersey (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    no_po VARCHAR(100) NOT NULL,
+    tgl_po DATE NOT NULL,
+    total_qty INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    updated_by VARCHAR(100) NOT NULL,
+    status_do BOOLEAN DEFAULT TRUE,
+    is_aktif BOOLEAN DEFAULT TRUE,
+    UNIQUE KEY unique_no_po (no_po)
+);
+
+CREATE TABLE pl_po_jersey_split (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_po_jersey INT NOT NULL,
+    no_po VARCHAR(100) NOT NULL,
+    barcode VARCHAR(100) NOT NULL,
+    barcode_15 VARCHAR(100) NOT NULL,
+    ukuran ENUM('XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL', '6XL') NOT NULL,
+    qty INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    updated_by VARCHAR(100) NOT NULL,
+    is_aktif BOOLEAN DEFAULT TRUE,
+    FOREIGN KEY (id_po_jersey) REFERENCES pl_po_jersey(id) ON DELETE CASCADE
+);
+
+CREATE TABLE pl_po_jersey_detail (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_pendaftaran VARCHAR(50) NOT NULL,
+    id_peserta INT NOT NULL,
+    id_po_jersey INT NOT NULL,
+    no_po VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_pendaftaran) REFERENCES pl_pendaftaran(id_pendaftaran) ON DELETE CASCADE,
+    FOREIGN KEY (id_peserta) REFERENCES pl_pendaftaran_peserta(id) ON DELETE CASCADE,
+    FOREIGN KEY (id_po_jersey) REFERENCES pl_po_jersey(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

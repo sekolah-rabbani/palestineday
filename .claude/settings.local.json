@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(nohup /c/laragon/bin/php/php-8.1.10-Win32-vs16-x64/php.exe -S 127.0.0.1:8899 -t public)",
+      "Bash(curl -s -o /dev/null -w \"root:%{http_code}\\\\n\" \"http://127.0.0.1:8899/pld2026/pendaftaran/PLD26INARC202609210001/idlofizahir86@gmail.com\")",
+      "Bash(sed -E 's/\\(PASS|SECRET|TOKEN|KEY\\)\\([A-Z_]*=\\).*/\\\\1\\\\2<disembunyikan>/i')",
+      "Bash(sed -n '/mail/,/],/p' config/pld2026.php)",
+      "Bash(curl -s -o - -w \"\\\\n---HTTP:%{http_code}---\\\\n\" -X POST \"https://palestineday.sedekahrecehan.id/api/pld2026/verifikasi\" -H \"Content-Type: application/json\" -H \"Accept: application/json\" -d '{}' --max-time 25)"
+    ]
+  }
+}

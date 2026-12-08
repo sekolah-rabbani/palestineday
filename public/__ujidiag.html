@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="keluar">HASIL::
+::SELESAI</div>
+<iframe id="f" src="/pld2026" style="width:390px;height:600px;border:0"></iframe>
+<script>
+var g = [], cacah = { down: 0, move: 0, up: 0 };
+document.getElementById('f').onload = function () {
+  var d = this.contentDocument, win = this.contentWindow;
+  var pita = d.querySelector('.hero-foto');
+  setTimeout(function () {
+    // Pendengar sendiri: apakah peristiwanya sampai ke elemennya?
+    ['pointerdown','pointermove','pointerup'].forEach(function (n) {
+      pita.addEventListener(n, function () { cacah[n.replace('pointer','')]++; });
+    });
+
+    var o = { bubbles: true, cancelable: true, pointerType: 'touch', clientY: 250, buttons: 1 };
+    pita.dispatchEvent(new win.PointerEvent('pointerdown', Object.assign({}, o, { clientX: 300 })));
+    for (var x = 290; x >= 120; x -= 10) {
+      pita.dispatchEvent(new win.PointerEvent('pointermove', Object.assign({}, o, { clientX: x })));
+    }
+    pita.dispatchEvent(new win.PointerEvent('pointerup', Object.assign({}, o, { clientX: 120, buttons: 0 })));
+
+    g.push('peristiwa-sampai: down=' + cacah.down + ' move=' + cacah.move + ' up=' + cacah.up);
+
+    var s = pita.querySelectorAll('.hero-foto span'.replace('.hero-foto ',''));
+    var n = -1;
+    Array.prototype.forEach.call(s, function (el, i) { if (el.classList.contains('tampil')) n = i; });
+    g.push('indeks-tampil=' + n);
+    g.push('jumlah-span=' + s.length);
+    var siap = 0;
+    Array.prototype.forEach.call(s, function (el) { if (el.style.backgroundImage) siap++; });
+    g.push('siap=' + siap);
+
+    document.getElementById('keluar').textContent = 'HASIL::' + g.join('\n') + '::SELESAI';
+  }, 6000);
+};
+</script>

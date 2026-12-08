@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="keluar">HASIL::
+::SELESAI</div>
+<iframe id="f" src="/pld2026" style="width:390px;height:600px;border:0"></iframe>
+<script>
+document.getElementById('f').onload = function () {
+  var d = this.contentDocument, win = this.contentWindow;
+  var pita = d.querySelector('.hero-foto');
+  var span = pita.querySelector('span');
+  var cs = win.getComputedStyle(span);
+  var cp = win.getComputedStyle(pita);
+  var g = [
+    'pita ' + JSON.stringify(pita.getBoundingClientRect().width) + 'x' + pita.getBoundingClientRect().height,
+    'pita position=' + cp.position + ' aspect=' + cp.aspectRatio,
+    'span ' + span.getBoundingClientRect().width + 'x' + span.getBoundingClientRect().height,
+    'span bgSize=' + cs.backgroundSize + ' bgPos=' + cs.backgroundPosition,
+    'span bgImage=' + cs.backgroundImage.slice(0, 90),
+    'span inset=' + cs.top + ',' + cs.right + ',' + cs.bottom + ',' + cs.left,
+    'span position=' + cs.position
+  ];
+  document.getElementById('keluar').textContent = 'HASIL::' + g.join('\n') + '::SELESAI';
+};
+</script>

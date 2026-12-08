@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0">
+<iframe id="f" src="/pld2026" scrolling="no" style="width:390px;height:400px;border:0;display:block"></iframe>
+<script>
+document.getElementById('f').onload = function () {
+  var d = this.contentDocument, win = this.contentWindow;
+  var p = d.querySelector('.hero-foto');
+  var bawah = p.getBoundingClientRect().bottom + win.scrollY;
+  this.style.height = d.documentElement.scrollHeight + 'px';
+  // Mulai 220px di atas tepi bawah pita: cukup untuk melihat sambungannya.
+  this.style.marginTop = (-(bawah - 220)) + 'px';
+};
+</script>

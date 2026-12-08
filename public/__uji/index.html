@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Uji tata letak email PLD2026</title>
+<style>
+  body { font-family: Consolas, monospace; font-size: 13px; margin: 0; padding: 12px; }
+  iframe { width: 360px; height: 900px; border: 1px solid #ccc; }
+  iframe.lebar { width: 700px; }
+</style>
+</head>
+<body>
+
+{{-- Untuk pemeriksaan TAMPILAN, bukan pengukuran: buka halaman ini dan lihat
+     kedua kolom bersebelahan. --}}
+<pre id="hasil" style="white-space:pre-wrap;">menunggu…</pre>
+
+<div id="bingkai"></div>
+
+<script>
+var berkas = [
+  '01-pendaftaran-palestine-day-2026-pld26extrmb202609210001.html',
+  '02-nomor-tautan-pendaftaran-palestine-day-2026.html',
+  '03-pengingat-pendaftaran-pld26extrmb202609210001-belum-dibayar.html',
+  '04--pembayaran-terverifikasi-pld26extrmb202609210001.html',
+  '05-besok-persiapan-macrame-bernuansa-palestina-palestine-day-2026.html',
+  '06-pendaftaran-palestine-day-2026-pld26inarc202609210001.html'
+];
+
+var sudah = {};
+var hasil = [];
+
+/**
+ * Dipanggil dari DALAM tiap bingkai oleh __ukur.js.
+ *
+ * Sengaja begitu, bukan diukur dari luar pada peristiwa load: dump-dom
+ * mengambil DOM jauh sebelum semua bingkai selesai dimuat, jadi pengukuran
+ * dari luar selalu cuma dapat satu baris.
+ */
+function catat(d) {
+  var kunci = d.judul + '|' + d.lebar;
+  if (sudah[kunci]) { return; }
+  sudah[kunci] = true;
+
+  hasil.push(
+    d.judul.replace(' — Palestine Day 2026', '').slice(0, 44)
+    + ' @' + d.lebar + 'px'
+    + '  isi=' + d.isi
+    + ' tinggi=' + d.tinggi
+    + ' gulir-mendatar=' + (d.isi > d.lebar ? 'ADA' : 'tidak')
+    + (d.meluap.length ? '  MELUAP: ' + d.meluap.slice(0, 5).join(', ') : '')
+  );
+
+  hasil.sort();
+  document.getElementById('hasil').textContent =
+    '[' + hasil.length + ' laporan] ' + Object.keys(sudah).length + ' kunci\n' + hasil.join('\n');
+}
+
+berkas.forEach(function (nama) {
+  [360, 700].forEach(function (lebar) {
+    var ifr = document.createElement('iframe');
+    if (lebar > 500) { ifr.className = 'lebar'; }
+    ifr.style.width = lebar + 'px';
+    ifr.src = nama;
+    document.getElementById('bingkai').appendChild(ifr);
+  });
+});
+</script>
+
+</body>
+</html>

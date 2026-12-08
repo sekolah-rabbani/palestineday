@@ -1,0 +1,20 @@
+[32mStarting Laravel development server:[39m http://127.0.0.1:8899
+[Wed Sep 30 08:59:59 2026] PHP 8.1.10 Development Server (http://127.0.0.1:8899) started
+[Wed Sep 30 09:00:06 2026] 127.0.0.1:10494 Accepted
+[Wed Sep 30 09:00:07 2026] 127.0.0.1:10494 Closing
+[Wed Sep 30 09:01:18 2026] 127.0.0.1:11116 Accepted
+[Wed Sep 30 09:01:18 2026] 127.0.0.1:11116 Closing
+[Wed Sep 30 09:01:18 2026] 127.0.0.1:11117 Accepted
+[Wed Sep 30 09:01:19 2026] 127.0.0.1:11117 Closing
+[Wed Sep 30 09:01:19 2026] 127.0.0.1:11119 Accepted
+[Wed Sep 30 09:01:19 2026] 127.0.0.1:11119 Closing
+[Wed Sep 30 09:01:19 2026] 127.0.0.1:10353 Accepted
+[Wed Sep 30 09:01:19 2026] 127.0.0.1:10353 Closing
+[Wed Sep 30 09:18:05 2026] 127.0.0.1:2312 Accepted
+[Wed Sep 30 09:18:05 2026] 127.0.0.1:2312 Closing
+[Wed Sep 30 09:18:05 2026] 127.0.0.1:1197 Accepted
+[Wed Sep 30 09:18:05 2026] 127.0.0.1:1197 Closing
+[Wed Sep 30 09:18:05 2026] 127.0.0.1:1199 Accepted
+[Wed Sep 30 09:18:06 2026] 127.0.0.1:1199 Closing
+[Wed Sep 30 09:18:06 2026] 127.0.0.1:1200 Accepted
+[Wed Sep 30 09:18:06 2026] 127.0.0.1:1200 Closing

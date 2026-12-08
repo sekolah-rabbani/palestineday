@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0">
+<div id="hasil" style="font:12px monospace">AWAL</div>
+<script>
+var out=['MULAI'];
+function t(s){out.push(s);document.getElementById('hasil').textContent='HASIL::'+out.join(' // ');}
+t('skrip jalan');
+var f=document.createElement('iframe');
+f.width=360; f.style.cssText='height:900px;border:0;display:block'; f.src='/pld2026';
+f.onload=function(){
+  try{
+    var d=f.contentDocument;
+    var k=d.querySelector('.bilah-mikro .ket');
+    t('onload ok, ket='+(k?JSON.stringify(k.textContent):'null')+' batas='+(k?k.getAttribute('data-hitung-batas'):'-'));
+  }catch(e){ t('GALAT: '+e.message); }
+};
+document.body.appendChild(f);
+t('iframe ditambahkan');
+</script>

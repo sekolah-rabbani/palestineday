@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#888">
+<div id="keluar">HASIL::
+::SELESAI</div>
+<div id="panggung" style="overflow:hidden"></div>
+<script>
+var w = parseInt((location.search.match(/w=(\d+)/) || [0, 390])[1], 10);
+var f = document.createElement('iframe');
+f.style.cssText = 'width:' + w + 'px;border:0;display:block;background:#fff';
+f.src = '/pld2026';
+f.onload = function () {
+  var d = f.contentDocument;
+  var pita = d.querySelector('.hero-foto');
+  var hero = d.querySelector('.hero');
+  var kotak = pita.getBoundingClientRect();
+  var r = d.createRange();
+  r.selectNodeContents(pita.querySelector('span:first-child'));
+  var g = [
+    'layar=' + w,
+    'pita=' + kotak.width.toFixed(1) + 'x' + kotak.height.toFixed(1),
+    'rasio=' + (kotak.width / kotak.height).toFixed(3),
+    'hero=' + hero.getBoundingClientRect().width.toFixed(1) + 'x' + hero.getBoundingClientRect().height.toFixed(1),
+    'pita-atas=' + kotak.top.toFixed(1),
+    'konten-pertama=' + (d.querySelector('.lencana-muri').getBoundingClientRect().top).toFixed(1),
+    'numpuk=' + (d.querySelector('.lencana-muri').getBoundingClientRect().top < kotak.bottom - 1)
+  ];
+  f.style.height = d.documentElement.scrollHeight + 'px';
+  f.style.marginTop = '-' + Math.max(0, kotak.top - 30).toFixed(1) + 'px';
+  document.getElementById('panggung').style.height = '620px';
+  document.getElementById('keluar').textContent = 'HASIL::' + g.join('\n') + '::SELESAI';
+};
+document.getElementById('panggung').appendChild(f);
+</script>

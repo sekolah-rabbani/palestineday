@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8">
+<style>html,body{margin:0;background:#888;overflow:hidden}iframe{display:block;border:0;width:100%}</style>
+<div id="b"></div>
+<script>
+ var p=new URLSearchParams(location.search), b=document.getElementById('b');
+ var f=document.createElement('iframe');
+ var w=p.get('w'); if(w) f.style.width=w+'px';
+ f.style.height=(p.get('h')||820)+'px';
+ b.style.transform='translateY(-'+(parseInt(p.get('y'))||0)+'px)';
+ b.style.background='#888';
+ f.onload=function(){
+   var d=f.contentDocument;
+   var m=d.getElementById('modal-ingat'); if(m) m.hidden=true;
+   d.documentElement.style.scrollBehavior='auto';
+ };
+ f.src=p.get('u');
+ b.appendChild(f);
+</script>

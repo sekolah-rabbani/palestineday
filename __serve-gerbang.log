@@ -1,0 +1,187 @@
+[32mStarting Laravel development server:[39m http://127.0.0.1:8899
+[Wed Sep 30 10:42:17 2026] PHP 8.1.10 Development Server (http://127.0.0.1:8899) started
+[Wed Sep 30 10:43:07 2026] 127.0.0.1:12400 Accepted
+[Wed Sep 30 10:43:10 2026] 127.0.0.1:12400 Closing
+[Wed Sep 30 10:43:10 2026] 127.0.0.1:14194 Accepted
+[Wed Sep 30 10:43:10 2026] 127.0.0.1:14194 Closing
+[Wed Sep 30 10:43:10 2026] 127.0.0.1:14196 Accepted
+[Wed Sep 30 10:43:11 2026] 127.0.0.1:14196 Closing
+[Wed Sep 30 10:43:11 2026] 127.0.0.1:11033 Accepted
+[Wed Sep 30 10:43:11 2026] 127.0.0.1:11033 Closing
+[Wed Sep 30 10:43:11 2026] 127.0.0.1:11035 Accepted
+[Wed Sep 30 10:43:11 2026] 127.0.0.1:11035 Closing
+[Wed Sep 30 10:43:11 2026] 127.0.0.1:11036 Accepted
+[Wed Sep 30 10:43:11 2026] 127.0.0.1:11036 Closing
+[Wed Sep 30 10:43:11 2026] 127.0.0.1:11037 Accepted
+[Wed Sep 30 10:43:11 2026] 127.0.0.1:11037 Closing
+[Wed Sep 30 10:43:11 2026] 127.0.0.1:11038 Accepted
+[Wed Sep 30 10:43:11 2026] 127.0.0.1:11038 Closing
+[Wed Sep 30 10:43:11 2026] 127.0.0.1:11039 Accepted
+[Wed Sep 30 10:43:12 2026] 127.0.0.1:11039 Closing
+[Wed Sep 30 10:43:12 2026] 127.0.0.1:14937 Accepted
+[Wed Sep 30 10:43:12 2026] 127.0.0.1:14937 Closing
+[Wed Sep 30 10:43:12 2026] 127.0.0.1:14938 Accepted
+[Wed Sep 30 10:43:12 2026] 127.0.0.1:14938 Closing
+[Wed Sep 30 10:43:12 2026] 127.0.0.1:14939 Accepted
+[Wed Sep 30 10:43:12 2026] 127.0.0.1:14939 Closing
+[Wed Sep 30 10:43:12 2026] 127.0.0.1:14941 Accepted
+[Wed Sep 30 10:43:12 2026] 127.0.0.1:14941 Closing
+[Wed Sep 30 10:44:37 2026] 127.0.0.1:6842 Accepted
+[Wed Sep 30 10:44:37 2026] 127.0.0.1:6842 Closing
+[Wed Sep 30 10:44:37 2026] 127.0.0.1:6844 Accepted
+[Wed Sep 30 10:44:37 2026] 127.0.0.1:6844 Closing
+[Wed Sep 30 10:44:37 2026] 127.0.0.1:6846 Accepted
+[Wed Sep 30 10:44:38 2026] 127.0.0.1:6846 Closing
+[Wed Sep 30 10:44:38 2026] 127.0.0.1:14950 Accepted
+[Wed Sep 30 10:44:38 2026] 127.0.0.1:14950 Closing
+[Wed Sep 30 10:44:38 2026] 127.0.0.1:14952 Accepted
+[Wed Sep 30 10:44:38 2026] 127.0.0.1:14952 Closing
+[Wed Sep 30 10:45:09 2026] 127.0.0.1:8785 Accepted
+[Wed Sep 30 10:45:09 2026] 127.0.0.1:8785 Closing
+[Wed Sep 30 10:45:09 2026] 127.0.0.1:4592 Accepted
+[Wed Sep 30 10:45:09 2026] 127.0.0.1:4592 Closing
+[Wed Sep 30 10:45:09 2026] 127.0.0.1:4594 Accepted
+[Wed Sep 30 10:45:09 2026] 127.0.0.1:4594 Closing
+[Wed Sep 30 10:45:09 2026] 127.0.0.1:4596 Accepted
+[Wed Sep 30 10:45:09 2026] 127.0.0.1:4596 Closing
+[Wed Sep 30 10:45:09 2026] 127.0.0.1:4598 Accepted
+[Wed Sep 30 10:45:10 2026] 127.0.0.1:4598 Closing
+[Wed Sep 30 10:45:19 2026] 127.0.0.1:4868 Accepted
+[Wed Sep 30 10:45:19 2026] 127.0.0.1:4868 Closing
+[Wed Sep 30 10:45:19 2026] 127.0.0.1:4870 Accepted
+[Wed Sep 30 10:45:20 2026] 127.0.0.1:4870 Closing
+[Wed Sep 30 10:45:20 2026] 127.0.0.1:4872 Accepted
+[Wed Sep 30 10:45:20 2026] 127.0.0.1:4872 Closing
+[Wed Sep 30 10:45:20 2026] 127.0.0.1:8120 Accepted
+[Wed Sep 30 10:45:20 2026] 127.0.0.1:8120 Closing
+[Wed Sep 30 10:45:20 2026] 127.0.0.1:8122 Accepted
+[Wed Sep 30 10:45:20 2026] 127.0.0.1:8122 Closing
+[Wed Sep 30 10:48:31 2026] 127.0.0.1:6838 Accepted
+[Wed Sep 30 10:48:31 2026] 127.0.0.1:6838 Closing
+[Wed Sep 30 10:48:31 2026] 127.0.0.1:6840 Accepted
+[Wed Sep 30 10:48:31 2026] 127.0.0.1:6840 Closing
+[Wed Sep 30 10:48:31 2026] 127.0.0.1:11266 Accepted
+[Wed Sep 30 10:48:31 2026] 127.0.0.1:11266 Closing
+[Wed Sep 30 10:48:31 2026] 127.0.0.1:11267 Accepted
+[Wed Sep 30 10:48:31 2026] 127.0.0.1:11267 Closing
+[Wed Sep 30 10:48:32 2026] 127.0.0.1:11269 Accepted
+[Wed Sep 30 10:48:32 2026] 127.0.0.1:11269 Closing
+[Wed Sep 30 10:48:32 2026] 127.0.0.1:9216 Accepted
+[Wed Sep 30 10:48:32 2026] 127.0.0.1:9216 Closing
+[Wed Sep 30 10:48:32 2026] 127.0.0.1:9218 Accepted
+[Wed Sep 30 10:48:32 2026] 127.0.0.1:9218 Closing
+[Wed Sep 30 10:48:32 2026] 127.0.0.1:9220 Accepted
+[Wed Sep 30 10:48:33 2026] 127.0.0.1:9220 Closing
+[Wed Sep 30 10:49:31 2026] 127.0.0.1:8414 Accepted
+[Wed Sep 30 10:49:31 2026] 127.0.0.1:8414 Closing
+[Wed Sep 30 10:49:31 2026] 127.0.0.1:8416 Accepted
+[Wed Sep 30 10:49:31 2026] 127.0.0.1:8416 Closing
+[Wed Sep 30 10:49:32 2026] 127.0.0.1:13494 Accepted
+[Wed Sep 30 10:49:32 2026] 127.0.0.1:13494 Closing
+[Wed Sep 30 10:49:32 2026] 127.0.0.1:13495 Accepted
+[Wed Sep 30 10:49:32 2026] 127.0.0.1:13495 Closing
+[Wed Sep 30 10:49:32 2026] 127.0.0.1:13497 Accepted
+[Wed Sep 30 10:49:32 2026] 127.0.0.1:13497 Closing
+[Wed Sep 30 10:51:32 2026] 127.0.0.1:2004 Accepted
+[Wed Sep 30 10:51:32 2026] 127.0.0.1:2004 Closing
+[Wed Sep 30 10:51:32 2026] 127.0.0.1:2006 Accepted
+[Wed Sep 30 10:51:32 2026] 127.0.0.1:2006 Closing
+[Wed Sep 30 10:51:32 2026] 127.0.0.1:2008 Accepted
+[Wed Sep 30 10:51:33 2026] 127.0.0.1:2008 Closing
+[Wed Sep 30 10:51:33 2026] 127.0.0.1:14146 Accepted
+[Wed Sep 30 10:51:33 2026] 127.0.0.1:14146 Closing
+[Wed Sep 30 10:51:33 2026] 127.0.0.1:14147 Accepted
+[Wed Sep 30 10:51:33 2026] 127.0.0.1:14147 Closing
+[Wed Sep 30 10:51:33 2026] 127.0.0.1:14149 Accepted
+[Wed Sep 30 10:51:33 2026] 127.0.0.1:14149 Closing
+[Wed Sep 30 10:51:33 2026] 127.0.0.1:14151 Accepted
+[Wed Sep 30 10:51:33 2026] 127.0.0.1:14151 Closing
+[Wed Sep 30 10:51:34 2026] 127.0.0.1:14153 Accepted
+[Wed Sep 30 10:51:34 2026] 127.0.0.1:14153 Closing
+[Wed Sep 30 10:51:34 2026] 127.0.0.1:14769 Accepted
+[Wed Sep 30 10:51:34 2026] 127.0.0.1:14769 Closing
+[Wed Sep 30 10:52:06 2026] 127.0.0.1:9538 Accepted
+[Wed Sep 30 10:52:06 2026] 127.0.0.1:9538 Closing
+[Wed Sep 30 10:52:06 2026] 127.0.0.1:9540 Accepted
+[Wed Sep 30 10:52:06 2026] 127.0.0.1:9540 Closing
+[Wed Sep 30 10:52:18 2026] 127.0.0.1:4451 Accepted
+[Wed Sep 30 10:52:18 2026] 127.0.0.1:4451 Closing
+[Wed Sep 30 10:52:18 2026] 127.0.0.1:4453 Accepted
+[Wed Sep 30 10:52:19 2026] 127.0.0.1:4453 Closing
+[Wed Sep 30 10:52:19 2026] 127.0.0.1:4455 Accepted
+[Wed Sep 30 10:52:19 2026] 127.0.0.1:4455 Closing
+[Wed Sep 30 10:52:19 2026] 127.0.0.1:4456 Accepted
+[Wed Sep 30 10:52:19 2026] 127.0.0.1:4456 Closing
+[Wed Sep 30 10:52:35 2026] 127.0.0.1:2928 Accepted
+[Wed Sep 30 10:52:35 2026] 127.0.0.1:2928 Closing
+[Wed Sep 30 10:52:35 2026] 127.0.0.1:2930 Accepted
+[Wed Sep 30 10:52:36 2026] 127.0.0.1:2930 Closing
+[Wed Sep 30 10:52:36 2026] 127.0.0.1:2932 Accepted
+[Wed Sep 30 10:52:36 2026] 127.0.0.1:2932 Closing
+[Wed Sep 30 10:52:47 2026] 127.0.0.1:13514 Accepted
+[Wed Sep 30 10:52:47 2026] 127.0.0.1:13514 Closing
+[Wed Sep 30 10:52:47 2026] 127.0.0.1:13516 Accepted
+[Wed Sep 30 10:52:47 2026] 127.0.0.1:13516 Closing
+[Wed Sep 30 10:52:47 2026] 127.0.0.1:13519 Accepted
+[Wed Sep 30 10:52:47 2026] 127.0.0.1:13519 Closing
+[Wed Sep 30 10:52:47 2026] 127.0.0.1:13523 Accepted
+[Wed Sep 30 10:52:47 2026] 127.0.0.1:13523 Closing
+[Wed Sep 30 10:52:47 2026] 127.0.0.1:13524 Accepted
+[Wed Sep 30 10:52:47 2026] 127.0.0.1:13524 Closing
+[Wed Sep 30 10:52:47 2026] 127.0.0.1:5443 Accepted
+[Wed Sep 30 10:52:48 2026] 127.0.0.1:5443 Closing
+[Wed Sep 30 10:52:48 2026] 127.0.0.1:5444 Accepted
+[Wed Sep 30 10:52:48 2026] 127.0.0.1:5444 Closing
+[Wed Sep 30 10:52:48 2026] 127.0.0.1:5445 Accepted
+[Wed Sep 30 10:52:48 2026] 127.0.0.1:5445 Closing
+[Wed Sep 30 10:52:48 2026] 127.0.0.1:5446 Accepted
+[Wed Sep 30 10:52:48 2026] 127.0.0.1:5446 Closing
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:1504 Accepted
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:1504 [200]: GET /__uji-modal.html
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:11559 Accepted
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:1504 Closing
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:11559 Closing
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:1162 Accepted
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:14824 Accepted
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:12798 Accepted
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:5556 Accepted
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:1162 [200]: GET /assets/images/pl/logo_step.png
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:14824 [200]: GET /assets/images/pl/icon.png
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:12798 [200]: GET /assets/images/pl/orang-new.png
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:5556 [200]: GET /assets/images/pl/logo_sederec.png
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:1162 Closing
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:14824 Closing
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:5556 Closing
+[Wed Sep 30 10:53:22 2026] 127.0.0.1:12798 Closing
+[Wed Sep 30 10:53:23 2026] 127.0.0.1:7394 Accepted
+[Wed Sep 30 10:53:23 2026] 127.0.0.1:7394 [200]: GET /favicon.ico
+[Wed Sep 30 10:53:23 2026] 127.0.0.1:7394 Closing
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:13033 Accepted
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:13033 [200]: GET /__uji-tutup.html
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:13033 Closing
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:13337 Accepted
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:13337 Closing
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:14645 Accepted
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:4418 Accepted
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:6564 Accepted
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:14645 [200]: GET /assets/fonts/Mrs%20Beasley.ttf
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:4418 [200]: GET /assets/fonts/HelloMonday.ttf
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:6564 [200]: GET /assets/images/pld2026/logo_all.png
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:14645 Closing
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:4418 Closing
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:6564 Closing
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:9507 Accepted
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:10503 Accepted
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:13765 Accepted
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:7852 Accepted
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:9507 [200]: GET /assets/images/pld2026/shapes/shape_3.png
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:10503 [200]: GET /assets/images/pld2026/shapes/shape_1.png
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:13765 [200]: GET /assets/images/pld2026/shapes/shape_6.png
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:7852 [200]: GET /assets/images/pld2026/shapes/shape_9.png
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:9507 Closing
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:10503 Closing
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:13765 Closing
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:7852 Closing
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:2448 Accepted
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:2448 [200]: GET /favicon.ico
+[Wed Sep 30 10:53:35 2026] 127.0.0.1:2448 Closing

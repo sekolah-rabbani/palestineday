@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body{margin:0}iframe{width:360px;height:900px;border:0}
+#hasil{font:12px monospace;white-space:pre}
+</style></head><body>
+<iframe id="b" src="/pld2026/pendaftaran"></iframe>
+<div id="hasil">menunggu</div>
+<script>
+var log = [];
+function catat(nama, lulus, rincian) {
+  log.push((lulus ? 'LULUS  ' : 'GAGAL  ') + nama + '  ' + rincian);
+}
+function tampak(el) {
+  return el && !el.classList.contains('tersembunyi') &&
+         getComputedStyle(el).display !== 'none';
+}
+function catatanDi(doc, i) {
+  var r = doc.querySelectorAll('.peserta')[i];
+  return r ? r.querySelector('.catatan-kit') : null;
+}
+function pilih(doc, nilai) {
+  var r = doc.querySelector('input[name=kategori_peserta][value=' + nilai + ']');
+  r.checked = true;
+  r.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+var b = document.getElementById('b');
+b.addEventListener('load', function () {
+  setTimeout(function () {
+    var doc = b.contentDocument;
+    var h = document.getElementById('hasil');
+
+    var jumlahAwal = doc.querySelectorAll('.peserta').length;
+    catat('1. awal: satu baris peserta', jumlahAwal === 1, 'baris=' + jumlahAwal);
+    catat('2. awal (internal): catatan Peserta 1 TAMPAK', tampak(catatanDi(doc, 0)), '');
+    catat('3. teksnya menyebut Peserta 1 & kit',
+      /Semua Kit Macrame akan diserahkan kepada\s+Peserta 1/.test(catatanDi(doc, 0).textContent),
+      JSON.stringify(catatanDi(doc, 0).textContent.trim()));
+
+    // tambah peserta kedua
+    doc.getElementById('btn-tambah-peserta').click();
+    var j2 = doc.querySelectorAll('.peserta').length;
+    catat('4. setelah tambah: dua baris', j2 === 2, 'baris=' + j2);
+    catat('5. Peserta 1 masih TAMPAK', tampak(catatanDi(doc, 0)), '');
+    catat('6. Peserta 2 TIDAK tampak', !tampak(catatanDi(doc, 1)), '');
+
+    // pindah ke eksternal
+    pilih(doc, 'eksternal');
+    catat('7. eksternal: Peserta 1 TIDAK tampak', !tampak(catatanDi(doc, 0)), '');
+
+    // balik ke internal
+    pilih(doc, 'internal');
+    catat('8. balik internal: Peserta 1 TAMPAK', tampak(catatanDi(doc, 0)), '');
+
+    // hapus baris pertama -> penomoran bergeser
+    doc.querySelectorAll('.peserta')[0].querySelector('.btn-hapus').click();
+    var j3 = doc.querySelectorAll('.peserta').length;
+    catat('9. setelah hapus baris 1: satu baris', j3 === 1, 'baris=' + j3);
+    catat('10. penomoran bergeser: label jadi "Peserta 1"',
+      doc.querySelector('.peserta .label-peserta').textContent === 'Peserta 1',
+      doc.querySelector('.peserta .label-peserta').textContent);
+    catat('11. catatan ikut pindah ke baris tersisa', tampak(catatanDi(doc, 0)), '');
+
+    h.textContent = log.join('\n');
+  }, 1200);
+}, false);
+</script>
+</body></html>

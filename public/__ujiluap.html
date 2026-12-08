@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="keluar">HASIL::
+::SELESAI</div>
+<iframe id="f" src="/pld2026" scrolling="no" style="width:390px;height:800px;border:0"></iframe>
+<script>
+document.getElementById('f').onload = function () {
+  var d = this.contentDocument, win = this.contentWindow;
+  var g = [];
+  g.push('innerWidth=' + win.innerWidth);
+  g.push('scrollWidth=' + d.documentElement.scrollWidth);
+  g.push('body-scrollWidth=' + d.body.scrollWidth);
+  g.push('luapan=' + (d.documentElement.scrollWidth > win.innerWidth ? 'ADA' : 'tidak ada'));
+
+  // Elemen mana yang melewati tepi kanan?
+  var lebar = win.innerWidth, nakal = [];
+  Array.prototype.forEach.call(d.body.querySelectorAll('*'), function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.width && r.right > lebar + 1) {
+      nakal.push((el.className || el.tagName) + ' kanan=' + r.right.toFixed(0) + ' lebar=' + r.width.toFixed(0));
+    }
+  });
+  g.push('melampaui-tepi=' + nakal.length);
+  g = g.concat(nakal.slice(0, 6));
+  document.getElementById('keluar').textContent = 'HASIL::' + g.join('\n') + '::SELESAI';
+};
+</script>

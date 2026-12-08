@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ukur</title>
+<style>html,body{margin:0}iframe{width:390px;height:9000px;border:0;display:block}</style>
+</head>
+<body>
+<pre id="hasil">menunggu…</pre>
+<iframe id="f"></iframe>
+<script>
+// Mengukur kotak gambar fasilitas di dalam iframe same-origin, lalu menulis
+// hasilnya ke DOM supaya terbaca lewat --dump-dom (headless Chrome tidak
+// mengembalikan nilai console.log ke stdout).
+var f = document.getElementById('f');
+f.src = (location.search.match(/[?&]p=([^&]+)/) || [0, '/pld2026/baru'])[1];
+f.addEventListener('load', function () {
+  var d = this.contentDocument;
+  var baris = [];
+
+  var grid = d.querySelector('.fasilitas-grid');
+  baris.push('grid      : ' + grid.getBoundingClientRect().width.toFixed(2) + ' x ' +
+             grid.getBoundingClientRect().height.toFixed(2));
+
+  d.querySelectorAll('.fasilitas-kartu').forEach(function (k, i) {
+    var b = k.querySelector('.bingkai');
+    var img = k.querySelector('img');
+    var kb = k.getBoundingClientRect(), bb = b.getBoundingClientRect();
+    var ib = img.getBoundingClientRect();
+    baris.push('kartu ' + i + '   : kartu ' + kb.width.toFixed(2) + 'x' + kb.height.toFixed(2) +
+               ' | bingkai ' + bb.width.toFixed(2) + 'x' + bb.height.toFixed(2) +
+               ' | rasio ' + (bb.height / bb.width).toFixed(4) +
+               ' | img ' + ib.width.toFixed(2) + 'x' + ib.height.toFixed(2) +
+               ' | natural ' + img.naturalWidth + 'x' + img.naturalHeight);
+  });
+
+  // Modal bawaannya display:none, jadi kotaknya nol dan tidak terukur.
+  // Dipaksa tampil dulu supaya .galeri-bingkai punya kotak sungguhan.
+  var modal = d.querySelector('.modal');
+  if (modal) { modal.style.display = 'block'; modal.style.position = 'static'; }
+  d.querySelectorAll('.galeri-bingkai').forEach(function (b, i) {
+    var bb = b.getBoundingClientRect();
+    var img = b.querySelector('img');
+    var ib = img.getBoundingClientRect();
+    baris.push('modal ' + i + '   : bingkai ' + bb.width.toFixed(2) + 'x' + bb.height.toFixed(2) +
+               ' | rasio ' + (bb.height / bb.width).toFixed(4) +
+               ' | img ' + ib.width.toFixed(2) + 'x' + ib.height.toFixed(2) +
+               ' | natural ' + img.naturalWidth + 'x' + img.naturalHeight);
+  });
+  if (modal) modal.style.display = '';
+
+  document.getElementById('hasil').textContent = baris.join('\n');
+});
+</script>
+</body></html>

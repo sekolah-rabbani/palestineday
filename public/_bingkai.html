@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>bingkai</title>
+<style>
+  body{margin:0;background:#333;font:11px monospace;color:#fff}
+  .kol{background:#fff;color:#000;width:390px;margin:0}
+  .kol b{display:block;background:#000;color:#0f0;padding:3px 6px;font-weight:400}
+  iframe{border:0;display:block;background:#fff}
+</style>
+</head>
+<body>
+<?php
+// Daftar halaman yang mau dilihat, diambil dari query supaya berkas ini
+// tidak perlu disunting tiap ganti tujuan.
+$tujuan = isset($_GET['p']) ? explode(',', $_GET['p']) : [
+    '/pld2026/pendaftaran/PLD26-20260917-0001/idlofizahir86@gmail.com',
+];
+$tinggi = (int) ($_GET['h'] ?? 3400);
+
+foreach ($tujuan as $t) {
+    echo '<div class="kol"><b data-untuk="' . htmlspecialchars($t) . '">' . htmlspecialchars($t) . '</b>';
+    echo '<iframe src="' . htmlspecialchars($t) . '" width="390" height="' . $tinggi . '"></iframe></div>';
+}
+?>
+<script>
+  document.querySelectorAll('iframe').forEach(function (f) {
+    f.addEventListener('load', function () {
+      var b = f.previousElementSibling;
+      b.textContent = f.contentWindow.innerWidth + 'px  —  ' + b.getAttribute('data-untuk');
+    });
+  });
+</script>
+</body>
+</html>

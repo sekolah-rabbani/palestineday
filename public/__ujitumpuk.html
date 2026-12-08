@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="keluar">HASIL::
+::SELESAI</div>
+<iframe id="f" src="/pld2026" style="width:390px;height:600px;border:0"></iframe>
+<script>
+document.getElementById('f').onload = function () {
+  var d = this.contentDocument, win = this.contentWindow;
+  var pita = d.querySelector('.hero-foto').getBoundingClientRect();
+  var g = [];
+  var sasaran = d.querySelectorAll('.hero a, .hero button, .hero summary');
+  g.push('elemen-bisa-diklik-di-dalam-hero=' + sasaran.length);
+  Array.prototype.forEach.call(sasaran, function (el, i) {
+    var r = el.getBoundingClientRect();
+    var tumpuk = !(r.bottom <= pita.top || r.top >= pita.bottom || r.right <= pita.left || r.left >= pita.right);
+    if (tumpuk) g.push('  TUMPUK: ' + (el.className || el.tagName) + ' top=' + r.top.toFixed(0) + ' bottom=' + r.bottom.toFixed(0));
+  });
+  g.push('pita-top=' + pita.top.toFixed(0) + ' pita-bottom=' + pita.bottom.toFixed(0));
+
+  // Apa yang sebenarnya menerima ketukan di tengah pita?
+  var diTengah = d.elementFromPoint(pita.left + pita.width / 2, pita.top + pita.height / 2);
+  g.push('penerima-ketukan-di-tengah-pita=' + (diTengah ? (diTengah.className || diTengah.tagName) : 'null'));
+
+  document.getElementById('keluar').textContent = 'HASIL::' + g.join('\n') + '::SELESAI';
+};
+</script>

@@ -1,0 +1,860 @@
+<title>Kirim Email PLD2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --ground:      #F6F8F5;
+    --surface:     #FFFFFF;
+    --surface-2:   #EDF2EE;
+    --ink:         #131A16;
+    --ink-muted:   #58655E;
+    --ink-faint:   #83918A;
+    --line:        #DCE3DE;
+    --line-strong: #C3CEC7;
+    --accent:      #1B6B49;
+    --accent-ink:  #FFFFFF;
+    --accent-soft: #E2EFE7;
+    --danger:      #A5412A;
+    --danger-soft: #F7E7E2;
+    --slab:        #0E1613;
+    --slab-line:   #223029;
+    --slab-ink:    #DCE7E0;
+    --slab-muted:  #8AA096;
+    --slab-accent: #7CD3A4;
+    --slab-danger: #F09A7E;
+    --shadow:      0 1px 2px rgba(19, 26, 22, .06), 0 8px 24px -16px rgba(19, 26, 22, .28);
+
+    --f-display: "Archivo", "Segoe UI", system-ui, sans-serif;
+    --f-body:    "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --f-mono:    "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:      #0C1210;
+      --surface:     #121A16;
+      --surface-2:   #18211C;
+      --ink:         #E7EDE9;
+      --ink-muted:   #9DACA4;
+      --ink-faint:   #76857D;
+      --line:        #223029;
+      --line-strong: #2F4038;
+      --accent:      #6CC79A;
+      --accent-ink:  #06231A;
+      --accent-soft: #163024;
+      --danger:      #E8907A;
+      --danger-soft: #33201B;
+      --slab:        #080E0B;
+      --slab-line:   #1E2B24;
+      --slab-ink:    #DCE7E0;
+      --slab-muted:  #7E948A;
+      --slab-accent: #7CD3A4;
+      --slab-danger: #F09A7E;
+      --shadow:      0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:      #0C1210;
+    --surface:     #121A16;
+    --surface-2:   #18211C;
+    --ink:         #E7EDE9;
+    --ink-muted:   #9DACA4;
+    --ink-faint:   #76857D;
+    --line:        #223029;
+    --line-strong: #2F4038;
+    --accent:      #6CC79A;
+    --accent-ink:  #06231A;
+    --accent-soft: #163024;
+    --danger:      #E8907A;
+    --danger-soft: #33201B;
+    --slab:        #080E0B;
+    --slab-line:   #1E2B24;
+    --slab-ink:    #DCE7E0;
+    --slab-muted:  #7E948A;
+    --slab-accent: #7CD3A4;
+    --slab-danger: #F09A7E;
+    --shadow:      0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 0 1.5rem 6rem;
+  }
+
+  /* ---------- kepala ---------- */
+
+  .hero {
+    padding: 4.5rem 0 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-family: var(--f-mono);
+    font-size: .75rem;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 5.5vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+    max-width: 22ch;
+  }
+
+  .lead {
+    margin: 0;
+    max-width: 60ch;
+    font-size: 1.0625rem;
+    color: var(--ink-muted);
+  }
+
+  .lead strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- sekilas ---------- */
+
+  .glance {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    overflow: hidden;
+    margin-top: .75rem;
+  }
+
+  .glance div {
+    background: var(--surface);
+    padding: 1rem 1.125rem;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+  }
+
+  .glance dt {
+    font-family: var(--f-mono);
+    font-size: .6875rem;
+    font-weight: 500;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .glance dd {
+    margin: 0;
+    font-family: var(--f-mono);
+    font-size: .8125rem;
+    font-weight: 500;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- bagian ---------- */
+
+  section {
+    padding-top: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  section > * { max-width: 70ch; }
+  section > .table-scroll,
+  section > .dual,
+  section > .slab { max-width: none; }
+
+  h2 {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -.01em;
+    text-wrap: balance;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--line);
+    max-width: none;
+  }
+
+  h3 {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: .01em;
+  }
+
+  p { margin: 0; }
+  p + p { margin-top: .25rem; }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: .2rem;
+  }
+
+  code {
+    font-family: var(--f-mono);
+    font-size: .875em;
+    background: var(--surface-2);
+    padding: .1em .35em;
+    border-radius: .25rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- dua mode ---------- */
+
+  .dual {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1rem;
+  }
+
+  .mode {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: .5rem;
+    padding: 1.25rem 1.375rem 1.375rem;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    box-shadow: var(--shadow);
+  }
+
+  .mode--kirim { border-top-color: var(--line-strong); }
+
+  .mode__jenis {
+    font-family: var(--f-mono);
+    font-size: .75rem;
+    font-weight: 500;
+    color: var(--accent);
+    overflow-wrap: anywhere;
+  }
+
+  .mode--kirim .mode__jenis { color: var(--ink-muted); }
+
+  .mode ol {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--ink-muted);
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    font-size: .9375rem;
+  }
+
+  .mode ol li::marker { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+
+  /* ---------- tabel ---------- */
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    background: var(--surface);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: .875rem;
+  }
+
+  th {
+    text-align: left;
+    font-family: var(--f-mono);
+    font-size: .6875rem;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding: .875rem 1rem;
+    border-bottom: 1px solid var(--line-strong);
+    white-space: nowrap;
+    background: var(--surface-2);
+  }
+
+  td {
+    padding: .8rem 1rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    color: var(--ink-muted);
+  }
+
+  tbody tr:last-child td { border-bottom: 0; }
+
+  td:first-child {
+    font-family: var(--f-mono);
+    font-size: .8125rem;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  td code { background: none; padding: 0; font-size: .8125rem; color: var(--ink); }
+
+  .chip {
+    display: inline-block;
+    font-family: var(--f-mono);
+    font-size: .6875rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: .15rem .45rem;
+    border-radius: .25rem;
+    white-space: nowrap;
+  }
+
+  .chip--wajib  { background: var(--accent-soft); color: var(--accent); }
+  .chip--opsional { background: var(--surface-2); color: var(--ink-faint); border: 1px solid var(--line); }
+  .chip--tolak  { background: var(--danger-soft); color: var(--danger); }
+
+  /* ---------- slab kode ---------- */
+
+  .slab {
+    background: var(--slab);
+    border: 1px solid var(--slab-line);
+    border-left: 3px solid var(--slab-accent);
+    border-radius: .5rem;
+    overflow: hidden;
+  }
+
+  .slab--galat { border-left-color: var(--slab-danger); }
+
+  .slab__head {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .75rem 1.125rem;
+    border-bottom: 1px solid var(--slab-line);
+  }
+
+  .slab__head .pill {
+    font-family: var(--f-mono);
+    font-size: .75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    padding: .15rem .5rem;
+    border-radius: .25rem;
+    background: rgba(124, 211, 164, .16);
+    color: var(--slab-accent);
+  }
+
+  .slab--galat .slab__head .pill {
+    background: rgba(240, 154, 126, .16);
+    color: var(--slab-danger);
+  }
+
+  .slab__label {
+    font-family: var(--f-mono);
+    font-size: .75rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--slab-muted);
+  }
+
+  .slab pre {
+    margin: 0;
+    padding: 1.125rem;
+    overflow-x: auto;
+  }
+
+  .slab pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    font-family: var(--f-mono);
+    font-size: .8125rem;
+    line-height: 1.7;
+    color: var(--slab-ink);
+  }
+
+  .kunci { color: var(--slab-accent); }
+  .teks  { color: var(--slab-muted); }
+
+  /* ---------- catatan ---------- */
+
+  .note {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: .5rem;
+    padding: 1.125rem 1.375rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+
+  .note--awas { border-left-color: var(--danger); }
+
+  .note h3 { font-size: .9375rem; }
+
+  .note p { font-size: .9375rem; color: var(--ink-muted); }
+
+  ul.rapat {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    color: var(--ink-muted);
+  }
+
+  ul.rapat li::marker { color: var(--ink-faint); }
+
+  footer {
+    margin-top: 4.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: .8125rem;
+    color: var(--ink-faint);
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">Palestine Day 2026 · API internal</p>
+    <h1>Kirim email verifikasi dari project lain</h1>
+    <p class="lead">
+      Project verifikasi memegang <code>sekolah_db</code> dan bisa memperbarui isinya sendiri,
+      tetapi tidak memegang server suratnya. Endpoint ini yang mengirim suratnya —
+      <strong>dan mencatat setiap percobaan kirim, berhasil maupun gagal.</strong>
+    </p>
+
+    <dl class="glance">
+      <div>
+        <dt>Endpoint</dt>
+        <dd>POST /api/pld2026/verifikasi</dd>
+      </div>
+      <div>
+        <dt>Autentikasi</dt>
+        <dd>X-Pld2026-Token</dd>
+      </div>
+      <div>
+        <dt>Tipe email</dt>
+        <dd>5 diizinkan</dd>
+      </div>
+      <div>
+        <dt>Batas laju</dt>
+        <dd>60 / menit</dd>
+      </div>
+    </dl>
+  </header>
+
+  <main>
+
+    <!-- ================= dua mode ================= -->
+    <section>
+      <h2>Satu hal yang paling sering salah dipahami</h2>
+      <p>
+        Isi <code>tipe_email</code> menentukan endpoint ini mengerjakan yang mana.
+        Bukan parameter terpisah — sengaja, supaya tidak ada satu field salah isi
+        yang membuat pengingat bayar ikut menandai pendaftaran lunas.
+      </p>
+
+      <div class="dual">
+        <div class="mode">
+          <span class="mode__jenis">terverifikasi · terverifikasi-ots</span>
+          <h3>Mode verifikasi</h3>
+          <ol>
+            <li>Menandai pendaftaran terverifikasi</li>
+            <li>Mencatat barisnya di <code>tbl_daftar_donasi</code></li>
+            <li>Mengirim email pemberitahuan ke pendaftar</li>
+          </ol>
+        </div>
+        <div class="mode mode--kirim">
+          <span class="mode__jenis">pendaftaran · pengingat-bayar · pengingat-hari-h</span>
+          <h3>Mode kirim-saja</h3>
+          <ol>
+            <li>Mengirim email yang diminta saja</li>
+            <li>Status pendaftaran tidak disentuh</li>
+            <li>Donasi tidak disentuh</li>
+          </ol>
+        </div>
+      </div>
+
+      <p>
+        Tidak mengirim <code>tipe_email</code> sama dengan mengirim
+        <code>terverifikasi</code> — itu nilai bawaannya. Pemanggil lama yang belum tahu
+        soal field ini karena itu berperilaku persis seperti sebelumnya.
+      </p>
+    </section>
+
+    <!-- ================= permintaan ================= -->
+    <section>
+      <h2>Permintaan</h2>
+      <p>
+        Kirim ke <code>POST /api/pld2026/verifikasi</code>. Isinya boleh JSON
+        (<code>Content-Type: application/json</code>) maupun form biasa.
+      </p>
+      <p>
+        Autentikasinya token yang sama dengan yang ada di <code>.env</code> project ini
+        pada <code>PLD2026_VERIFIKASI_TOKEN</code>. Kirim lewat header
+        <code>X-Pld2026-Token</code>, lewat <code>?token=</code>, atau lewat
+        <code>Authorization: Bearer</code>.
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th></th>
+              <th>Isi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>id_pendaftaran</td>
+              <td><span class="chip chip--wajib">Wajib</span></td>
+              <td>Nomor pendaftaran, mis. <code>PLD26INSBG202609230001</code>. Maks. 30 karakter.</td>
+            </tr>
+            <tr>
+              <td>tipe_email</td>
+              <td><span class="chip chip--opsional">Opsional</span></td>
+              <td>Jenis email yang dikirim. Bawaannya <code>terverifikasi</code>. Daftarnya di bawah.</td>
+            </tr>
+            <tr>
+              <td>sent_by</td>
+              <td><span class="chip chip--opsional">Opsional</span></td>
+              <td>Siapa di sisi Anda yang memicu pengiriman ini. Tersimpan sebagai <code>dikirim_oleh</code> di riwayat — supaya kirim ulang yang tidak dijelaskan bisa ditelusuri sampai orangnya.</td>
+            </tr>
+            <tr>
+              <td>request_id</td>
+              <td><span class="chip chip--opsional">Opsional</span></td>
+              <td>Penanda permintaan dari sisi Anda, untuk melacak satu kejadian lintas project.</td>
+            </tr>
+            <tr>
+              <td>ulangi</td>
+              <td><span class="chip chip--opsional">Opsional</span></td>
+              <td><code>true</code> untuk memaksa kirim ulang email pada pendaftaran yang sudah terverifikasi. Tanpa ini, panggilan kedua dijawab “sudah pernah diverifikasi” tanpa mengubah apa pun.</td>
+            </tr>
+            <tr>
+              <td>nominal_dibayar</td>
+              <td><span class="chip chip--opsional">Opsional</span></td>
+              <td>Nominal yang benar-benar masuk. Hanya dipakai di mode verifikasi.</td>
+            </tr>
+            <tr>
+              <td>via_bayar</td>
+              <td><span class="chip chip--opsional">Opsional</span></td>
+              <td>Cara pembayarannya. Hanya dipakai di mode verifikasi.</td>
+            </tr>
+            <tr>
+              <td>tgl_konfirmasi</td>
+              <td><span class="chip chip--opsional">Opsional</span></td>
+              <td>Waktu verifikasinya, format apa pun yang bisa dibaca <code>strtotime</code>. Kalau tidak terbaca, dipakai waktu sekarang.</td>
+            </tr>
+            <tr>
+              <td>catatan_bayar</td>
+              <td><span class="chip chip--opsional">Opsional</span></td>
+              <td>Catatan panitia. Hanya dipakai di mode verifikasi.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= jenis email ================= -->
+    <section>
+      <h2>Jenis email</h2>
+      <p>
+        Lima boleh dikirim lewat API ini. <code>akses</code> ditolak, dan bukan karena
+        belum dikerjakan: isi surat itu daftar <em>semua</em> pendaftaran milik satu alamat
+        email, jadi ia tidak bisa dibangun dari <code>id_pendaftaran</code> saja — butuh
+        email dan token.
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>tipe_email</th>
+              <th>Perlakuan</th>
+              <th>Isi suratnya</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>terverifikasi</td>
+              <td><span class="chip chip--wajib">Verifikasi</span></td>
+              <td>Pembayaran diverifikasi panitia, beserta gambar tiket.</td>
+            </tr>
+            <tr>
+              <td>terverifikasi-ots</td>
+              <td><span class="chip chip--wajib">Verifikasi</span></td>
+              <td>Pendaftaran on-the-spot selesai di meja panitia — tanpa tautan bayar, karena sudah dibayar di tempat.</td>
+            </tr>
+            <tr>
+              <td>pendaftaran</td>
+              <td><span class="chip chip--opsional">Kirim saja</span></td>
+              <td>Email pertama, dikirim setelah pendaftaran tersimpan.</td>
+            </tr>
+            <tr>
+              <td>pengingat-bayar</td>
+              <td><span class="chip chip--opsional">Kirim saja</span></td>
+              <td>Pengingat bila belum dibayar lebih dari tiga hari.</td>
+            </tr>
+            <tr>
+              <td>pengingat-hari-h</td>
+              <td><span class="chip chip--opsional">Kirim saja</span></td>
+              <td>Pengingat H-1.</td>
+            </tr>
+            <tr>
+              <td>akses</td>
+              <td><span class="chip chip--tolak">Ditolak</span></td>
+              <td>Daftar semua pendaftaran milik satu alamat email. Dijawab <code>422</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= balasan ================= -->
+    <section>
+      <h2>Balasan</h2>
+      <p>
+        Semua balasan berbentuk JSON. Bentuknya sama untuk kedua mode, supaya Anda bisa
+        memakai satu pembaca untuk keduanya — yang berbeda hanya isi <code>langkah</code>.
+      </p>
+
+      <div class="slab">
+        <div class="slab__head">
+          <span class="pill">200</span>
+          <span class="slab__label">Email terkirim</span>
+        </div>
+        <pre><code>{
+  <span class="kunci">"id_pendaftaran"</span>: "PLD26INSBG202609230001",
+  <span class="kunci">"baru"</span>: false,
+  <span class="kunci">"tipe_email"</span>: "pengingat-bayar",
+  <span class="kunci">"status_bayar"</span>: "terverifikasi",
+  <span class="kunci">"langkah"</span>: { <span class="kunci">"status"</span>: false, <span class="kunci">"donasi"</span>: false, <span class="kunci">"email"</span>: true },
+  <span class="kunci">"ke"</span>: "pendaftar@contoh.id",
+  <span class="kunci">"catatan"</span>: "Email terkirim. Status pendaftaran dan pencatatan
+              donasi tidak disentuh, karena tipe emailnya bukan
+              email verifikasi."
+}</code></pre>
+      </div>
+
+      <p>
+        <code>langkah</code> melaporkan apa yang benar-benar terjadi, bukan apa yang diminta.
+        <code>baru</code> bernilai <code>true</code> hanya kalau permintaan ini yang menandai
+        pendaftaran terverifikasi.
+      </p>
+
+      <div class="slab">
+        <div class="slab__head">
+          <span class="pill">200</span>
+          <span class="slab__label">Sudah pernah diverifikasi</span>
+        </div>
+        <pre><code>{
+  <span class="kunci">"id_pendaftaran"</span>: "PLD26INSBG202609230001",
+  <span class="kunci">"baru"</span>: false,
+  <span class="kunci">"tipe_email"</span>: "terverifikasi",
+  <span class="kunci">"status_bayar"</span>: "terverifikasi",
+  <span class="kunci">"langkah"</span>: { <span class="kunci">"status"</span>: false, <span class="kunci">"donasi"</span>: false, <span class="kunci">"email"</span>: false },
+  <span class="kunci">"catatan"</span>: "Pendaftaran ini sudah pernah diverifikasi. Tidak ada
+              yang diubah dan tidak ada email yang dikirim. Tambahkan
+              \"ulangi\": true untuk mengirim ulang email
+              pemberitahuannya saja."
+}</code></pre>
+      </div>
+
+      <p>
+        Inilah yang melindungi Anda dari percobaan ulang otomatis: memanggil endpoint ini
+        dua kali untuk pendaftaran yang sama tidak akan menggandakan catatan donasi.
+      </p>
+
+      <div class="note">
+        <h3>Email gagal terkirim tetap dijawab 200</h3>
+        <p>
+          Status dan donasi sudah tersimpan lebih dulu, dan itu yang penting. Yang gagal
+          hanya suratnya, jadi balasannya <code>200</code> dengan
+          <code>langkah.email: false</code> dan <code>catatan</code> yang menerangkan
+          sebabnya dalam bahasa Indonesia. Pendaftar di kasus ini perlu dihubungi manual —
+          atau dikirimi ulang lewat permintaan berikutnya.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= galat ================= -->
+    <section>
+      <h2>Kalau ada yang salah</h2>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Artinya</th>
+              <th>Yang harus dilakukan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>403</td>
+              <td>Token tidak cocok, atau belum diisi di server ini.</td>
+              <td>Periksa header <code>X-Pld2026-Token</code>. Kalau pesannya menyebut token di config masih kosong, endpoint-nya memang belum dinyalakan — hubungi pengelola project ini.</td>
+            </tr>
+            <tr>
+              <td>404</td>
+              <td><code>id_pendaftaran</code> tidak ada di <code>pl_2026_pendaftaran</code>.</td>
+              <td>Pastikan Anda menulis nomor pendaftarannya, bukan <code>id</code> baris tabelnya.</td>
+            </tr>
+            <tr>
+              <td>422</td>
+              <td>Ada field yang tidak lengkap, atau <code>tipe_email</code> tidak diizinkan.</td>
+              <td>Baca <code>galat</code> untuk field yang salah. Untuk jenis yang ditolak, daftar yang boleh ada di <code>jenis_yang_ada</code>.</td>
+            </tr>
+            <tr>
+              <td>429</td>
+              <td>Melebihi 60 permintaan per menit.</td>
+              <td>Tunggu sebentar. Kirim per pendaftaran, jangan menggilir seluruh daftar sekaligus.</td>
+            </tr>
+            <tr>
+              <td>500</td>
+              <td>Gagal mencatat donasi; status pendaftaran sudah dikembalikan seperti semula.</td>
+              <td>Kirim ulang permintaan yang sama — tidak ada yang setengah jadi.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="slab slab--galat">
+        <div class="slab__head">
+          <span class="pill">422</span>
+          <span class="slab__label">Jenis email ditolak</span>
+        </div>
+        <pre><code>{
+  <span class="kunci">"message"</span>: "Jenis email akses tidak bisa dikirim lewat API ini: …",
+  <span class="kunci">"tipe_email"</span>: "akses",
+  <span class="kunci">"jenis_yang_ada"</span>: [
+    "pendaftaran", "pengingat-bayar", "terverifikasi",
+    "pengingat-hari-h", "terverifikasi-ots"
+  ]
+}</code></pre>
+      </div>
+
+      <div class="slab slab--galat">
+        <div class="slab__head">
+          <span class="pill">422</span>
+          <span class="slab__label">Field tidak lengkap</span>
+        </div>
+        <pre><code>{
+  <span class="kunci">"message"</span>: "Data yang dikirim belum lengkap atau tidak sah.",
+  <span class="kunci">"galat"</span>: {
+    <span class="kunci">"id_pendaftaran"</span>: ["id_pendaftaran wajib dikirim."]
+  }
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- ================= contoh ================= -->
+    <section>
+      <h2>Contoh</h2>
+      <p>Mengirim email pemberitahuan verifikasi:</p>
+
+      <div class="slab">
+        <div class="slab__head">
+          <span class="slab__label">curl</span>
+        </div>
+        <pre><code>curl -X POST https://palestineday.example/api/pld2026/verifikasi \
+  -H <span class="teks">"X-Pld2026-Token: $TOKEN"</span> \
+  -H <span class="teks">"Content-Type: application/json"</span> \
+  -d '{
+    <span class="kunci">"id_pendaftaran"</span>: "PLD26INSBG202609230001",
+    <span class="kunci">"tipe_email"</span>: "terverifikasi",
+    <span class="kunci">"nominal_dibayar"</span>: 50123,
+    <span class="kunci">"via_bayar"</span>: "Transfer BSI",
+    <span class="kunci">"sent_by"</span>: "panitia-verifikasi",
+    <span class="kunci">"request_id"</span>: "verif-2026-09-27-0041"
+  }'</code></pre>
+      </div>
+
+      <p>Mengirim ulang email yang sama, karena pendaftar mengaku tidak menerimanya:</p>
+
+      <div class="slab">
+        <div class="slab__head">
+          <span class="slab__label">curl</span>
+        </div>
+        <pre><code>curl -X POST https://palestineday.example/api/pld2026/verifikasi \
+  -H <span class="teks">"X-Pld2026-Token: $TOKEN"</span> \
+  -d <span class="kunci">id_pendaftaran</span>=PLD26INSBG202609230001 \
+  -d <span class="kunci">tipe_email</span>=terverifikasi \
+  -d <span class="kunci">ulangi</span>=true \
+  -d <span class="kunci">sent_by</span>=panitia-verifikasi</code></pre>
+      </div>
+    </section>
+
+    <!-- ================= riwayat ================= -->
+    <section>
+      <h2>Riwayat pengiriman</h2>
+      <p>
+        Setiap percobaan kirim meninggalkan satu baris di
+        <code>pl_2026_notif_ulang_log</code> — di <code>sekolah_db</code> yang sama dengan
+        <code>pl_2026_pendaftaran</code>, jadi Anda bisa membacanya langsung.
+      </p>
+
+      <ul class="rapat">
+        <li>Berhasil maupun gagal sama-sama dicatat. Baris ber-<code>status</code> <code>gagal</code> justru yang paling berguna — itulah daftar kerja panitia.</li>
+        <li><code>sumber</code> berisi <code>api</code> dan <code>kanal</code> berisi <code>email</code>, sehingga baris yang datang dari sini bisa disaring tanpa menghafal nama panjang.</li>
+        <li>Pertanyaan “ini kirim ulang atau bukan” dijawab dengan menghitung baris sebelumnya yang <code>id_pendaftaran</code> dan <code>jenis_notif</code>-nya sama. Tidak ada kolom penanda yang bisa lupa diperbarui.</li>
+      </ul>
+
+      <div class="note note--awas">
+        <h3>Pencatatan donasi sedang dimatikan</h3>
+        <p>
+          Kodenya sudah lengkap dan pemeriksaan “sudah pernah dicatat belum” sudah aktif,
+          tetapi penyisipan ke <code>tbl_daftar_donasi</code> sengaja di-comment untuk saat
+          ini. Selama itu, <code>langkah.donasi</code> selalu bernilai <code>false</code>
+          dan <code>catatan</code> menyebutkannya. Jangan perlakukan itu sebagai kegagalan —
+          hubungi pengelola project ini sebelum mengandalkan baris donasi muncul.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>Palestine Day 2026 — dokumentasi internal API kirim email.</span>
+    <span>Token terpisah dari panel uji email, dan sengaja begitu: panel uji boleh dimatikan, verifikasi pembayaran tidak.</span>
+  </footer>
+
+</div>

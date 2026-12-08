@@ -1,0 +1,7 @@
+CEK SIAP
+swal = TIDAK ADA
+kelasImg = tiket-gambar siap
+kelasBingkai = bingkai-tiket siap
+natural = 2501x4096
+opacityMuat = 0
+animasi = none

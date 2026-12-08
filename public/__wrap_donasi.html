@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body{margin:0;background:#888}iframe{width:360px;height:820px;border:0;display:block}
+#hasil{font:12px monospace;background:#000;color:#0f0;padding:6px;white-space:pre;margin:0}</style>
+<pre id="hasil">menunggu...</pre>
+<iframe id="f" src="/pld2026"></iframe>
+<script>
+var out = [], coba = 0;
+function ukur() {
+  coba++;
+  var f = document.getElementById('f'), d = f.contentDocument;
+  var kotak = d && d.querySelector('.ajakan-donasi');
+  var tw = d && d.querySelectorAll('.ajakan-donasi .tawaran');
+  if (!kotak || !tw || tw.length < 2) {
+    if (coba < 60) { setTimeout(ukur, 100); } else { document.getElementById('hasil').textContent = 'GAGAL: elemen tidak ditemukan'; }
+    return;
+  }
+  var tw0 = tw[0].getBoundingClientRect(), tw1 = tw[1].getBoundingClientRect();
+  var ikonBendera = d.querySelector('.ajakan-donasi .bendera-palestina').getBoundingClientRect();
+  var ikonKotak = d.querySelector('.ajakan-donasi .kotak-infaq').getBoundingClientRect();
+  out.push('lebar kotak    : ' + kotak.clientWidth);
+  out.push('menumpuk?      : ' + (tw1.top >= tw0.bottom - 1 ? 'ya (benar)' : 'TIDAK'));
+  out.push('ikon bendera   : ' + ikonBendera.width.toFixed(0) + 'x' + ikonBendera.height.toFixed(0));
+  out.push('ikon kotak     : ' + ikonKotak.width.toFixed(0) + 'x' + ikonKotak.height.toFixed(0));
+  out.push('masih ada teks "PS"? : ' + (/PS/.test(d.querySelector('.ajakan-donasi').textContent) ? 'YA' : 'tidak'));
+  out.push('kotak meluap?  : ' + (kotak.scrollWidth > kotak.clientWidth ? 'YA' : 'tidak'));
+  out.push('halaman meluap?: ' + (d.documentElement.scrollWidth > d.documentElement.clientWidth ? 'YA' : 'tidak'));
+  document.getElementById('hasil').textContent = out.join('\n');
+  d.documentElement.style.scrollBehavior = 'auto';
+  f.contentWindow.scrollTo(0, kotak.getBoundingClientRect().top + d.documentElement.scrollTop - 135);
+}
+setTimeout(ukur, 150);
+</script>

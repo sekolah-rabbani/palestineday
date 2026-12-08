@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body{margin:0;background:#999}iframe{width:360px;height:2400px;border:0;display:block}
+</style></head><body>
+<iframe id="b" src="/pld2026/pendaftaran"></iframe>
+<script>
+document.getElementById('b').addEventListener('load', function () {
+  var b = this;
+  setTimeout(function () {
+    var doc = b.contentDocument;
+    doc.documentElement.style.scrollBehavior = 'auto';
+    doc.getElementById('btn-tambah-peserta').click();
+    var inp = doc.querySelectorAll('.peserta input');
+    inp[0].value = 'Aisyah Nur Fadhilah';
+    inp[1].value = 'Bilal Ahmad';
+    var w = doc.getElementById('wadah-peserta').getBoundingClientRect();
+    window.scrollTo(0, b.getBoundingClientRect().top + w.top - 150);
+  }, 1500);
+});
+</script>
+</body></html>

@@ -1,0 +1,71 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="keluar">HASIL::
+::SELESAI</div>
+<iframe id="f" src="/pld2026" style="width:390px;height:600px;border:0"></iframe>
+<script>
+var g = [];
+var f = document.getElementById('f');
+
+function indeks(d) {
+  var s = d.querySelectorAll('.hero-foto span'), n = -1;
+  Array.prototype.forEach.call(s, function (el, i) { if (el.classList.contains('tampil')) n = i; });
+  return n;
+}
+
+function geser(win, x1, x2, y) {
+  var pita = win.document.querySelector('.hero-foto');
+  var opsi = { bubbles: true, cancelable: true, pointerType: 'touch', clientY: y, buttons: 1 };
+  pita.dispatchEvent(new win.PointerEvent('pointerdown', Object.assign({}, opsi, { clientX: x1 })));
+  for (var x = x1; x !== x2; x += (x2 > x1 ? 10 : -10)) {
+    pita.dispatchEvent(new win.PointerEvent('pointermove', Object.assign({}, opsi, { clientX: x })));
+  }
+  pita.dispatchEvent(new win.PointerEvent('pointermove', Object.assign({}, opsi, { clientX: x2 })));
+  pita.dispatchEvent(new win.PointerEvent('pointerup', Object.assign({}, opsi, { clientX: x2, buttons: 0 })));
+}
+
+f.onload = function () {
+  var d = f.contentDocument, win = f.contentWindow;
+  var pita = d.querySelector('.hero-foto');
+  var span0 = pita.querySelector('span');
+
+  g.push('jumlah-gambar=' + pita.querySelectorAll('span').length);
+  g.push('memuat-di-awal=' + pita.classList.contains('memuat'));
+  g.push('mask=' + (win.getComputedStyle(span0).maskImage || '-').slice(0, 80));
+  g.push('touch-action=' + win.getComputedStyle(pita).touchAction);
+  g.push('pointer-events=' + win.getComputedStyle(pita).pointerEvents);
+  g.push('rangka-opacity-saat-memuat=' + win.getComputedStyle(pita, '::before').opacity);
+
+  // Tunggu semua gambar selesai, lalu periksa rangka sudah lepas.
+  setTimeout(function () {
+    g.push('memuat-setelah-tunggu=' + pita.classList.contains('memuat'));
+    g.push('rangka-opacity-setelah=' + win.getComputedStyle(pita, '::before').opacity);
+    g.push('yang-siap=' + (function () {
+      var s = pita.querySelectorAll('span'), n = 0;
+      Array.prototype.forEach.call(s, function (el) { if (el.style.backgroundImage) n++; });
+      return n + '/' + s.length;
+    })());
+    g.push('tampil-sebelum-geser=' + indeks(d));
+
+    geser(win, 300, 120, 200);
+    g.push('setelah-geser-kiri=' + indeks(d));
+
+    geser(win, 120, 300, 200);
+    g.push('setelah-geser-kanan=' + indeks(d));
+
+    // Geseran mendatar 30px: di bawah ambang 40px, harus tidak berpengaruh.
+    var sebelum = indeks(d);
+    geser(win, 300, 270, 200);
+    g.push('geser-30px-mengubah=' + (indeks(d) !== sebelum ? 'ya (SALAH)' : 'tidak'));
+
+    // Gerakan vertikal: harus batal, tidak mengganti gambar.
+    var sebelum2 = indeks(d);
+    var p2 = pita, o = { bubbles: true, cancelable: true, pointerType: 'touch', clientX: 300, buttons: 1 };
+    p2.dispatchEvent(new win.PointerEvent('pointerdown', Object.assign({}, o, { clientY: 200 })));
+    p2.dispatchEvent(new win.PointerEvent('pointermove', Object.assign({}, o, { clientY: 260 })));
+    p2.dispatchEvent(new win.PointerEvent('pointercancel', Object.assign({}, o, { clientY: 260 })));
+    g.push('gerak-vertikal-mengubah=' + (indeks(d) !== sebelum2 ? 'ya (SALAH)' : 'tidak'));
+
+    document.getElementById('keluar').textContent = 'HASIL::' + g.join('\n') + '::SELESAI';
+  }, 6000);
+};
+</script>

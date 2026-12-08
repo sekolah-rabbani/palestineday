@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ukur</title>
+<style>body{font:12px monospace;white-space:pre;margin:0}</style>
+</head>
+<body>
+<iframe id="f" style="width:390px;height:844px;border:0;position:absolute;left:-9999px"
+        src="/pld2026/pendaftaran/PLD26INARC202609210001/idlofizahir86@gmail.com"></iframe>
+<script>
+const f = document.getElementById('f');
+
+f.onload = function () {
+  const d = f.contentDocument;
+  const w = f.contentWindow.innerWidth;
+  const keluar = [];
+
+  d.querySelectorAll('*').forEach(function (el) {
+    const r = el.getBoundingClientRect();
+
+    // Hanya yang benar-benar melewati tepi kanan atau kiri layar.
+    if (r.right > w + 0.5 || r.left < -0.5) {
+      keluar.push({
+        tag: el.tagName.toLowerCase(),
+        cls: (el.className && el.className.toString) ? el.className.toString().slice(0, 60) : '',
+        id: el.id || '',
+        kiri: Math.round(r.left),
+        kanan: Math.round(r.right),
+        lebar: Math.round(r.width),
+        teks: (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40)
+      });
+    }
+  });
+
+  // Buang elemen yang keluar hanya karena induknya juga keluar — sisakan
+  // pelakunya yang paling luar.
+  const pelaku = keluar.filter(function (e, i) {
+    return !keluar.some(function (o, j) {
+      return j !== i && o.lebar > e.lebar && o.kanan >= e.kanan - 0.5 && o.kiri <= e.kiri + 0.5;
+    });
+  });
+
+  const baris = [];
+  baris.push('lebar viewport iframe = ' + w);
+  baris.push('elemen melewati layar = ' + keluar.length);
+  baris.push('pelaku terluar = ' + pelaku.length);
+  baris.push('');
+  pelaku.forEach(function (e) {
+    baris.push(
+      '<' + e.tag + (e.id ? ' id=' + e.id : '') + (e.cls ? ' class="' + e.cls + '"' : '') + '>' +
+      '\n    kiri=' + e.kiri + ' kanan=' + e.kanan + ' lebar=' + e.lebar +
+      '\n    "' + e.teks + '"'
+    );
+  });
+
+  // Lebar kunci beberapa wadah.
+  baris.push('');
+  baris.push('--- lebar wadah ---');
+  ['.main-container', '.pld-page', 'header', '.pld-header', '.pld-total', '.pld-sticky']
+    .forEach(function (sel) {
+      const el = d.querySelector(sel);
+      baris.push(sel + ' = ' + (el ? Math.round(el.getBoundingClientRect().width) : 'tidak ada'));
+    });
+
+  baris.push('');
+  baris.push('scrollWidth dokumen = ' + d.documentElement.scrollWidth);
+
+  document.body.textContent = baris.join('\n');
+};
+</script>
+</body>
+</html>

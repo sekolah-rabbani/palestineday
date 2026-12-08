@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="keluar">HASIL::
+::SELESAI</div>
+<iframe id="f" src="/pld2026" style="width:390px;height:600px;border:0"></iframe>
+<script>
+document.getElementById('f').onload = function () {
+  var d = this.contentDocument, win = this.contentWindow;
+  var g = [];
+
+  // Tunggu seluruh unduhan gambar hero benar-benar selesai.
+  setTimeout(function () {
+    var pita = d.querySelector('.hero-foto');
+    var s = pita.querySelectorAll('span');
+    var gagal = 0, ok = 0;
+    Array.prototype.forEach.call(s, function (el) {
+      if (el.style.backgroundImage) ok++; else gagal++;
+    });
+    g.push('lapisan-terpasang=' + ok + '/' + s.length);
+    g.push('lapisan-gagal=' + gagal);
+
+    // Ukuran yang benar-benar berpindah untuk gambar hero.
+    var jumlah = 0, rincian = [];
+    win.performance.getEntriesByType('resource').forEach(function (r) {
+      if (r.name.indexOf('/hero/') === -1) return;
+      jumlah += r.transferSize || r.encodedBodySize || 0;
+      rincian.push(r.name.split('/').pop() + '=' + Math.round((r.transferSize || 0) / 1024) + 'KB');
+    });
+    g.push('berkas-hero-terunduh=' + rincian.length);
+    g.push('total-hero=' + (jumlah / 1048576).toFixed(2) + ' MB');
+    g.push(rincian.join(' '));
+
+    // Gambar benar-benar ter-decode, bukan sekadar ada URL-nya.
+    var cek = s[0] ? win.getComputedStyle(s[0]).backgroundImage : '-';
+    g.push('contoh=' + cek.slice(0, 70));
+
+    document.getElementById('keluar').textContent = 'HASIL::' + g.join('\n') + '::SELESAI';
+  }, 7000);
+};
+</script>

@@ -1,0 +1,1437 @@
+<?php $__env->startSection('judul', 'Pendaftaran On The Spot — Palestine Day 2026'); ?>
+<?php $__env->startSection('subjudul', 'Panel Panitia'); ?>
+
+
+<?php $__env->startSection('galat-sendiri', 'ya'); ?>
+
+<?php $__env->startPush('kepala'); ?>
+  <?php echo $__env->make('pld2026._ots-lebar', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+<?php $__env->stopPush(); ?>
+
+<?php $__env->startSection('konten'); ?>
+
+<?php
+  // Kunci penyimpanan "peringatan awal sudah dibaca", DIKUNCI PER PANITIA.
+  //
+  // Peringatan itu isinya sama setiap hari, dan sebelumnya ia muncul di
+  // setiap kali formulir dimuat — artinya satu klik wajib untuk setiap
+  // pendaftar, berkali-kali lipat jumlah pendaftar yang dilayani. Yang
+  // dibuang di sini bukan peringatannya melainkan pengulangannya: bunyinya
+  // tetap utuh, dan bisa dibuka lagi kapan saja lewat tombol "Peringatan" di
+  // bilah bawah maupun tombol "?" di strip atas.
+  //
+  // Dikunci per identitas panitia supaya tablet yang dipakai bergiliran tetap
+  // memperlihatkannya kepada panitia berikutnya, dan disimpan di
+  // sessionStorage — bukan localStorage — supaya perangkat pinjaman tidak
+  // membawa penanda itu ke sesi berikutnya.
+  //
+  // Dihitung DI SINI, di luar ketiga cabang langkah, karena skrip di ujung
+  // halaman ikut dirender di langkah konfirmasi dan hasil juga, sedangkan
+  // modal peringatannya hanya ada di langkah formulir.
+  $kunciPeringatan = 'pld2026.ots.peringatan.' . $panitia->identitas();
+?>
+
+
+<?php if($langkah === 'form'): ?>
+
+  <?php
+    // Dipakai di beberapa tempat pada langkah formulir. Dihitung sekali di
+    // sini supaya tidak ada dua tempat yang menjawab pertanyaan yang sama
+    // dengan cara berbeda — perbandingan konstanta yang ditulis ulang adalah
+    // cara paling umum sebuah kondisi mulai tidak sinkron.
+    //
+    // Dihitung DI DALAM cabang ini, bukan di atas: `lokasi` hanya dikirim
+    // controller pada langkah formulir. Menaruhnya di atas membuat halaman
+    // konfirmasi dan hasil gagal dirender dengan "Undefined variable $lokasi"
+    // — di langkah yang memang tidak membutuhkannya.
+    $adaLokasi = $lokasi['status'] === \App\Services\Pld2026Karyawan::DAPAT_LOKASI;
+
+    // Baris peserta dirender DI SERVER, bukan hanya oleh JS seperti pada
+    // formulir pendaftar. Alasannya berbeda: di sana halaman selalu dimuat
+    // segar, sedangkan di sini halaman bisa kembali karena validasi gagal —
+    // dan saat itu nama-nama yang sudah diketik harus masih ada. Server
+    // merendernya dari old() supaya tidak ada satu pun nama yang hilang.
+    //
+    // Dihitung di sini, bukan di dalam blok peserta, karena bilah ringkasan di
+    // bawah formulir ikut memakainya untuk angka awalnya.
+    $pesertaLama = old('peserta');
+    $namaLama = is_array($pesertaLama)
+        ? array_values(array_map(fn ($p) => is_array($p) ? ($p['nama_lengkap'] ?? '') : '', $pesertaLama))
+        : [];
+
+    if ($namaLama === []) {
+        $namaLama = [''];
+    }
+
+    // Angka awal bilah ringkasan, dihitung server dari isian yang dikembalikan
+    // validasi. Skrip di ujung halaman akan menghitungnya ulang begitu panitia
+    // mengetik, tetapi halaman yang baru terbuka harus SUDAH benar: bilah yang
+    // sempat berbunyi "Rp 0" di depan antrean terbaca sebagai tagihan yang
+    // gagal tersimpan.
+    $rupiah = fn (int $angka) => 'Rp ' . number_format($angka, 0, ',', '.');
+
+    $biayaAwal = $biayaPerOrang * count($namaLama);
+    $donasiAwal = \App\Services\Pld2026Uang::nominalRupiah(old('donasi'));
+    $operasionalAwal = \App\Services\Pld2026Uang::nominalRupiah(old('operasional'));
+  ?>
+
+  <div class="page-head">
+    <span class="tanda">Panel Panitia</span>
+    <h1>Pendaftaran On The Spot</h1>
+    <p>
+      Untuk peserta yang datang langsung ke lokasi. Pendaftaran di sini
+      langsung tercatat lunas, hadir, dan sudah menerima kit.
+    </p>
+  </div>
+
+  
+  <div class="ots-strip">
+    <span class="inisial"><?php echo e(mb_strtoupper(mb_substr(trim((string) $panitia->nama_tampil), 0, 1))); ?></span>
+
+    <span class="siapa">
+      <b><?php echo e($panitia->nama_tampil); ?></b>
+      <small><?php echo e($panitia->identitas()); ?></small>
+    </span>
+
+    
+    <?php if($adaLokasi): ?>
+      <span class="ots-cip"><?php echo e($lokasi['unit_nama']); ?> · <?php echo e($lokasi['unit']); ?></span>
+    <?php else: ?>
+      <span class="ots-cip ragu">Unit dipilih manual</span>
+    <?php endif; ?>
+
+    <span class="aksi">
+      <button type="button" class="btn-kecil bulat" id="btn-bantuan"
+              title="Bantuan &amp; sumber unit" aria-label="Bantuan">?</button>
+
+      
+      <form method="POST" action="<?php echo e(route('pld2026.panitia.keluar')); ?>" style="margin:0">
+        <?php echo csrf_field(); ?>
+        <button type="submit" class="btn-kecil">Keluar</button>
+      </form>
+    </span>
+  </div>
+
+  
+  <?php if($draftBerjalan): ?>
+    <div class="kartu" style="margin-bottom:14px;border:1.5px solid var(--accent)">
+      <h2 style="margin:0 0 6px">Ada pendaftaran yang belum selesai</h2>
+      <p class="ket" style="margin-top:0">
+        <?php echo e($draftBerjalan->peserta->pluck('nama_lengkap')->implode(', ')); ?>
+
+        — <?php echo e($draftBerjalan->jumlah_peserta); ?> peserta,
+        dimulai <?php echo e($draftBerjalan->ots_at?->diffForHumans() ?? 'beberapa saat lalu'); ?>.
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <a class="btn btn-utama" style="flex:1 1 200px;text-decoration:none"
+           href="<?php echo e(route('pld2026.ots.konfirmasi', $draftBerjalan->id_pendaftaran)); ?>">
+          Lanjutkan yang ini
+        </a>
+        <span class="ket" style="margin:0">
+          Mengisi formulir di bawah membuat pendaftaran <strong>baru</strong>.
+        </span>
+      </div>
+    </div>
+  <?php endif; ?>
+
+  <form method="POST" action="<?php echo e(route('pld2026.ots.simpan')); ?>" id="form-ots" novalidate>
+    <?php echo csrf_field(); ?>
+
+    
+    <div class="kartu">
+      <h2>Pendaftar</h2>
+
+      
+      <div class="ots-dua">
+        <div class="field <?php $__errorArgs = ['no_kontak'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> salah <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>">
+          <label for="no_kontak">Nomor WhatsApp <span class="wajib">*</span></label>
+          <input type="tel" name="no_kontak" id="no_kontak" value="<?php echo e(old('no_kontak')); ?>"
+                 inputmode="numeric" autocomplete="off" maxlength="25" required>
+          <?php $__errorArgs = ['no_kontak'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><p class="galat"><?php echo e($message); ?></p><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+        </div>
+
+        <div class="field <?php $__errorArgs = ['email'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> salah <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>">
+          <label for="email">Email <span class="opsional">(opsional)</span></label>
+          <input type="email" name="email" id="email" value="<?php echo e(old('email')); ?>"
+                 autocomplete="off" maxlength="150">
+          <?php $__errorArgs = ['email'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><p class="galat"><?php echo e($message); ?></p><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+        </div>
+      </div>
+
+      
+      <details style="margin-top:9px">
+        <summary class="ket" style="cursor:pointer">
+          Kalau email dikosongkan, apa akibatnya?
+        </summary>
+        <p class="ket" style="margin:7px 0 0">
+          Pendaftaran <strong>tetap bisa dilanjutkan</strong>, tetapi pendaftar
+          <strong>tidak akan menerima informasi apa pun lewat email</strong>,
+          termasuk tiketnya. Sebutkan hal ini ke pendaftar sebelum melanjutkan,
+          dan pastikan nomor WhatsApp-nya benar — hanya lewat nomor itu panitia
+          bisa menghubunginya setelah acara.
+        </p>
+      </details>
+
+      <div class="field" style="margin-top:14px">
+        <span class="judul-field">Kategori Peserta <span class="wajib">*</span></span>
+
+        
+        <div class="ots-segmen" role="radiogroup" aria-label="Kategori peserta">
+          <label>
+            <input type="radio" name="kategori_peserta" value="eksternal"
+                   <?php echo e(old('kategori_peserta', 'eksternal') === 'eksternal' ? 'checked' : ''); ?>>
+            <span>Eksternal · tamu</span>
+          </label>
+          <label>
+            <input type="radio" name="kategori_peserta" value="internal"
+                   <?php echo e(old('kategori_peserta') === 'internal' ? 'checked' : ''); ?>>
+            <span>Internal · siswa</span>
+          </label>
+        </div>
+
+        <p class="bantuan">
+          Bawaannya Eksternal. Pilih Internal hanya bila pendaftar memang siswa
+          Sekolah Rabbani.
+        </p>
+        <?php $__errorArgs = ['kategori_peserta'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><p class="galat"><?php echo e($message); ?></p><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+      </div>
+
+      <div class="field" style="margin-top:16px">
+        <span class="judul-field">Peserta <span class="wajib">*</span></span>
+
+        
+    <div class="kartu" style="margin-top:14px">
+      <h2>Biaya &amp; Donasi</h2>
+
+      
+      <p class="ket" style="margin:0 0 10px">
+        <strong id="hitung-jumlah"><?php echo e(count($namaLama)); ?></strong> peserta ×
+        <?php echo e('Rp ' . number_format($biayaPerOrang, 0, ',', '.')); ?> =
+        <strong id="hitung-biaya"><?php echo e('Rp ' . number_format($biayaPerOrang * count($namaLama), 0, ',', '.')); ?></strong>
+      </p>
+
+      
+      <?php if(! empty($donasiCepat)): ?>
+        <div class="nominal-cepat" id="donasi-cepat">
+          <?php $__currentLoopData = $donasiCepat; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $nominal): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+            <button type="button" data-donasi="<?php echo e((int) $nominal); ?>">
+              Rp <?php echo e(number_format((int) $nominal, 0, ',', '.')); ?>
+
+            </button>
+          <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+        </div>
+      <?php endif; ?>
+
+      <div class="ots-dua">
+        <div class="field <?php $__errorArgs = ['donasi'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> salah <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>">
+          <label for="donasi">Donasi Palestine Day <span class="wajib">*</span></label>
+          <input type="text" name="donasi" id="donasi" value="<?php echo e(old('donasi')); ?>"
+                 inputmode="numeric" autocomplete="off" data-uang required>
+          <p class="bantuan">Minimal Rp 1. Boleh ditulis 100000 atau 100.000.</p>
+          <?php $__errorArgs = ['donasi'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><p class="galat"><?php echo e($message); ?></p><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+        </div>
+
+        <div class="field <?php $__errorArgs = ['operasional'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> salah <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>">
+          <label for="operasional">Kontribusi operasional <span class="opsional">(opsional)</span></label>
+          <input type="text" name="operasional" id="operasional" value="<?php echo e(old('operasional')); ?>"
+                 inputmode="numeric" autocomplete="off" data-uang>
+          <?php $__errorArgs = ['operasional'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><p class="galat"><?php echo e($message); ?></p><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+        </div>
+      </div>
+
+      
+    </div>
+
+    
+    <div class="kartu" style="margin-top:14px">
+      <h2>Pernyataan</h2>
+
+      <div class="ots-dua">
+        <label style="display:flex;gap:9px;align-items:flex-start">
+          <input type="checkbox" name="setuju_kebenaran" value="1"
+                 <?php echo e(old('setuju_kebenaran') ? 'checked' : ''); ?> required>
+          <span style="font-size:.8rem">Data sudah benar sesuai keterangan pendaftar.</span>
+        </label>
+
+        <label style="display:flex;gap:9px;align-items:flex-start">
+          <input type="checkbox" name="setuju_dokumentasi" value="1"
+                 <?php echo e(old('setuju_dokumentasi') ? 'checked' : ''); ?> required>
+          <span style="font-size:.8rem">Pendaftar menyetujui dokumentasi kegiatan.</span>
+        </label>
+      </div>
+
+      <?php $__errorArgs = ['setuju_kebenaran'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><p class="galat"><?php echo e($message); ?></p><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+      <?php $__errorArgs = ['setuju_dokumentasi'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><p class="galat"><?php echo e($message); ?></p><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+    </div>
+
+    
+    <div class="ots-bilah">
+      <p class="angka">
+        <span><b id="ringkas-jumlah"><?php echo e(count($namaLama)); ?></b> peserta</span>
+        <span>Biaya <b id="ringkas-biaya"><?php echo e($rupiah($biayaAwal)); ?></b></span>
+        <span>Donasi <b id="ringkas-donasi"><?php echo e($rupiah($donasiAwal)); ?></b></span>
+        <span>Kontribusi <b id="ringkas-operasional"><?php echo e($rupiah($operasionalAwal)); ?></b></span>
+        <span class="total">Perkiraan total <b id="ringkas-total"><?php echo e($rupiah($biayaAwal + $donasiAwal + $operasionalAwal)); ?></b></span>
+      </p>
+
+      <div class="aksi">
+        <button type="button" class="btn btn-kecil" id="btn-ingat">Peringatan</button>
+        <button type="submit" class="btn btn-utama" id="btn-lanjut">Lanjutkan ke Konfirmasi</button>
+      </div>
+
+      <p class="petunjuk">
+        <span><kbd>Enter</kbd> di kolom nama menambah peserta</span>
+        <span>· <kbd>Ctrl</kbd>+<kbd>Enter</kbd> lanjut</span>
+        <span>· <kbd>Esc</kbd> menutup peringatan</span>
+      </p>
+    </div>
+  </form>
+
+  
+  <div class="ots-modal" id="modal-ingat" <?php echo e(old() ? 'hidden' : ''); ?>>
+    <div class="kotak">
+      <h2>Sebelum melayani pendaftar</h2>
+
+      <ul class="ots-ubin">
+        <li>
+          <span class="ikon" aria-hidden="true">💳</span>
+          <span>
+            <b>Dua cara bayar: QRIS atau Tunai</b>
+            <span class="ket">
+              Keduanya sah, dan pilihannya masih bisa diganti di layar
+              konfirmasi — jadi belum perlu diputuskan sekarang.
+            </span>
+          </span>
+        </li>
+
+        <li>
+          <span class="ikon" aria-hidden="true">🔢</span>
+          <span>
+            <b>Nominal tidak bulat, dan itu disengaja</b>
+            <span class="ket">
+              Tiga digit terakhir menandai unit pendaftar.
+              <strong>Wajib dibacakan utuh</strong> — kalau dibulatkan, uang
+              masuk tidak bisa dicocokkan dengan unitnya.
+            </span>
+
+            
+            <span class="ots-peta">
+              <span>ARC · CMH · CMB · UBR → 050</span>
+              <span>DPK → 051</span>
+              <span>RMB → 052</span>
+              <span>PWK → 053</span>
+              <span>SBG → 054</span>
+              <span>SMD → 055</span>
+            </span>
+          </span>
+        </li>
+
+        <li>
+          <span class="ikon" aria-hidden="true">👥</span>
+          <span>
+            <b>Maksimal <?php echo e($maksPeserta); ?> peserta per pendaftaran</b>
+            <span class="ket">Lebih dari itu, buat pendaftaran kedua.</span>
+          </span>
+        </li>
+
+        <li>
+          <span class="ikon" aria-hidden="true">✉️</span>
+          <span>
+            <b>Email diminta, tetapi tidak wajib</b>
+            <span class="ket">
+              Tanpa email, pendaftar <strong>tidak menerima tiketnya</strong>.
+              Sebutkan konsekuensi ini sebelum melanjutkan.
+            </span>
+          </span>
+        </li>
+
+        <li>
+          <span class="ikon" aria-hidden="true">🎁</span>
+          <span>
+            <b>Langsung lunas, hadir, dan kit diserahkan</b>
+            <span class="ket">
+              Pastikan kitnya benar-benar sudah diberikan sebelum menekan
+              tombol selesai di langkah terakhir.
+            </span>
+          </span>
+        </li>
+      </ul>
+
+      <div class="aksi-modal">
+        <button type="button" class="btn btn-utama" id="btn-ingat-mengerti">
+          Saya mengerti, mulai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+  <script>
+    (function () {
+      var kunci = <?php echo json_encode($kunciPeringatan, 15, 512) ?>;
+      var modal = document.getElementById('modal-ingat');
+
+      if (!modal) return;
+
+      try {
+        if (window.sessionStorage.getItem(kunci) === '1') modal.hidden = true;
+      } catch (e) {
+        // sessionStorage bisa dilarang (mode privat, cookie diblokir).
+        // Peringatannya cukup tetap terlihat — itu keadaan yang aman.
+      }
+    })();
+  </script>
+
+  
+  <div class="ots-modal" id="modal-bantuan" hidden>
+    <div class="kotak">
+      <h2>Bantuan</h2>
+
+      <ul class="ots-ringkas">
+        <li>
+          <strong>Unit kerja</strong> dibaca otomatis dari data kepegawaian
+          akun yang sedang masuk.
+          <?php if($adaLokasi): ?>
+            Akun ini terbaca sebagai <strong><?php echo e($lokasi['unit_nama']); ?>
+
+            (<?php echo e($lokasi['unit']); ?>)</strong>, jadi bagian Unit tidak perlu diisi.
+          <?php else: ?>
+            Akun ini <strong>tidak terbaca</strong> — <?php echo e($lokasi['pesan']); ?>
+
+            Karena itu bagian Unit muncul di formulir dan harus dipilih sendiri.
+          <?php endif; ?>
+        </li>
+        <li>
+          Unit inilah yang menentukan <strong>tiga digit terakhir</strong>
+          nominal, dan digit itu yang memberi tahu unit pendaftar saat rekap.
+          Pilih unit yang benar, bukan yang terdekat.
+        </li>
+        <li>
+          <strong>Pintasan papan tik:</strong>
+          <kbd>Enter</kbd> di kolom nama menambah peserta,
+          <kbd>Ctrl</kbd>+<kbd>Enter</kbd> melanjutkan ke konfirmasi,
+          <kbd>Esc</kbd> menutup jendela ini.
+        </li>
+        <li>
+          Menutup tab di tengah pengisian <strong>tidak menghilangkan</strong>
+          pekerjaan: pendaftaran yang belum selesai muncul kembali di atas
+          formulir dan bisa dilanjutkan.
+        </li>
+      </ul>
+
+      <div class="aksi-modal">
+        <button type="button" class="btn btn-utama" id="btn-bantuan-tutup">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+
+<?php elseif($langkah === 'konfirmasi'): ?>
+
+  <?php
+    $total = (int) $pendaftaran->total_pembayaran;
+    $kode = (int) $pendaftaran->kode_unik;
+    // Ujung tiga digit dipisahkan supaya panitia bisa menunjuknya saat
+    // menjelaskan ke pendaftar mengapa nominalnya bukan angka bulat.
+    $totalTeks = number_format($total, 0, ',', '.');
+    $totalDepan = $kode > 0 ? substr($totalTeks, 0, -3) : $totalTeks;
+    $totalUjung = $kode > 0 ? substr($totalTeks, -3) : '';
+  ?>
+
+  <div class="page-head">
+    <span class="tanda">Panel Panitia</span>
+    <h1>Konfirmasi Pendaftaran</h1>
+    <p>
+      Cocokkan datanya bersama pendaftar <strong>sebelum</strong> uang berpindah,
+      lalu pilih cara bayarnya.
+    </p>
+  </div>
+
+  <p class="ots-langkah">
+    <b>1. Data peserta</b> <span class="pisah">→</span>
+    <b>2. Cara bayar</b> <span class="pisah">→</span>
+    <b>3. Nominal diterima</b> <span class="pisah">→</span>
+    <span>Selesai</span>
+  </p>
+
+  <?php $__errorArgs = ['umum'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><div class="alert alert-error" style="margin-bottom:14px"><?php echo e($message); ?></div><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+
+  <div class="ots-kisi">
+
+    <div>
+      <div class="kartu">
+        <h2>Data pendaftar</h2>
+        <ul class="daftar-isi" style="margin:0">
+          <li><span>Nomor pendaftaran</span><strong><?php echo e($pendaftaran->id_pendaftaran); ?></strong></li>
+          <li><span>Unit</span><span><?php echo e($pendaftaran->unit_nama); ?> (<?php echo e($pendaftaran->unit); ?>)</span></li>
+          <li><span>Kota</span><span><?php echo e($pendaftaran->kota); ?></span></li>
+          <li><span>Kategori</span><span><?php echo e(ucfirst($pendaftaran->kategori_peserta)); ?></span></li>
+          
+          <?php if(trim((string) $pendaftaran->kelas) !== '' && $pendaftaran->kelas !== '-'): ?>
+            <li><span>Kelas</span><span><?php echo e($pendaftaran->kelas); ?></span></li>
+          <?php endif; ?>
+          <li><span>WhatsApp</span><span><?php echo e($pendaftaran->no_kontak); ?></span></li>
+          <li>
+            <span>Email</span>
+            <span>
+              <?php if(trim((string) $pendaftaran->email) !== ''): ?>
+                <?php echo e($pendaftaran->email); ?>
+
+              <?php else: ?>
+                <em>tidak ada — tanpa kanal email</em>
+              <?php endif; ?>
+            </span>
+          </li>
+          <li><span>Jumlah peserta</span><strong><?php echo e($pendaftaran->jumlah_peserta); ?></strong></li>
+        </ul>
+      </div>
+
+      <div class="kartu" style="margin-top:16px">
+        <h2>Peserta</h2>
+        <ol style="margin:0;padding-left:20px">
+          <?php $__currentLoopData = $peserta; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $orang): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+            <li style="margin-bottom:5px"><?php echo e($orang->nama_lengkap); ?></li>
+          <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+        </ol>
+      </div>
+
+      <div class="kartu" style="margin-top:16px">
+        <h2>Rincian tagihan</h2>
+        <ul class="daftar-isi" style="margin:0">
+          <li><span>Biaya pendaftaran</span><span>Rp <?php echo e(number_format((int) $pendaftaran->biaya_pendaftaran, 0, ',', '.')); ?></span></li>
+          <li><span>Donasi</span><span>Rp <?php echo e(number_format((int) $pendaftaran->nominal_donasi, 0, ',', '.')); ?></span></li>
+          <li><span>Kontribusi operasional</span><span>Rp <?php echo e(number_format((int) $pendaftaran->kontribusi_operasional, 0, ',', '.')); ?></span></li>
+          <li><span>Kode unik (unit <?php echo e($pendaftaran->unit); ?>)</span><span>Rp <?php echo e($kode); ?></span></li>
+          <li style="border-top:1px solid var(--fiber-200);padding-top:8px;margin-top:4px">
+            <span><strong>Total tagihan</strong></span>
+            <strong>Rp <?php echo e($totalTeks); ?></strong>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ots-sisi">
+      <div class="kartu ots-lengket">
+        <h2>Yang dibayar pendaftar</h2>
+        <p class="ots-total-catatan" style="margin:0 0 2px">
+          Bacakan utuh, jangan dibulatkan
+        </p>
+        <p class="ots-total">Rp <span class="ots-ujung"><?php echo e($totalUjung !== '' ? $totalDepan . $totalUjung : $totalTeks); ?></span></p>
+        <?php if($kode > 0): ?>
+          <p class="ots-total-catatan">
+            Tiga digit terakhir <strong><?php echo e($totalUjung); ?></strong> menandai unit
+            <strong><?php echo e($pendaftaran->unit); ?></strong>.
+          </p>
+        <?php endif; ?>
+
+        <button type="button" class="btn" style="width:100%;margin-top:12px"
+                data-salin="<?php echo e($total); ?>">
+          Salin nominal
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  
+  <div class="kartu" style="margin-top:16px">
+    <h2>Cara bayar</h2>
+    <p class="ket">
+      Bisa diganti kapan saja sebelum menekan tombol selesai. Yang tercatat
+      nanti hanya pilihan yang terakhir.
+    </p>
+
+    <form method="POST" action="<?php echo e(route('pld2026.ots.metode', $pendaftaran->id_pendaftaran)); ?>">
+      <?php echo csrf_field(); ?>
+      <div class="ots-metode">
+        <label>
+          <input type="radio" name="metode" value="qris"
+                 <?php echo e($metode === 'qris' ? 'checked' : ''); ?>
+
+                 onchange="this.form.submit()">
+          <span class="nama">QRIS</span>
+          <span class="ket">Pendaftar memindai kode, nominal dibacakan panitia.</span>
+        </label>
+        <label>
+          <input type="radio" name="metode" value="tunai"
+                 <?php echo e($metode === 'tunai' ? 'checked' : ''); ?>
+
+                 onchange="this.form.submit()">
+          <span class="nama">Tunai</span>
+          <span class="ket">Uang diterima langsung di meja pendaftaran.</span>
+        </label>
+      </div>
+
+      <noscript>
+        <button type="submit" class="btn" style="margin-top:12px">Simpan pilihan cara bayar</button>
+      </noscript>
+    </form>
+
+    <?php if($metode === 'qris'): ?>
+      <div class="ots-qris">
+        <?php if($qrisAsset): ?>
+          
+          <img src="<?php echo e(asset($qrisAsset)); ?>" alt="Kode QRIS Palestine Day 2026"
+               width="280" height="371">
+        <?php endif; ?>
+        <p class="ket" style="margin:11px 0 0">
+          Kode QRIS ini <strong>statis</strong> — nominalnya tidak terbawa di
+          dalam gambar. Karena itu pendaftar harus memasukkan sendiri nominal
+          di atas, atau panitia membacakannya.
+        </p>
+      </div>
+    <?php else: ?>
+      <div class="alert alert-info" style="margin:14px 0 0">
+        Bayar tunai. Pastikan uangnya sudah diterima
+        <strong>dan dihitung</strong> sebelum melanjutkan ke langkah berikutnya.
+      </div>
+    <?php endif; ?>
+  </div>
+
+  
+  <form method="POST" action="<?php echo e(route('pld2026.ots.selesai', $pendaftaran->id_pendaftaran)); ?>"
+        id="form-selesai" style="margin-top:16px">
+    <?php echo csrf_field(); ?>
+
+    <div class="kartu">
+      <h2>Nominal yang diterima</h2>
+      <p class="ket">
+        Isi sesuai uang yang benar-benar diterima. Bila berbeda dari tagihan,
+        <strong>catatan wajib diisi</strong> — tanpa itu selisihnya jadi angka
+        tanpa sebab yang tidak bisa ditelusuri lagi nanti.
+      </p>
+
+      <div class="field <?php $__errorArgs = ['nominal_dibayar'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> salah <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>">
+        <label for="nominal_dibayar">Nominal diterima <span class="wajib">*</span></label>
+        
+        <input type="text" name="nominal_dibayar" id="nominal_dibayar"
+               value="<?php echo e(old('nominal_dibayar', $total)); ?>"
+               inputmode="numeric" autocomplete="off" data-uang required>
+        <p class="bantuan">Tagihan: Rp <?php echo e($totalTeks); ?></p>
+        <?php $__errorArgs = ['nominal_dibayar'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><p class="galat"><?php echo e($message); ?></p><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+      </div>
+
+      
+      <div class="field <?php $__errorArgs = ['catatan_bayar'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> salah <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>" id="field-catatan"
+           style="<?php echo e(old('catatan_bayar') || $errors->has('catatan_bayar') ? '' : 'display:none'); ?>">
+        <label for="catatan_bayar">Catatan selisih <span class="wajib">*</span></label>
+        <input type="text" name="catatan_bayar" id="catatan_bayar"
+               value="<?php echo e(old('catatan_bayar')); ?>" maxlength="500">
+        <p class="bantuan">
+          Mis. "dibulatkan ke atas", "kurang Rp 500 disetujui koordinator",
+          "lebih Rp 5.000 sebagai donasi tambahan".
+        </p>
+        <?php $__errorArgs = ['catatan_bayar'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><p class="galat"><?php echo e($message); ?></p><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+      </div>
+
+      <div class="alert alert-info" id="pesan-selisih" style="margin:14px 0 0;display:none">
+        Nominal yang diterima <strong>berbeda</strong> dari tagihan. Selisihnya
+        akan tercatat apa adanya, dan catatan di bawah menjadi wajib.
+      </div>
+    </div>
+
+    <div class="ots-bilah">
+      <p class="angka">
+        <span>Tagihan <b>Rp <?php echo e($totalTeks); ?></b></span>
+        <span class="total">Diterima <b id="ringkas-diterima">Rp <?php echo e($totalTeks); ?></b></span>
+      </p>
+
+      <div class="aksi">
+        <a class="btn btn-kecil" style="text-decoration:none"
+           href="<?php echo e(route('pld2026.ots.form')); ?>">
+          Batal
+        </a>
+        <button type="submit" class="btn btn-utama" id="btn-selesai">
+          Konfirmasi Selesai &amp; Serahkan Kit
+        </button>
+      </div>
+
+      <p class="petunjuk">
+        Menekan tombol ini menandai pendaftaran <strong>lunas</strong>, seluruh
+        peserta <strong>hadir</strong>, dan kitnya <strong>sudah diserahkan</strong>.
+      </p>
+    </div>
+  </form>
+
+  
+  <div class="ots-modal" id="modal-konfirmasi">
+    <div class="kotak">
+      <h2>Perlihatkan ke pendaftar</h2>
+
+      <p class="ket" style="margin-top:0">
+        Pastikan pendaftar membaca dan menyetujui ini sebelum membayar.
+      </p>
+
+      <ul class="daftar-isi" style="margin:0 0 14px">
+        <li><span>Unit</span><strong><?php echo e($pendaftaran->unit_nama); ?></strong></li>
+        <li><span>Jumlah peserta</span><strong><?php echo e($pendaftaran->jumlah_peserta); ?></strong></li>
+        <li><span>Total dibayar</span><strong>Rp <?php echo e($totalTeks); ?></strong></li>
+      </ul>
+
+      <p class="ket" style="margin:0 0 6px"><strong>Nama peserta:</strong></p>
+      <ol style="margin:0;padding-left:20px">
+        <?php $__currentLoopData = $peserta; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $orang): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+          <li style="margin-bottom:4px"><?php echo e($orang->nama_lengkap); ?></li>
+        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+      </ol>
+
+      <div class="aksi-modal">
+        <button type="button" class="btn btn-utama" id="btn-konfirmasi-setuju">
+          Data sudah cocok
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+<?php else: ?>
+
+  <?php
+    $total = (int) $pendaftaran->total_pembayaran;
+    $dibayar = (int) $pendaftaran->nominal_dibayar;
+    $selisih = $dibayar - $total;
+  ?>
+
+  <div class="page-head">
+    <span class="tanda">Selesai</span>
+    <h1>Pendaftaran Selesai</h1>
+    <p>
+      Pendaftaran ini sudah tercatat lunas, pesertanya hadir, dan kitnya sudah
+      diserahkan.
+    </p>
+  </div>
+
+  <div class="ots-strip">
+    <span class="siapa">
+      <b><?php echo e($pendaftaran->id_pendaftaran); ?></b>
+      <small><?php echo e($pendaftaran->unit_nama); ?> · <?php echo e($pendaftaran->jumlah_peserta); ?> peserta</small>
+    </span>
+
+    <span class="aksi">
+      
+      <a class="btn-kecil aksen" style="text-decoration:none"
+         href="<?php echo e(route('pld2026.ots.form')); ?>">Daftarkan berikutnya &rarr;</a>
+
+      
+      <form method="POST" action="<?php echo e(route('pld2026.panitia.keluar')); ?>" style="margin:0">
+        <?php echo csrf_field(); ?>
+        <button type="submit" class="btn-kecil">Keluar</button>
+      </form>
+    </span>
+  </div>
+
+  <div class="ots-kisi">
+
+    <div>
+      <div class="kartu">
+        <h2>Ringkasan</h2>
+        <ul class="daftar-isi" style="margin:0">
+          <li><span>Nomor pendaftaran</span><strong><?php echo e($pendaftaran->id_pendaftaran); ?></strong></li>
+          <li><span>Unit</span><span><?php echo e($pendaftaran->unit_nama); ?> (<?php echo e($pendaftaran->unit); ?>)</span></li>
+          <li><span>Jumlah peserta</span><strong><?php echo e($pendaftaran->jumlah_peserta); ?></strong></li>
+          <li><span>Cara bayar</span><span><?php echo e(strtoupper((string) $pendaftaran->via_bayar)); ?></span></li>
+          <li><span>Tagihan</span><span>Rp <?php echo e(number_format($total, 0, ',', '.')); ?></span></li>
+          <li><span>Diterima</span><strong>Rp <?php echo e(number_format($dibayar, 0, ',', '.')); ?></strong></li>
+          <?php if($selisih !== 0): ?>
+            <li>
+              <span>Selisih</span>
+              <strong><?php echo e($selisih > 0 ? '+' : '−'); ?> Rp <?php echo e(number_format(abs($selisih), 0, ',', '.')); ?></strong>
+            </li>
+          <?php endif; ?>
+          <li><span>Dicatat oleh</span><span><?php echo e($pendaftaran->ots_by); ?></span></li>
+        </ul>
+
+        <?php if($pendaftaran->catatan_bayar): ?>
+          <div class="alert alert-info" style="margin:12px 0 0">
+            <strong>Catatan selisih:</strong> <?php echo e($pendaftaran->catatan_bayar); ?>
+
+          </div>
+        <?php endif; ?>
+      </div>
+
+      <div class="kartu" style="margin-top:16px">
+        <h2>Peserta &amp; kit</h2>
+        <ul class="daftar-isi" style="margin:0">
+          <?php $__currentLoopData = $peserta; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $orang): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+            <li>
+              <span><?php echo e($orang->nama_lengkap); ?></span>
+              <span>kit diserahkan</span>
+            </li>
+          <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ots-sisi">
+      <div class="kartu ots-lengket">
+        <h2>Tiket</h2>
+
+        <?php if($adaEmail): ?>
+          <p class="ket" style="margin-top:0">
+            Tiket dikirim ke <strong><?php echo e($pendaftaran->email); ?></strong>.
+          </p>
+        <?php else: ?>
+          <div class="alert alert-info" style="margin:0 0 12px">
+            Pendaftar ini <strong>tidak memberi email</strong>, jadi tidak ada
+            tiket yang dikirim. Cetak atau simpan tiketnya dari sini bila
+            diperlukan.
+          </div>
+        <?php endif; ?>
+
+        <?php if($tiketSiap && $adaEmail): ?>
+          <img src="<?php echo e(route('pld2026.tiket.gambar', [$pendaftaran->id_pendaftaran, $pendaftaran->email])); ?>"
+               alt="Tiket <?php echo e($pendaftaran->id_pendaftaran); ?>"
+               style="width:100%;height:auto;border-radius:10px;border:1px solid var(--fiber-200)">
+          <a class="btn btn-utama" style="display:block;text-decoration:none;margin-top:11px"
+             href="<?php echo e(route('pld2026.tiket.unduh', [$pendaftaran->id_pendaftaran, $pendaftaran->email])); ?>">
+            Unduh tiket
+          </a>
+        <?php elseif($tiketSiap): ?>
+          
+          <p class="ket">
+            Pendaftar ini tidak punya email, sehingga tiketnya tidak bisa
+            dibuka dari sini. Tiket tetap dibuat dan tersimpan bila emailnya
+            diisikan belakangan.
+          </p>
+        <?php else: ?>
+          <p class="ket">
+            Pembuatan tiket sedang tidak tersedia. Data pendaftarannya tetap
+            tersimpan utuh — tiket bisa dicetak belakangan.
+          </p>
+        <?php endif; ?>
+      </div>
+    </div>
+
+  </div>
+
+<?php endif; ?>
+
+<?php $__env->stopSection(); ?>
+
+<?php $__env->startPush('skrip'); ?>
+<script>
+/* ======================================================================
+   SKRIP HALAMAN ON-THE-SPOT
+   ======================================================================
+   Ditulis tanpa pustaka apa pun, dan ditulis sebagai penguat — bukan
+   penopang. Yang di bawah ini hanya membuat halaman lebih cepat dipakai;
+   tidak ada aturan keselamatan yang bergantung padanya:
+
+     * Batas jumlah peserta ditegakkan ULANG di server (validasi
+       `peserta.max`), bukan hanya oleh tombol yang dinonaktifkan.
+     * Kewajiban catatan saat nominal berbeda ditegakkan ULANG di server,
+       bukan hanya oleh kotak yang dimunculkan di sini.
+     * Penjaga klik-ganda hanya mengurangi permintaan yang terkirim; yang
+       membuat penyelesaian idempoten adalah UPDATE bersyarat dan
+       insertOrIgnore di sisi server.
+     * Pintasan papan tik di bawah ini murni kenyamanan: formulir yang sama
+       tetap bisa diisi dan dikirim tanpa satu pun dari mereka.
+
+   Sikap itu disengaja: perangkat di meja pendaftaran bisa kehabisan baterai,
+   dan skrip di halaman ini tidak boleh menjadi satu-satunya yang menjaga
+   uang dan kit.
+   ====================================================================== */
+(function () {
+  'use strict';
+
+  var el = function (id) { return document.getElementById(id); };
+
+  /* ---------------------------------------------------------------
+     Angka rupiah: "150000" <-> "150.000"
+     --------------------------------------------------------------- */
+  function keAngka(teks) {
+    return parseInt(String(teks).replace(/[^0-9]/g, ''), 10) || 0;
+  }
+
+  function keRupiah(angka) {
+    return 'Rp ' + angka.toLocaleString('id-ID');
+  }
+
+  function pasangFormat(elInput) {
+    elInput.addEventListener('input', function () {
+      var angka = keAngka(elInput.value);
+      elInput.value = angka === 0 ? '' : angka.toLocaleString('id-ID');
+      elInput.dispatchEvent(new CustomEvent('uang-berubah', { bubbles: true }));
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     MODAL — peringatan, bantuan, dan konfirmasi
+     ---------------------------------------------------------------
+     Ketiganya memakai pola yang sama: sebuah <div class="ots-modal">
+     yang disembunyikan dengan atribut `hidden`. Yang berbeda hanya cara
+     membukanya, jadi penanganannya disatukan di sini.
+
+     Peringatan ditampilkan saat halaman baru dibuka, dan disembunyikan
+     sesudah panitia menekan "mengerti". Halaman yang kembali karena
+     validasi gagal tidak menampilkannya lagi (atribut hidden dirender
+     server) supaya isian yang sudah diketik tidak tertutup peringatan
+     yang sama.
+     --------------------------------------------------------------- */
+  function tutupModal(modal) {
+    if (modal) modal.hidden = true;
+  }
+
+  function modalTerbuka() {
+    return document.querySelector('.ots-modal:not([hidden])');
+  }
+
+  function pasangModal(id, idPembuka, idTombolTutup, saatDitutup) {
+    var modal = el(id);
+    if (!modal) return;
+
+    if (idPembuka && el(idPembuka)) {
+      el(idPembuka).addEventListener('click', function () { modal.hidden = false; });
+    }
+    if (idTombolTutup && el(idTombolTutup)) {
+      el(idTombolTutup).addEventListener('click', function () {
+        tutupModal(modal);
+        if (saatDitutup) saatDitutup();
+      });
+    }
+    // Klik di latar gelap menutup. Klik di dalam kotaknya tidak.
+    //
+    // Peringatan awal sengaja TIDAK ikut ditutup lewat latarnya: ia satu-satunya
+    // modal yang isinya wajib dibaca sekali, dan latar yang bisa ditekan membuat
+    // panitia baru melewatinya tanpa sengaja pada sentuhan pertama.
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal && modal.id !== 'modal-ingat') tutupModal(modal);
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     PERINGATAN AWAL — DIINGAT SUDAH DIBACA
+     ---------------------------------------------------------------
+     Penandanya ditulis saat panitia menekan "Saya mengerti", dan dibaca
+     oleh skrip kecil yang duduk tepat di bawah modalnya (lihat komentar di
+     sana). Dibaca di sini juga tidak ada gunanya: saat skrip ini berjalan,
+     modalnya sudah tersembunyi atau memang belum pernah ditutup.
+
+     Isi penandanya sengaja hanya "sudah pernah dibaca", bukan "jangan
+     tampilkan lagi hari ini", supaya perangkat yang dipinjamkan ke panitia
+     lain tetap memperlihatkannya kepada orang berikutnya.
+     --------------------------------------------------------------- */
+  var KUNCI_INGAT = <?php echo json_encode($kunciPeringatan, 15, 512) ?>;
+
+  function ingatPeringatan() {
+    try { window.sessionStorage.setItem(KUNCI_INGAT, '1'); } catch (e) { /* dilarang peramban */ }
+
+    // Fokus dipindahkan ke kolom pertama SESUDAH peringatannya tertutup.
+    // Sebelumnya tidak bisa: memindahkan fokus ke balik lapisan modal membuat
+    // tombol di dalamnya kehilangan fokus, dan Enter berikutnya mengirim
+    // formulir kosong.
+    if (formOts && el('no_kontak') && !el('no_kontak').value) el('no_kontak').focus();
+  }
+
+  pasangModal('modal-ingat', 'btn-ingat', 'btn-ingat-mengerti', ingatPeringatan);
+  pasangModal('modal-bantuan', 'btn-bantuan', 'btn-bantuan-tutup');
+  pasangModal('modal-konfirmasi', null, 'btn-konfirmasi-setuju');
+
+  /* ---------------------------------------------------------------
+     PINTASAN PAPAN TIK
+     ---------------------------------------------------------------
+     Yang paling sering dilakukan panitia di depan antrean adalah mengetik
+     nama peserta beruntun. Karena itu Enter di kolom nama berarti "peserta
+     berikutnya", bukan "kirim formulir" — formulir ini terlalu panjang
+     untuk dikirim tanpa sengaja, dan satu kiriman tak sengaja di tengah
+     pengisian berarti pendaftaran setengah jadi yang harus dibatalkan.
+     --------------------------------------------------------------- */
+  var formOts = el('form-ots');
+
+  function pindahKolom(dari) {
+    if (!formOts) return;
+
+    var semua = formOts.querySelectorAll('input, select');
+    var isi = [];
+
+    for (var i = 0; i < semua.length; i++) {
+      var k = semua[i];
+      if (k.type === 'hidden' || k.type === 'checkbox' || k.type === 'radio') continue;
+      if (k.disabled || k.offsetParent === null) continue;
+      isi.push(k);
+    }
+
+    var pos = isi.indexOf(dari);
+    if (pos >= 0 && pos + 1 < isi.length) isi[pos + 1].focus();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var m = modalTerbuka();
+      if (m) { e.preventDefault(); tutupModal(m); }
+      return;
+    }
+
+    if (e.key !== 'Enter') return;
+
+    // Enter di dalam modal menjalankan tombol utamanya — sama dengan
+    // menekan tombol itu sendiri, bukan tindakan lain yang tersembunyi.
+    var terbuka = modalTerbuka();
+
+    if (terbuka) {
+      var utama = terbuka.querySelector('.btn-utama');
+      if (utama) { e.preventDefault(); utama.click(); }
+      return;
+    }
+
+    var t = e.target;
+
+    // Ctrl/Cmd+Enter mengirim formulir dari kolom mana pun.
+    if ((e.ctrlKey || e.metaKey) && formOts) {
+      e.preventDefault();
+      if (formOts.requestSubmit) formOts.requestSubmit();
+      else formOts.submit();
+      return;
+    }
+
+    if (!t || (t.tagName !== 'INPUT' && t.tagName !== 'SELECT')) return;
+
+    // Enter di baris nama peserta menambah baris berikutnya.
+    if (t.closest && t.closest('#wadah-peserta')) {
+      e.preventDefault();
+      var tambah = el('btn-tambah-peserta');
+      if (tambah && !tambah.disabled) tambah.click();
+      return;
+    }
+
+    if (t.tagName === 'INPUT' && (t.type === 'text' || t.type === 'tel' || t.type === 'email')) {
+      e.preventDefault();
+      pindahKolom(t);
+    }
+  });
+
+  /* ---------------------------------------------------------------
+     FOKUS OTOMATIS
+     ---------------------------------------------------------------
+     Hanya dilakukan kalau modal peringatan TIDAK sedang terbuka: memindahkan
+     fokus ke balik lapisan modal membuat tombol di dalamnya kehilangan
+     fokusnya, dan panitia yang menekan Enter berikutnya akan mengirim
+     formulir kosong.
+
+     Juga tidak dijalankan pada halaman yang kembali karena validasi gagal —
+     di situ fokus lebih berguna di kolom yang bermasalah, dan peramban sudah
+     menempatkannya sendiri lewat atribut required.
+     --------------------------------------------------------------- */
+  if (formOts && !modalTerbuka()) {
+    var pertama = el('no_kontak');
+    if (pertama && !pertama.value) pertama.focus();
+  }
+
+  /* ---------------------------------------------------------------
+     TOMBOL NOMINAL CEPAT
+     ---------------------------------------------------------------
+     Mengisi kolom donasi dengan satu ketukan. Nilainya tetap bisa disunting
+     sesudahnya — tombolnya hanya jalan pintas, bukan pilihan yang mengunci.
+     --------------------------------------------------------------- */
+  var wadahCepat = el('donasi-cepat');
+
+  if (wadahCepat && el('donasi')) {
+    var tombolCepat = wadahCepat.querySelectorAll('[data-donasi]');
+
+    // Tombol yang nominalnya sedang terpasang ditandai .aktif — gayanya sudah
+    // ada di layout, hanya saja tidak pernah dipasang kelasnya. Tanpa tanda
+    // itu panitia yang menyunting nominalnya sendiri kehilangan jejak tombol
+    // mana yang tadi ditekan.
+    function tandaiCepat() {
+      var sekarang = keAngka(el('donasi').value);
+
+      for (var t = 0; t < tombolCepat.length; t++) {
+        var cocok = Number(tombolCepat[t].getAttribute('data-donasi')) === sekarang;
+        tombolCepat[t].classList.toggle('aktif', cocok && sekarang > 0);
+      }
+    }
+
+    for (var c = 0; c < tombolCepat.length; c++) {
+      tombolCepat[c].addEventListener('click', function () {
+        el('donasi').value = Number(this.getAttribute('data-donasi')).toLocaleString('id-ID');
+        el('donasi').dispatchEvent(new CustomEvent('uang-berubah', { bubbles: true }));
+        tandaiCepat();
+      });
+    }
+
+    // Ditandai ulang saat nominalnya disunting langsung, supaya tanda itu
+    // selalu menggambarkan isi kolomnya — bukan penanda yang ketinggalan.
+    el('donasi').addEventListener('uang-berubah', tandaiCepat);
+    tandaiCepat();
+  }
+
+  /* ---------------------------------------------------------------
+     BARIS PESERTA
+     --------------------------------------------------------------- */
+  var wadah = el('wadah-peserta');
+
+  if (wadah) {
+    // isset() dipakai karena skrip ini IKUT DIRENDER di ketiga langkah,
+    // sedangkan $maksPeserta hanya dikirim controller pada langkah formulir.
+    // Tanpa penjaga ini, halaman konfirmasi dan halaman hasil akan gagal
+    // render dengan "Undefined variable" — di langkah yang justru tidak
+    // memakai wadah peserta sama sekali.
+    var MAKS = <?php echo e(isset($maksPeserta) ? (int) $maksPeserta : 0); ?>;
+
+    var jumlahBaris = function () { return wadah.querySelectorAll('.ots-peserta').length; };
+
+    function nomoriUlang() {
+      var baris = wadah.querySelectorAll('.ots-peserta');
+
+      for (var i = 0; i < baris.length; i++) {
+        baris[i].querySelector('.nomor').textContent = i + 1;
+
+        // Nama medan ditulis ulang mengikuti posisinya. Tanpa ini, menghapus
+        // peserta kedua meninggalkan lubang di urutan indeks, dan Laravel
+        // menerimanya sebagai array berlubang — pesertanya tetap tersimpan,
+        // tetapi urutannya tidak lagi sesuai yang dilihat panitia.
+        var input = baris[i].querySelector('input');
+        input.name = 'peserta[' + i + '][nama_lengkap]';
+
+        // Tombol hapus dimatikan saat tinggal satu baris: pendaftaran tanpa
+        // peserta tidak mungkin disimpan, jadi lebih baik tombolnya tidak
+        // bisa ditekan daripada baru ketahuan saat menyimpan.
+        baris[i].querySelector('.btn-hapus').style.visibility =
+          baris.length > 1 ? 'visible' : 'hidden';
+      }
+
+      var sisa = MAKS - baris.length;
+      if (el('teks-sisa')) el('teks-sisa').textContent = sisa;
+      if (el('btn-tambah-peserta')) el('btn-tambah-peserta').disabled = sisa <= 0;
+      if (el('hitung-jumlah')) el('hitung-jumlah').textContent = baris.length;
+      if (el('ringkas-jumlah')) el('ringkas-jumlah').textContent = baris.length;
+
+      perbaruiRingkasan();
+    }
+
+    function barisBaru(nama) {
+      var baris = document.createElement('div');
+      baris.className = 'ots-peserta';
+      baris.innerHTML =
+        '<span class="nomor"></span>' +
+        '<input type="text" placeholder="Nama lengkap" autocomplete="off" maxlength="150" required>' +
+        '<button type="button" class="btn-hapus" title="Hapus peserta">&times;</button>';
+
+      baris.querySelector('input').value = nama || '';
+
+      baris.querySelector('.btn-hapus').addEventListener('click', function () {
+        if (jumlahBaris() <= 1) return;
+        baris.remove();
+        nomoriUlang();
+      });
+
+      return baris;
+    }
+
+    if (el('btn-tambah-peserta')) {
+      el('btn-tambah-peserta').addEventListener('click', function () {
+        if (jumlahBaris() >= MAKS) return;
+        wadah.appendChild(barisBaru(''));
+        nomoriUlang();
+        wadah.lastElementChild.querySelector('input').focus();
+      });
+    }
+
+    // Tombol hapus pada baris yang dirender server belum punya penanganan.
+    var hapusAwal = wadah.querySelectorAll('.btn-hapus');
+    for (var h = 0; h < hapusAwal.length; h++) {
+      hapusAwal[h].addEventListener('click', function () {
+        if (jumlahBaris() <= 1) return;
+        this.parentNode.remove();
+        nomoriUlang();
+      });
+    }
+
+    /* ---------------------------------------------------------------
+       MENEMPEL DAFTAR NAMA SEKALIGUS
+       ---------------------------------------------------------------
+       Sekolah dan rombongan sering datang membawa daftar nama — di papan
+       tik, di WhatsApp, di catatan. Menempelkannya ke satu kolom nama
+       menggabungkan seluruh daftar itu menjadi SATU peserta, dan tanpa ini
+       panitia harus menyalinnya nama per nama.
+
+       Hanya menempel BERBARIS yang ditangani. Satu nama tanpa baris baru
+       dibiarkan apa adanya — menebak bahwa sebuah koma memisahkan dua nama
+       akan memecah nama orang yang memang berkoma.
+
+       Pemecahannya berlaku selama barisnya MUAT. Kalau daftarnya lebih
+       panjang daripada sisa tempat, tempelan itu diteruskan ke peramban
+       seperti biasa: lebih baik panitia melihat teks mentahnya dan memutuskan
+       sendiri daripada sebagian nama diam-diam hilang.
+       --------------------------------------------------------------- */
+    wadah.addEventListener('paste', function (e) {
+      var papanKlip = e.clipboardData || window.clipboardData;
+      if (!papanKlip) return;
+
+      var baris = String(papanKlip.getData('text') || '')
+        .split(/\r\n|\r|\n/)
+        .map(function (n) { return n.trim(); })
+        .filter(function (n) { return n !== ''; });
+
+      if (baris.length < 2) return;
+
+      // Baris yang sedang disunting boleh ikut dipakai ulang, jadi yang
+      // dihitung adalah sisa tempat DITAMBAH baris yang sedang diisi.
+      var muat = MAKS - jumlahBaris() + 1;
+      if (baris.length > muat) return;
+
+      var kolom = e.target;
+
+      if (!kolom || kolom.tagName !== 'INPUT' || !kolom.closest('.ots-peserta')) return;
+
+      e.preventDefault();
+      kolom.value = baris[0];
+
+      for (var b = 1; b < baris.length; b++) {
+        wadah.appendChild(barisBaru(baris[b]));
+      }
+
+      nomoriUlang();
+      wadah.lastElementChild.querySelector('input').focus();
+    });
+
+    nomoriUlang();
+  }
+
+  /* ---------------------------------------------------------------
+     RINGKASAN SEMENTARA
+     ---------------------------------------------------------------
+     Hanya perkiraan. Angka yang PASTI dihitung server saat menyimpan,
+     karena kode uniknya mengikuti unit pendaftar — dan unit itu baru
+     dipastikan server. Kolom ini karena itu diberi label "perkiraan"
+     supaya tidak ada panitia yang membacakannya sebagai tagihan final.
+
+     Angkanya tampil di BILAH LENGKET, bukan di kartu terpisah, supaya
+     panitia tidak perlu menggulir untuk melihat dampak yang baru saja
+     ia ketik.
+     --------------------------------------------------------------- */
+  function perbaruiRingkasan() {
+    // isset() dengan alasan yang sama seperti MAKS di atas: skrip ini ikut
+    // dirender di halaman konfirmasi & hasil, sedangkan $biayaPerOrang hanya
+    // dikirim pada langkah formulir.
+    var biayaPerOrang = <?php echo e(isset($biayaPerOrang) ? (int) $biayaPerOrang : 0); ?>;
+
+    var jumlah = wadah ? wadah.querySelectorAll('.ots-peserta').length : 0;
+    var biaya = biayaPerOrang * jumlah;
+    var donasi = el('donasi') ? keAngka(el('donasi').value) : 0;
+    var operasional = el('operasional') ? keAngka(el('operasional').value) : 0;
+
+    if (el('hitung-biaya')) el('hitung-biaya').textContent = keRupiah(biaya);
+    if (el('ringkas-biaya')) el('ringkas-biaya').textContent = keRupiah(biaya);
+    if (el('ringkas-donasi')) el('ringkas-donasi').textContent = keRupiah(donasi);
+    if (el('ringkas-operasional')) el('ringkas-operasional').textContent = keRupiah(operasional);
+    if (el('ringkas-total')) el('ringkas-total').textContent = keRupiah(biaya + donasi + operasional);
+  }
+
+  ['donasi', 'operasional'].forEach(function (id) {
+    if (el(id)) {
+      pasangFormat(el(id));
+      el(id).addEventListener('uang-berubah', perbaruiRingkasan);
+    }
+  });
+
+  /* ---------------------------------------------------------------
+     NOMINAL DITERIMA vs TAGIHAN
+     --------------------------------------------------------------- */
+  var nominal = el('nominal_dibayar');
+
+  if (nominal) {
+    var tagihan = <?php echo e(isset($total) ? (int) $total : 0); ?>;
+
+    pasangFormat(nominal);
+
+    function perbaruiSelisih() {
+      var beda = keAngka(nominal.value) !== tagihan;
+
+      if (el('field-catatan')) el('field-catatan').style.display = beda ? '' : 'none';
+      if (el('pesan-selisih')) el('pesan-selisih').style.display = beda ? '' : 'none';
+      if (el('ringkas-diterima')) el('ringkas-diterima').textContent = keRupiah(keAngka(nominal.value));
+    }
+
+    nominal.addEventListener('uang-berubah', perbaruiSelisih);
+    perbaruiSelisih();
+  }
+
+  /* ---------------------------------------------------------------
+     TOMBOL SALIN NOMINAL
+     ---------------------------------------------------------------
+     Nominal ini dibacakan ke pendaftar yang mengetiknya sendiri di
+     aplikasi bank atau dompet digital. Salah satu digit berarti uangnya
+     tidak bisa dicocokkan, jadi menyalin jauh lebih aman daripada
+     membaca ulang dari layar.
+     --------------------------------------------------------------- */
+  var tombolSalin = document.querySelectorAll('[data-salin]');
+
+  for (var s = 0; s < tombolSalin.length; s++) {
+    tombolSalin[s].addEventListener('click', function () {
+      var teks = this.getAttribute('data-salin');
+      var tombol = this;
+      var semula = tombol.textContent;
+
+      var berhasil = function () {
+        tombol.textContent = 'Tersalin';
+        setTimeout(function () { tombol.textContent = semula; }, 1600);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(teks).then(berhasil, function () {
+          tombol.textContent = 'Gagal menyalin — catat manual';
+        });
+        return;
+      }
+
+      // Cadangan untuk peramban yang menolak clipboard API di halaman
+      // non-HTTPS. Panitia tetap harus bisa menyalinnya.
+      var sementara = document.createElement('textarea');
+      sementara.value = teks;
+      sementara.style.position = 'fixed';
+      sementara.style.opacity = '0';
+      document.body.appendChild(sementara);
+      sementara.select();
+
+      try {
+        document.execCommand('copy');
+        berhasil();
+      } catch (e) {
+        tombol.textContent = 'Gagal menyalin — catat manual';
+      }
+
+      document.body.removeChild(sementara);
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     PENJAGA KLIK GANDA
+     ---------------------------------------------------------------
+     Menonaktifkan tombol setelah klik pertama. Ini HANYA mengurangi
+     permintaan yang terkirim, bukan yang menjamin keamanannya — dua
+     permintaan yang benar-benar bersamaan tetap bisa sampai, dan yang
+     menanganinya adalah UPDATE bersyarat + insertOrIgnore di server.
+
+     Formulirnya sendiri sengaja TIDAK dinonaktifkan seluruhnya: kalau
+     tombolnya dinonaktifkan lalu pengiriman gagal, panitia akan terjebak
+     dengan tombol mati dan tidak tahu harus berbuat apa.
+
+     Penjaga ini juga yang menghentikan Ctrl+Enter ganda: requestSubmit()
+     memicu event submit yang sama dengan klik tombol.
+     --------------------------------------------------------------- */
+  [el('btn-lanjut'), el('btn-selesai')].forEach(function (tombol) {
+    if (!tombol) return;
+
+    tombol.closest('form').addEventListener('submit', function () {
+      tombol.disabled = true;
+      tombol.textContent = 'Menyimpan…';
+    });
+  });
+})();
+</script>
+<?php $__env->stopPush(); ?>
+
+<?php echo $__env->make('pld2026.layout', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>

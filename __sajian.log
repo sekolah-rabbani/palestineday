@@ -1,0 +1,55 @@
+[Sun Sep 27 15:56:11 2026] PHP 8.1.10 Development Server (http://localhost:8877) started
+[Sun Sep 27 15:56:14 2026] [::1]:6205 Accepted
+[Sun Sep 27 15:56:14 2026] [::1]:6205 Closing
+[Sun Sep 27 15:56:25 2026] [::1]:6046 Accepted
+[Sun Sep 27 15:56:25 2026] [::1]:6046 Closing
+[Sun Sep 27 15:56:25 2026] [::1]:13296 Accepted
+[Sun Sep 27 15:56:25 2026] [::1]:13296 Closed without sending a request; it was probably just an unused speculative preconnection
+[Sun Sep 27 15:56:25 2026] [::1]:13296 Closing
+[Sun Sep 27 15:56:38 2026] [::1]:2966 Accepted
+[Sun Sep 27 15:56:38 2026] [::1]:2966 Closing
+[Sun Sep 27 15:56:38 2026] [::1]:13992 Accepted
+[Sun Sep 27 15:56:38 2026] [::1]:13992 Closed without sending a request; it was probably just an unused speculative preconnection
+[Sun Sep 27 15:56:38 2026] [::1]:13992 Closing
+[Sun Sep 27 15:56:58 2026] [::1]:14402 Accepted
+[Sun Sep 27 15:56:59 2026] [::1]:14402 Closing
+[Sun Sep 27 15:56:59 2026] [::1]:6764 Accepted
+[Sun Sep 27 15:56:59 2026] [::1]:6764 Closed without sending a request; it was probably just an unused speculative preconnection
+[Sun Sep 27 15:56:59 2026] [::1]:6764 Closing
+[Sun Sep 27 15:56:59 2026] [::1]:9330 Accepted
+[Sun Sep 27 15:56:59 2026] [::1]:9330 [404]: GET /assets/images/pld2026/logo_all.png - No error
+[Sun Sep 27 15:56:59 2026] [::1]:9330 Closing
+[Sun Sep 27 15:56:59 2026] [::1]:4120 Accepted
+[Sun Sep 27 15:56:59 2026] [::1]:4120 [404]: GET /assets/images/pld2026/logo_all.png - No error
+[Sun Sep 27 15:56:59 2026] [::1]:4120 Closing
+[Sun Sep 27 15:56:59 2026] [::1]:6442 Accepted
+[Sun Sep 27 15:56:59 2026] [::1]:6442 [200]: GET /assets/images/pl/icon.png
+[Sun Sep 27 15:56:59 2026] [::1]:6442 Closing
+[Sun Sep 27 15:57:27 2026] [::1]:4938 Accepted
+[Sun Sep 27 15:57:28 2026] [::1]:4938 Closing
+[Sun Sep 27 15:57:28 2026] [::1]:3726 Accepted
+[Sun Sep 27 15:57:28 2026] [::1]:3726 Closed without sending a request; it was probably just an unused speculative preconnection
+[Sun Sep 27 15:57:28 2026] [::1]:3726 Closing
+[Sun Sep 27 15:57:28 2026] [::1]:9287 Accepted
+[Sun Sep 27 15:57:28 2026] [::1]:9287 [404]: GET /assets/images/pld2026/logo_all.png - No error
+[Sun Sep 27 15:57:28 2026] [::1]:9287 Closing
+[Sun Sep 27 15:57:28 2026] [::1]:13180 Accepted
+[Sun Sep 27 15:57:28 2026] [::1]:13180 [404]: GET /assets/images/pld2026/logo_all.png - No error
+[Sun Sep 27 15:57:28 2026] [::1]:13180 Closing
+[Sun Sep 27 15:57:28 2026] [::1]:1290 Accepted
+[Sun Sep 27 15:57:28 2026] [::1]:1290 [200]: GET /assets/images/pl/icon.png
+[Sun Sep 27 15:57:28 2026] [::1]:1290 Closing
+[Sun Sep 27 15:58:07 2026] [::1]:4135 Accepted
+[Sun Sep 27 15:58:08 2026] [::1]:4135 Closing
+[Sun Sep 27 15:58:08 2026] [::1]:11866 Accepted
+[Sun Sep 27 15:58:08 2026] [::1]:11866 Closed without sending a request; it was probably just an unused speculative preconnection
+[Sun Sep 27 15:58:08 2026] [::1]:11866 Closing
+[Sun Sep 27 15:58:08 2026] [::1]:10028 Accepted
+[Sun Sep 27 15:58:08 2026] [::1]:10028 [404]: GET /assets/images/pld2026/logo_all.png - No error
+[Sun Sep 27 15:58:08 2026] [::1]:10028 Closing
+[Sun Sep 27 15:58:08 2026] [::1]:1595 Accepted
+[Sun Sep 27 15:58:08 2026] [::1]:1595 [404]: GET /assets/images/pld2026/logo_all.png - No error
+[Sun Sep 27 15:58:08 2026] [::1]:1595 Closing
+[Sun Sep 27 15:58:08 2026] [::1]:6069 Accepted
+[Sun Sep 27 15:58:08 2026] [::1]:6069 [200]: GET /assets/images/pl/icon.png
+[Sun Sep 27 15:58:08 2026] [::1]:6069 Closing

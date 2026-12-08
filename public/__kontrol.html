@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  .x::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .45s ease;background:#f00}
+  .x.on::before{opacity:1}
+  .y::before{content:'';opacity:0;background:linear-gradient(100deg, var(--ada) 30%, #fff 50%, var(--ada) 70%)}
+</style>
+<div class="x" id="x"></div>
+<div class="y" id="y"></div>
+<div id="keluar">HASIL::
+::SELESAI</div>
+<script>
+  var g = [], w = window;
+  g.push('kontrol-tanpa-kelas=' + w.getComputedStyle(document.getElementById('x'), '::before').opacity);
+  document.getElementById('x').classList.add('on');
+  g.push('kontrol-dengan-kelas=' + w.getComputedStyle(document.getElementById('x'), '::before').opacity);
+  g.push('kontrol-opacity-elemen=' + w.getComputedStyle(document.getElementById('x')).opacity);
+  g.push('gradien-var-tak-ada=' + (w.getComputedStyle(document.getElementById('y'), '::before').backgroundImage || '(kosong)'));
+  document.getElementById('keluar').textContent = 'HASIL::' + g.join('\n') + '::SELESAI';
+</script>

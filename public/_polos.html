@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>polos</title>
+<style>
+  body{margin:0;background:#333}
+  iframe{border:0;display:block;position:absolute;left:0;top:0}
+  #rep{position:absolute;left:0;top:0;z-index:9;background:#000;color:#0f0;
+       font:11px/1.5 monospace;white-space:pre;padding:6px}
+</style></head>
+<body>
+<!-- Halaman TANPA satu pun CSS dari aplikasi: hanya SweetAlert2 dari CDN
+     yang sama. Kalau dialognya di sini juga tak terlihat, penyebabnya Chrome
+     headless — bukan gaya kita. -->
+<iframe id="f" srcdoc='
+<!doctype html><html><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"><\/script>
+</head><body><p>Tes</p></body></html>' width="360" height="820"></iframe>
+<pre id="rep">menunggu…</pre>
+<script>
+  var f = document.getElementById('f'), rep = document.getElementById('rep');
+  f.addEventListener('load', function () {
+    var w = f.contentWindow, d = f.contentDocument;
+    if (typeof w.Swal !== 'function') { rep.textContent = 'Swal gagal dimuat'; return; }
+    w.Swal.fire({ icon: 'question', title: 'Sudah transfer?', html: 'Tes polos',
+                  showCancelButton: true, confirmButtonText: 'Ya', cancelButtonText: 'Belum' });
+    var baris = [];
+    var n = 0;
+    (function cek() {
+      var p = d.querySelector('.swal2-popup');
+      if (!p) { if (++n < 60) return requestAnimationFrame(cek); rep.textContent = 'popup TIDAK ADA'; return; }
+      var op = getComputedStyle(p).opacity;
+      baris.push('bingkai ke-' + n + ': opacity=' + op + '  class="' + p.className + '"' +
+                 '  getAnimations=' + (p.getAnimations ? p.getAnimations().length : 'n/a'));
+      if (op === '1' || ++n > 8) {
+        rep.textContent = baris.join('\n') + '\n\nHASIL: ' + (op === '1'
+          ? 'dialog TERLIHAT juga di halaman polos'
+          : 'dialog TAK TERLIHAT di halaman polos -> sebabnya Chrome headless, bukan gaya aplikasi');
+        return;
+      }
+      requestAnimationFrame(cek);
+    })();
+  });
+</script>
+</body></html>

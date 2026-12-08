@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link href="http://localhost/assets/images/pl/icon.png" rel="icon">
+<title>Pendaftaran On The Spot — Palestine Day 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple-1:#f3a6ff;
+    --purple-2:#d88dff;
+    --purple-teks:#5c2f8f;
+    --accent:#FFB52E;
+    --accent-teks:#4a2d00;
+    --white:#ffffff;
+    --muted:#777;
+    --dark:#111;
+
+    --fiber-50:#FBF6EF;
+    --fiber-100:#F3E9DC;
+    --fiber-200:#E0C9A6;
+    --fiber-600:#A87E52;
+    --fiber-800:#6B4A2B;
+
+    /* Warna bendera Palestina — aksen identitas, sama seperti di landing page.
+       Dipisahkan dari --hijau/--merah di bawah, yang warnanya FUNGSIONAL:
+       keduanya menandai status pembayaran, bukan identitas acara. */
+    --flag-merah:#E4312B;
+    --flag-hijau:#007A3D;
+    --flag-hitam:#000000;
+
+    --hijau:#1f9d55;
+    --merah:#c0392b;
+
+    --radius:16px;
+    --shadow-kartu:0 4px 14px rgba(107,74,43,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Poppins',sans-serif;
+    margin:0;
+    color:var(--dark);
+    background:var(--fiber-50);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+  .main-container{
+    max-width:480px;width:100%;margin:0 auto;
+    position:relative;
+    background:#fff;min-height:100vh;
+    padding-bottom:16px; /* ruang napas setelah footer */
+  }
+  /* Layar lebar: halaman tampil sebagai kartu mengambang di atas latar
+     lavender — perlakuan yang sama untuk semua halaman modul ini.
+     Sengaja TANPA `overflow:hidden`: properti itu menjadikan .main-container
+     sebagai scroll container, dan itu mematikan position:sticky pada header.
+     Sudut atas dibulatkan langsung di header; sudut bawah sudah dibulatkan
+     oleh background .main-container sendiri. */
+  @media (min-width:900px){
+    body{background:#efe7f7}
+    .main-container{
+      margin:24px auto;border-radius:22px;
+      box-shadow:0 18px 50px rgba(76,31,122,.18);
+    }
+    header{border-radius:22px 22px 0 0}
+  }
+
+  /* HEADER — disamakan dengan header landing page (index.blade.php):
+     latar putih berblur, logo lima lembaga + wordmark bertumpuk, titik
+     merah-hijau sebagai penanda identitas, lalu tombol menu.
+
+     Tahun sebelumnya header di sini memakai latar ungu transparan dan tombol
+     "Histori Pendaftaran" berwarna aksen. Dua-duanya dilepas: halaman ini
+     bukan halaman pendaratan, jadi tidak perlu tombol aksen yang bersaing
+     dengan tombol utama formulir di bawahnya. */
+  header{
+    position:sticky;top:0;z-index:40;
+    padding:10px 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--fiber-100);
+  }
+  .merek{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;min-width:0}
+  .merek img{height:32px;width:auto;object-fit:contain;flex:0 0 auto}
+  .merek .teks{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .merek .baris-1{display:flex;align-items:center;gap:5px}
+  .merek .nama{font-size:.8rem;font-weight:800;color:var(--purple-teks);white-space:nowrap}
+  .merek .sub{font-size:.68rem;color:var(--muted)}
+  .bendera{display:inline-flex;gap:3px;flex:0 0 auto}
+  .bendera i{width:6px;height:6px;border-radius:50%;display:block}
+  .bendera i:nth-child(1){background:var(--flag-merah)}
+  .bendera i:nth-child(2){background:var(--flag-hijau)}
+
+  /* Menu dropdown. Sama seperti di landing page, tombolnya dijaga 40px
+     supaya tinggi header tetap dan tidak ada isi yang tertutup. */
+  .menu-wrapper{position:relative;flex:0 0 auto}
+  .tombol-menu{
+    width:40px;height:40px;padding:0;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--fiber-50);border:1px solid var(--fiber-100);
+    border-radius:12px;color:var(--fiber-800);
+  }
+  .tombol-menu:hover{background:var(--fiber-100)}
+  .tombol-menu svg{width:18px;height:18px;display:block}
+  .dropdown-menu{
+    display:none;position:absolute;top:46px;right:0;z-index:50;
+    min-width:196px;padding:6px;
+    background:#fff;border:1px solid var(--fiber-100);border-radius:14px;
+    box-shadow:0 10px 30px rgba(76,31,122,.18);
+  }
+  .dropdown-menu.tampil{display:block}
+  .dropdown-menu a{
+    display:flex;align-items:center;min-height:44px;padding:0 12px;
+    font-size:.78rem;font-weight:600;color:var(--fiber-800);
+    text-decoration:none;border-radius:9px;white-space:nowrap;
+  }
+  .dropdown-menu a:hover{background:var(--fiber-50)}
+  .dropdown-menu a.utama{background:var(--accent);color:var(--accent-teks);font-weight:700}
+  .dropdown-menu a.utama:hover{filter:brightness(1.05)}
+
+  /* KEPALA HALAMAN — memakai gaya .blok di landing page: label kecil huruf
+     besar di atas judul, bukan judul yang mengambang di tengah. */
+  .page-head{padding:22px 16px 4px;text-align:left}
+  .page-head .tanda{
+    font-size:.6rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--purple-teks);
+  }
+  .page-head h1{font-size:1.25rem;font-weight:800;margin:4px 0 6px;color:var(--purple-teks);line-height:1.3}
+  .page-head p{font-size:.82rem;color:var(--fiber-800);margin:0;line-height:1.7}
+
+  /* KARTU SECTION — disamakan dengan .blok.putih di landing page. */
+  .kartu{
+    margin:14px 16px 0;padding:16px;
+    border:1px solid var(--fiber-100);
+    border-radius:var(--radius);
+    background:#fff;
+    box-shadow:var(--shadow-kartu);
+  }
+  .kartu > h2{
+    font-size:.95rem;font-weight:800;margin:0 0 4px;color:var(--purple-teks);
+    display:flex;align-items:center;gap:8px;
+  }
+  .kartu > h2 .nomor{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:22px;height:22px;border-radius:50%;
+    background:var(--purple-1);color:#4a1a5c;
+    font-size:.72rem;font-weight:800;flex:0 0 auto;
+  }
+  .kartu .ket{font-size:.76rem;color:var(--muted);margin:0 0 14px;line-height:1.55}
+
+  /* FIELD */
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field label{display:block;font-size:.79rem;font-weight:600;margin-bottom:6px;color:#3d2b1f}
+  .field .wajib{color:var(--merah)}
+  .field .opsional{color:var(--muted);font-weight:400;font-size:.72rem}
+  .field input[type=text],
+  .field input[type=email],
+  .field input[type=tel],
+  .field input[type=number],
+  .field select,
+  .field textarea{
+    width:100%;padding:11px 12px;
+    border:1px solid var(--fiber-200);border-radius:10px;
+    font-family:inherit;font-size:.86rem;background:#fff;color:var(--dark);
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--purple-2);box-shadow:0 0 0 3px rgba(216,141,255,.16);
+  }
+  .field .bantuan{font-size:.71rem;color:var(--muted);margin:5px 0 0;line-height:1.5}
+  .field .bantuan.penting{color:var(--fiber-800);background:var(--fiber-50);padding:7px 9px;border-radius:8px;border-left:3px solid var(--fiber-200)}
+
+  /* RADIO KARTU */
+  .pilihan{display:grid;gap:9px}
+  .pilihan label{
+    display:flex;gap:10px;align-items:flex-start;
+    border:1px solid var(--fiber-200);border-radius:11px;padding:12px;
+    cursor:pointer;font-size:.83rem;font-weight:600;margin:0;
+    transition:border-color .15s, background .15s;
+  }
+  .pilihan label:hover{border-color:var(--purple-2)}
+  .pilihan input{margin-top:3px;accent-color:#8a4fbf}
+  .pilihan label.aktif{border-color:var(--purple-2);background:rgba(243,166,255,.12)}
+  .pilihan .sub{display:block;font-weight:400;font-size:.72rem;color:var(--muted);margin-top:2px;line-height:1.45}
+
+  /* PESERTA */
+  .peserta{
+    border:1px solid var(--fiber-100);border-radius:12px;
+    padding:12px;margin-bottom:10px;background:var(--fiber-50);
+  }
+  .peserta .baris-atas{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .peserta .label-peserta{font-size:.78rem;font-weight:700;color:var(--fiber-800)}
+  .peserta input{width:100%;padding:10px 11px;border:1px solid var(--fiber-200);border-radius:9px;font-family:inherit;font-size:.85rem}
+  .peserta .catatan-penting{
+    font-size:.71rem;color:var(--fiber-800);background:#fff;
+    border-left:3px solid var(--accent);padding:7px 9px;border-radius:7px;
+    margin-top:8px;line-height:1.5;
+  }
+  .btn-hapus{
+    background:none;border:none;color:var(--merah);font-size:.73rem;
+    font-weight:600;cursor:pointer;padding:2px 4px;font-family:inherit;
+  }
+  .btn-tambah{
+    width:100%;padding:11px;border:1.5px dashed var(--fiber-200);
+    background:#fff;border-radius:10px;color:var(--fiber-800);
+    font-weight:600;font-size:.81rem;cursor:pointer;font-family:inherit;
+  }
+  .btn-tambah:disabled{opacity:.45;cursor:not-allowed}
+
+  /* TOMBOL NOMINAL CEPAT */
+  .nominal-cepat{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .nominal-cepat button{
+    flex:1 1 auto;padding:9px 12px;border-radius:999px;
+    border:1px solid var(--fiber-200);background:#fff;
+    font-family:inherit;font-size:.79rem;font-weight:600;cursor:pointer;color:var(--fiber-800);
+  }
+  .nominal-cepat button.aktif{background:var(--accent);border-color:var(--accent);color:#4a2d00}
+
+  /* RINGKASAN */
+  .ringkas{font-size:.83rem}
+  .ringkas .baris{
+    display:flex;justify-content:space-between;gap:12px;
+    padding:8px 0;border-bottom:1px dashed var(--fiber-100);
+  }
+  .ringkas .baris:last-child{border-bottom:none}
+  .ringkas .baris .label{color:var(--muted)}
+  .ringkas .baris .nilai{font-weight:600;text-align:right}
+  .ringkas .total{
+    display:flex;justify-content:space-between;gap:12px;
+    margin-top:10px;padding-top:12px;border-top:2px solid var(--fiber-200);
+    font-size:.95rem;font-weight:800;color:#5c2f8f;
+  }
+  .ringkas .grup{margin-bottom:14px}
+  .ringkas .grup:last-child{margin-bottom:0}
+  .ringkas .grup h3{
+    font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--fiber-600);margin:0 0 6px;font-weight:700;
+  }
+
+  /* PERNYATAAN */
+  .pernyataan label{
+    display:flex;gap:10px;align-items:flex-start;
+    font-size:.8rem;line-height:1.6;margin-bottom:12px;cursor:pointer;
+  }
+  .pernyataan input{margin-top:3px;accent-color:#8a4fbf;flex:0 0 auto}
+  .pernyataan label:last-of-type{margin-bottom:0}
+
+  /* TOMBOL BESAR */
+  .btn{
+    display:block;width:100%;padding:14px;border-radius:12px;border:none;
+    font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;text-align:center;
+    text-decoration:none;
+  }
+  /* Tombol utama memakai bentuk yang sama dengan landing page: kapsul dengan
+     gradien ungu → aksen. Radiusnya 999px dan bukan 12px seperti sebelumnya
+     supaya tombol "Daftar" di landing page dan tombol kirim di sini terbaca
+     sebagai hal yang sama. */
+  .btn-utama{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;padding:14px 20px;border:none;border-radius:999px;
+    background:linear-gradient(90deg, var(--purple-2), var(--accent));
+    color:var(--accent-teks);font-family:inherit;font-size:.92rem;font-weight:800;
+    text-decoration:none;cursor:pointer;
+    box-shadow:0 8px 20px rgba(216,141,255,.42);
+    transition:transform .12s, box-shadow .12s;
+  }
+  .btn-utama:active{transform:scale(.98)}
+  .btn-utama:hover{box-shadow:0 10px 24px rgba(216,141,255,.5)}
+  .btn-utama:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none}
+  .btn-hijau{background:var(--hijau);color:#fff}
+  .btn-garis{background:#fff;border:1.5px solid var(--fiber-200);color:var(--fiber-800)}
+  .btn-wa{background:#25D366;color:#fff}
+  .aksi{margin:18px 16px 0;display:grid;gap:10px}
+
+  /* FOOTER — memakai footer yang sama dengan landing page: satu bidang ungu
+     muda polos, logo di kiri, alamat & kontak rata kiri di kanannya.
+     Halaman ini sebelumnya berakhir begitu saja setelah tombol "Kembali", jadi
+     pengunjung yang sampai bawah tidak punya jalan ke informasi lembaga. */
+  footer{
+    margin:22px 16px 0;padding:18px 16px;border-radius:var(--radius);
+    background:#ddbafd;color:#3b1a5e;
+  }
+  .footer-isi{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .footer-logo{flex:0 0 auto;width:200px;max-width:100%;line-height:0}
+  .footer-logo img{width:100%;height:auto;display:block;border-radius:50px}
+  .footer-kanan{flex:1 1 170px;min-width:0;text-align:left}
+  .footer-kanan h4{font-size:.8rem;font-weight:700;margin:0 0 3px;color:#3b1a5e}
+  .footer-kanan p{margin:0 0 10px;font-size:.74rem;line-height:1.6;color:rgba(59,26,94,.9)}
+  .footer-kanan p:last-child{margin-bottom:0}
+  .footer-kanan a{color:inherit;text-decoration:underline}
+  .footer-bawah{
+    margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(59,26,94,.18);
+    font-size:.65rem;line-height:1.6;color:rgba(59,26,94,.72);
+  }
+  .footer-bawah strong{color:#3b1a5e;font-weight:700}
+
+  /* ALERT */
+  .alert{
+    margin:16px 16px 0;padding:12px 14px;border-radius:11px;font-size:.8rem;line-height:1.55;
+  }
+  .alert-error{background:#fdecea;border:1px solid #f5c6c2;color:#8c2b20}
+  .alert-sukses{background:#e8f6ee;border:1px solid #b9e3cb;color:#186b3c}
+  .alert-info{background:var(--fiber-50);border:1px solid var(--fiber-200);color:var(--fiber-800)}
+  .alert ul{margin:6px 0 0;padding-left:18px}
+
+  /* LENCANA STATUS */
+  .status{
+    display:inline-block;padding:5px 12px;border-radius:999px;
+    font-size:.72rem;font-weight:700;
+  }
+  .status-menunggu_pembayaran{background:#fff4e0;color:#8a5a00}
+  .status-menunggu_verifikasi{background:#e7e9ff;color:#3a3f8f}
+  .status-terverifikasi{background:#e8f6ee;color:#186b3c}
+  /* Pembayaran on-the-spot: sama-sama lunas, jadi tetap keluarga hijau —
+     yang membedakan hanya bahwa uangnya diterima di lokasi acara, bukan
+     lewat transfer. Nada hijau ini sedikit lebih dalam supaya baris OTS
+     bisa dikenali sekilas saat daftar pendaftaran panjang. */
+  .status-terverifikasi_ots{background:#d9efe2;color:#12592f}
+  .status-ditolak,.status-dibatalkan{background:#fdecea;color:#8c2b20}
+
+  /* KODE UNIK & TOTAL */
+  .kotak-bayar{
+    background:linear-gradient(180deg,#fff 0%,var(--fiber-50) 100%);
+    border:2px solid var(--accent);border-radius:16px;
+    padding:18px 16px;text-align:center;margin:16px 16px 0;
+  }
+  .kotak-bayar .label{font-size:.75rem;color:var(--fiber-600);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+  .kotak-bayar .total{font-size:1.9rem;font-weight:800;color:#5c2f8f;margin:6px 0 0;letter-spacing:.01em}
+  .kotak-bayar .total .kode{background:var(--accent);border-radius:6px;padding:0 5px;color:#4a2d00}
+  .kotak-bayar .pecah{font-size:.76rem;color:var(--muted);margin-top:8px;line-height:1.6}
+  .peringatan-tepat{
+    margin:16px 16px 0;padding:13px 14px;border-radius:11px;
+    background:#fff4e0;border:1px solid #ffd591;color:#8a5a00;
+    font-size:.79rem;line-height:1.6;
+  }
+  .peringatan-tepat strong{display:block;margin-bottom:3px}
+
+  .qris{
+    width:100%;max-width:300px;display:block;margin:0 auto;
+    border:1px solid var(--fiber-200);border-radius:12px;background:#fff;
+  }
+
+  .daftar-isi{list-style:none;padding:0;margin:0;font-size:.83rem}
+  .daftar-isi li{padding:9px 0;border-bottom:1px dashed var(--fiber-100);display:flex;justify-content:space-between;gap:12px}
+  .daftar-isi li:last-child{border-bottom:none}
+  .daftar-isi .label{color:var(--muted)}
+  .daftar-isi .nilai{font-weight:600;text-align:right}
+  .daftar-isi .nilai .kode{background:var(--accent);border-radius:5px;padding:0 4px;color:#4a2d00}
+
+  /* TABEL / KARTU PENDAFTARAN (halaman akses) */
+  .kartu-pendaftaran{
+    display:block;text-decoration:none;color:inherit;
+    border:1px solid var(--fiber-100);border-radius:13px;padding:14px;
+    margin-bottom:10px;background:#fff;
+  }
+  .kartu-pendaftaran:hover{border-color:var(--purple-2)}
+  .kartu-pendaftaran .atas{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:6px}
+  .kartu-pendaftaran .id{font-weight:700;font-size:.85rem;color:#5c2f8f}
+  .kartu-pendaftaran .meta{font-size:.75rem;color:var(--muted);line-height:1.6}
+  .kartu-pendaftaran .nominal{font-weight:700;font-size:.9rem;margin-top:6px}
+
+  /* ===================================================================
+     HALAMAN STATUS PENDAFTAR
+     Susunan halaman ini berubah mengikuti status_bayar: yang belum bayar
+     melihat tagihan, yang sudah terverifikasi melihat tiket. Kelas-kelas
+     di bawah adalah bagian yang berubah wujud itu.
+     =================================================================== */
+
+  /* KEPALA BERPWARNA — menggantikan .page-head di halaman pembayaran.
+     Warnanya mengikuti status yang sama dengan lencana .status-* di atas,
+     supaya kepala halaman dan lencananya tidak pernah bertentangan. */
+  .hero-status{
+    margin:16px 16px 0;padding:17px 16px;border-radius:var(--radius);
+    border:1px solid var(--fiber-100);background:#fff;
+  }
+  .hero-status .tanda{
+    display:block;font-size:.6rem;font-weight:700;letter-spacing:.09em;
+    text-transform:uppercase;opacity:.85;
+  }
+  .hero-status h1{font-size:1.15rem;font-weight:800;margin:5px 0 6px;line-height:1.3}
+  .hero-status p{font-size:.81rem;margin:0;line-height:1.65;opacity:.92}
+  .hero-status .nomor-reg{
+    display:inline-block;margin-top:11px;padding:5px 11px;border-radius:8px;
+    background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.05);
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    font-size:.75rem;font-weight:700;letter-spacing:.02em;word-break:break-all;
+  }
+  .hero-status.menunggu_pembayaran{background:#fff4e0;border-color:#ffd591;color:#8a5a00}
+  .hero-status.menunggu_verifikasi{background:#e7e9ff;border-color:#c3c8f5;color:#3a3f8f}
+  .hero-status.terverifikasi{background:#e8f6ee;border-color:#b9e3cb;color:#186b3c}
+  .hero-status.ditolak,.hero-status.dibatalkan{background:#fdecea;border-color:#f5c6c2;color:#8c2b20}
+
+  /* LANGKAH PENDAFTARAN — tiga titik: Daftar, Bayar, Terverifikasi. */
+  .langkah{
+    margin:14px 16px 0;padding:14px 10px 12px;
+    display:flex;align-items:flex-start;
+    border:1px solid var(--fiber-100);border-radius:var(--radius);
+    background:#fff;box-shadow:var(--shadow-kartu);
+  }
+  .langkah .titik{
+    position:relative;flex:1 1 0;min-width:0;padding:0 2px;
+    display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
+  }
+  /* Garis penghubung digambar dari pusat satu titik ke pusat berikutnya. */
+  .langkah .titik::before{
+    content:"";position:absolute;top:13px;left:50%;width:100%;height:2px;
+    background:var(--fiber-100);z-index:0;
+  }
+  .langkah .titik:last-child::before{content:none}
+  .langkah .titik.selesai::before{background:var(--hijau)}
+  .langkah .lingkaran{
+    position:relative;z-index:1;flex:0 0 auto;
+    width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--fiber-100);color:var(--fiber-600);
+    font-size:.72rem;font-weight:800;
+  }
+  .langkah .titik.selesai .lingkaran{background:var(--hijau);color:#fff}
+  .langkah .titik.kini .lingkaran{background:var(--accent);color:var(--accent-teks)}
+  .langkah .nama{position:relative;z-index:1;font-size:.66rem;font-weight:600;color:var(--muted);line-height:1.35}
+  .langkah .titik.selesai .nama,.langkah .titik.kini .nama{color:var(--fiber-800);font-weight:700}
+
+  /* TIKET.
+
+     Aturan .tiket/.barcode yang dulu ada di sini sudah dihapus: sejak tiket
+     menjadi satu kartu PER PENDAFTARAN, kartunya digambar server sebagai PNG
+     (App\Services\Pld2026TiketGambar) dan tidak ada lagi elemen HTML yang
+     memakai kelas-kelas itu. Aturannya kini tinggal di pembayaran.blade.php,
+     tempat satu-satunya tiket dirender. */
+
+  /* ARISAN INFO — baris label/nilai untuk data hari-H dan kehadiran. */
+  .baris-info{
+    display:flex;justify-content:space-between;gap:12px;
+    padding:8px 0;border-bottom:1px dashed var(--fiber-100);
+    font-size:.8rem;line-height:1.55;
+  }
+  .baris-info:last-child{border-bottom:none}
+  .baris-info .label{color:var(--muted);flex:0 0 auto}
+  .baris-info .nilai{font-weight:600;text-align:right;min-width:0}
+
+  /* Belum ditetapkan panitia. Ditampilkan apa adanya, bukan dikosongkan —
+     pendaftar berhak tahu bahwa informasinya memang belum ada, bukan lupa
+     dimuat. */
+  .belum-ada{
+    display:block;padding:10px 12px;border-radius:9px;text-align:center;
+    background:var(--fiber-50);border:1px dashed var(--fiber-200);
+    font-size:.75rem;color:var(--fiber-600);line-height:1.6;
+  }
+
+  /* LENCANA KECIL — kehadiran peserta, penerima kit. */
+  .lencana{
+    display:inline-block;padding:2px 8px;border-radius:999px;
+    font-size:.63rem;font-weight:700;vertical-align:middle;
+  }
+  .lencana-hadir{background:#e8f6ee;color:#186b3c}
+  .lencana-belum{background:var(--fiber-50);color:var(--fiber-600);border:1px solid var(--fiber-100)}
+  .lencana-kit{background:#fff4e0;color:#8a5a00}
+
+  /* RINCIAN TERLIPAT — biaya tetap bisa diperiksa, tapi tidak lagi
+     mendominasi halaman yang sudah selesai dibayar. */
+  .rincian{margin-top:10px}
+  .rincian summary{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:7px 0;cursor:pointer;list-style:none;
+    font-size:.77rem;font-weight:700;color:var(--fiber-800);
+  }
+  .rincian summary::-webkit-details-marker{display:none}
+  .rincian summary::after{content:"\25BE";color:var(--fiber-600);font-size:.7rem;transition:transform .15s}
+  .rincian[open] summary::after{transform:rotate(180deg)}
+  .rincian .isi{border-top:1px dashed var(--fiber-100);padding-top:4px}
+
+  /* KARTU DAFTAR PENDAFTARAN (halaman akses) — diwarnai per status. */
+  .kartu-pendaftaran.terverifikasi{border-color:#b9e3cb;background:#f4fbf7}
+  .kartu-pendaftaran.ditolak,.kartu-pendaftaran.dibatalkan{border-color:#f5c6c2;background:#fef7f6}
+  .kartu-pendaftaran .siap{
+    display:inline-flex;align-items:center;gap:6px;margin-top:7px;
+    font-size:.77rem;font-weight:700;color:#186b3c;
+  }
+  .kartu-pendaftaran .siap svg{width:14px;height:14px;flex:0 0 auto}
+
+  /* ---------------------------------------------------------------
+     MODAL FAQ
+     ---------------------------------------------------------------
+     Dipakai di setiap halaman, karena tautan "FAQ" ada di header. Ditulis
+     tanpa pustaka apa pun supaya tetap bekerja walau skrip halaman gagal
+     dimuat. */
+  .modal{
+    position:fixed;inset:0;z-index:60;
+    padding:16px;
+    background:rgba(38,12,64,.55);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  /* `hidden` di markup jadi penentu tampil/tidaknya — tidak ada kelas terpisah
+     yang bisa bentrok dengannya. */
+  .modal[hidden]{display:none}
+  .modal-kartu{
+    max-width:480px;margin:34px auto 16px;
+    padding:16px;
+    background:var(--fiber-50);
+    border-radius:var(--radius);
+    box-shadow:0 24px 60px rgba(40,10,70,.35);
+  }
+  .modal-kepala{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+    margin-bottom:14px;
+  }
+  .modal-kepala .tanda{
+    font-size:.6rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--purple-teks);
+  }
+  .modal-kepala h2{font-size:1.02rem;font-weight:800;margin:5px 0 0;color:var(--purple-teks);line-height:1.35}
+  .modal-tutup{
+    width:36px;height:36px;flex:0 0 auto;padding:0;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    background:#fff;border:1px solid var(--fiber-100);border-radius:11px;
+    color:var(--fiber-800);
+  }
+  .modal-tutup:hover{background:var(--fiber-100)}
+  .modal-tutup svg{width:15px;height:15px;display:block}
+  /* Latar halaman tidak ikut menggulir selama modal terbuka. */
+  body.modal-terbuka{overflow:hidden}
+
+  /* DAFTAR FAQ — dipakai di dalam modal. */
+  .daftar-faq{display:flex;flex-direction:column;gap:9px}
+  .faq-item{
+    background:#fff;border-radius:13px;overflow:hidden;
+    box-shadow:0 2px 8px rgba(107,74,43,.07);
+  }
+  .faq-item summary{
+    padding:13px 14px;cursor:pointer;list-style:none;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:.78rem;font-weight:700;color:var(--dark);line-height:1.45;
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary .tanda-buka{
+    color:var(--purple-2);font-size:1.1rem;font-weight:700;flex:0 0 auto;
+    transition:transform .25s ease;line-height:1;
+  }
+  .faq-item[open] summary .tanda-buka{transform:rotate(45deg)}
+  .faq-item .jawab{
+    padding:0 14px 13px;font-size:.74rem;color:var(--fiber-800);line-height:1.75;
+  }
+  .faq-item .jawab strong{color:var(--dark)}
+</style>
+
+
+  <style>
+  /* Lebar halaman panitia. Ditulis tanpa media query — lihat catatan di atas. */
+  .main-container{max-width:1180px}
+
+  /* ---------------------------------------------------------------------
+     Kisi utama: formulir di kiri, ringkasan di kanan.
+
+     Dipakai langkah KONFIRMASI dan SELESAI saja. Langkah formulir tidak lagi
+     memakainya: di sana ringkasannya pindah ke bilah lengket di bawah, supaya
+     tidak ada satu pun kolom yang hanya bisa dibaca setelah menggulir.
+     ---------------------------------------------------------------------
+     minmax(0, 1fr), bukan 1fr, dan JANGAN overflow:hidden di mana pun.
+     Kolom grid dengan `1fr` polos memakai lebar minimum kontennya, sehingga
+     satu kolom isian yang panjang (mis. baris peserta) melebarkan kolomnya
+     melewati layar dan memaksa gulir mendatar. minmax(0, …) mematikan batas
+     minimum itu.
+
+     overflow:hidden memang menyembunyikan gejala gulir mendatar, tetapi ia
+     menjadikan elemennya scroll container — dan itu mematikan position:sticky
+     pada header yang sengaja dipasang layout, DAN pada bilah lengket di bawah.
+     --------------------------------------------------------------------- */
+  .ots-kisi{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:16px;
+    align-items:start;
+  }
+  .ots-sisi{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+  /* Dua kolom hanya kalau layarnya benar-benar cukup. Ambangnya 900px supaya
+     sama dengan ambang "kartu mengambang" milik layout — kalau berbeda,
+     halaman ini akan melebar sendirian pada lebar yang masih memakai
+     tata letak ponsel.
+
+     KOLOM KANAN DIPATOK LEBARNYA, bukan dibiarkan sebanding. Di langkah
+     konfirmasi kolom itu memuat seluruh alur bayar — total yang dibacakan,
+     pilihan cara bayar, QRIS, dan kolom nominal — dan ukuran yang berubah
+     mengikuti lebar layar membuat ketiganya berpindah tempat setiap kali
+     halaman dibuka di perangkat berbeda. Angka bulat yang muat di tablet juga
+     membuat kolom kiri (data pendaftar, yang jarang dibaca ulang) tetap punya
+     sisa lebar yang cukup. */
+  @media (min-width:900px){
+    .ots-kisi{grid-template-columns:minmax(0,1fr) minmax(0,410px);gap:20px}
+  }
+
+  /* Kartu ringkasan yang mengikuti guliran di layar lebar. Di layar sempit ia
+     mengalir biasa — layar ponsel tidak cukup tinggi untuk memaksanya. */
+  @media (min-width:900px){
+    .ots-lengket{position:sticky;top:14px}
+  }
+
+  /* ---------------------------------------------------------------------
+     KISI DUA KOLOM UNTUK KOLOM ISIAN PENDEK
+     ---------------------------------------------------------------------
+     Email dengan WhatsApp, Donasi dengan Kontribusi. Pasangan-pasangan ini
+     selalu diisi berdampingan, dan menumpuknya vertikal hanya menambah tinggi
+     halaman tanpa menambah keterbacaan.
+     --------------------------------------------------------------------- */
+  .ots-dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:560px){
+    .ots-dua{grid-template-columns:minmax(0,1fr)}
+  }
+
+  /* ---------------------------------------------------------------------
+     STRIP PANITIA
+     ---------------------------------------------------------------------
+     Menggantikan kartu "Panitia" yang memakan tinggi layar untuk empat baris
+     daftar. Yang perlu diketahui panitia saat bekerja hanya tiga: siapa yang
+     tercatat, unit mana yang akan dipakai, dan bagaimana keluar. Sisanya
+     pindah ke modal bantuan di balik tombol "?".
+     --------------------------------------------------------------------- */
+  .ots-strip{
+    display:flex;align-items:center;gap:11px;flex-wrap:wrap;
+    padding:10px 13px;margin:14px;
+    border:1px solid var(--fiber-200);border-radius:14px;background:#fff;
+  }
+  .ots-strip .inisial{
+    flex:0 0 auto;width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--purple-teks);color:#fff;
+    font-weight:800;font-size:.82rem;letter-spacing:.3px;
+  }
+  .ots-strip .siapa{flex:1 1 160px;min-width:0}
+  .ots-strip .siapa b{
+    display:block;font-size:.88rem;color:var(--dark);line-height:1.25;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .ots-strip .siapa small{font-size:.71rem;color:var(--muted)}
+  .ots-strip .aksi{display:flex;gap:7px;align-items:center;flex:0 0 auto}
+
+  /* Cip unit. Warnanya berubah saat unit harus dipilih manual — itu satu-satunya
+     keadaan yang perlu terlihat dari seberang meja. */
+  .ots-cip{
+    font-size:.72rem;font-weight:700;padding:5px 10px;border-radius:999px;
+    background:var(--fiber-100);color:var(--fiber-800);white-space:nowrap;
+  }
+  .ots-cip.ragu{background:var(--accent);color:var(--accent-teks)}
+
+  /* Tombol kecil di dalam strip. .btn milik layout selebar penuh, dan di sini
+     itu akan mendorong nama panitia keluar dari layar. */
+  .btn-kecil{
+    width:auto;display:inline-block;
+    padding:7px 12px;border-radius:9px;
+    border:1px solid var(--fiber-200);background:#fff;color:var(--fiber-800);
+    font-family:inherit;font-size:.75rem;font-weight:700;cursor:pointer;
+    text-decoration:none;text-align:center;line-height:1.2;
+  }
+  .btn-kecil:hover{border-color:var(--fiber-600)}
+  .btn-kecil.bulat{
+    width:30px;height:30px;padding:0;border-radius:50%;
+    display:grid;place-items:center;font-size:.8rem;
+  }
+  /* Satu tombol kecil yang dinaikkan derajatnya: aksi yang paling sering
+     ditekan di halamannya. Dipakai "Daftarkan berikutnya" di halaman selesai,
+     yang sebelumnya tampil persis sama dengan tombol "Keluar" di sebelahnya.
+
+     Sengaja ditulis sebagai kelas TAMBAHAN pada .btn-kecil, bukan sebagai
+     pemakaian .btn-utama: .btn-utama selebar kolom dan setinggi 50px, dan di
+     dalam strip ia akan mendorong nama panitia keluar dari layar. */
+  .btn-kecil.aksen{
+    background:var(--accent);border-color:var(--accent);
+    color:var(--accent-teks);font-weight:800;
+  }
+  .btn-kecil.aksen:hover{filter:brightness(1.04);border-color:var(--accent)}
+
+  /* Tombol nominal cepat di halaman ini duduk DI DALAM kolom donasi, bukan
+     di atas kedua kolom seperti di formulir online. Jaraknya karena itu
+     dirapatkan ke kolom di atasnya, dan margin bawahnya dihapus — yang di
+     bawahnya sekarang teks bantuan, bukan kolom lain. */
+  #donasi-cepat{margin:7px 0 0}
+  #donasi-cepat button{padding:8px 6px;font-size:.75rem}
+
+  /* ---------------------------------------------------------------------
+     BILAH AKSI LENGKET
+     ---------------------------------------------------------------------
+     Ringkasan berjalan dan tombol "Lanjutkan" duduk di dasar LAYAR, bukan di
+     dasar DOKUMEN. Perbedaannya seluruh gunanya berkas ini: tombol yang berada
+     di dasar dokumen hanya bisa ditekan setelah menggulir melewati seluruh
+     formulir, dan di depan antrean itu satu gerakan yang terjadi puluhan kali
+     sehari.
+
+     sticky (bukan fixed) dipilih supaya bilahnya berhenti sendiri di ujung
+     formulir dan tidak menutupi tombol keluar maupun kaki halaman.
+     --------------------------------------------------------------------- */
+  .ots-bilah{
+    position:sticky;bottom:0;z-index:30;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    margin:16px;padding:10px 13px;
+    border:1px solid var(--fiber-200);border-radius:14px;
+    background:rgba(255,255,255,.97);
+    box-shadow:0 -4px 18px rgba(17,17,17,.09);
+  }
+  /* backdrop-filter hanya pemanis; latarnya sudah nyaris pekat, jadi
+     peramban yang tidak mendukungnya tidak kehilangan apa pun. */
+  @supports (backdrop-filter:blur(6px)){
+    .ots-bilah{background:rgba(255,255,255,.86);backdrop-filter:blur(6px)}
+  }
+
+  .ots-bilah .angka{
+    flex:1 1 auto;min-width:0;
+    display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;
+    font-size:.76rem;color:var(--muted);
+  }
+  .ots-bilah .angka b{color:var(--dark);font-variant-numeric:tabular-nums}
+  .ots-bilah .angka .total b{font-size:1.02rem;font-weight:800}
+  .ots-bilah .angka .total{color:var(--purple-teks);font-weight:600}
+  .ots-bilah .aksi{display:flex;gap:8px;flex:0 0 auto;flex-wrap:wrap}
+
+  /* Di layar sempit tombolnya turun ke barisnya sendiri, dan tetap selebar
+     kolom — sasaran sentuh jangan sampai mengecil justru di perangkat yang
+     paling sering dipakai di meja. */
+  @media (max-width:640px){
+    .ots-bilah .aksi{flex:1 1 100%}
+    .ots-bilah .aksi .btn-utama{flex:1 1 auto}
+  }
+
+  .ots-bilah .petunjuk{
+    flex:1 1 100%;margin:0;font-size:.68rem;color:var(--muted);
+    display:flex;align-items:center;gap:5px;
+  }
+
+  /* Di layar sempit baris pintasan disembunyikan.
+
+     Bukan karena isinya tidak berguna, melainkan karena ia memakan satu baris
+     penuh tinggi bilah lengket — dan bilah lengket menutupi bagian bawah
+     formulir selama digulir. Di ponsel, satu baris itu jauh lebih mahal
+     daripada di tablet: pintasannya sudah dicetak di halaman lain (tombol "?"
+     dan modal bantuan), sedangkan ruang layarnya tidak bisa didapat kembali. */
+  @media (max-width:640px){
+    .ots-bilah .petunjuk{display:none}
+  }
+
+  /* Kolom isian yang diletakkan tepat di balik bilah lengket — karena fokus
+     dari papan tik, bukan karena digulir sendiri — cukup diberi tahu bahwa
+     ada bilah setinggi itu di bawahnya, supaya peramban menggulirnya ke atas
+     bilah alih-alih ke baliknya. */
+  .field, .ots-peserta{scroll-margin-bottom:96px}
+
+  /* ---------------------------------------------------------------------
+     KOLOM YANG BELUM TERISI
+     ---------------------------------------------------------------------
+     Halaman ini memakai .galat di markup-nya sejak lama, tetapi aturannya
+     TIDAK PERNAH ADA di mana pun — .galat hanya didefinisikan di dalam
+     <style> milik pendaftaran.blade.php, dan halaman on-the-spot tidak
+     memanggil berkas itu. Akibatnya setiap pesan galat server tampil sebagai
+     teks polos tanpa warna, tanpa ukuran, dan tanpa jarak — praktis tidak
+     terbaca sebagai galat di depan antrean.
+
+     Aturannya disalin dari pendaftaran.blade.php supaya kedua formulir di
+     modul ini menandai kesalahan dengan cara yang sama.
+     --------------------------------------------------------------------- */
+  .field.salah input,
+  .field.salah select{border-color:var(--merah)}
+  .field.salah input:focus,
+  .field.salah select:focus{box-shadow:0 0 0 3px rgba(192,57,43,.14)}
+  .ots-peserta.salah input{border-color:var(--merah)}
+  .galat{
+    font-size:.71rem;font-weight:600;color:var(--merah);
+    margin:5px 0 0;line-height:1.5;
+  }
+
+  /* Ringkasan di kepala formulir: APA saja yang belum diisi, sekaligus.
+     Satu kolom yang ditandai merah hanya berguna kalau kolomnya terlihat di
+     layar; di formulir sepanjang ini ia sering berada di bawah lipatan, dan
+     panitia menekan "Lanjutkan" berulang kali tanpa tahu apa yang kurang. */
+  .ringkas-galat{
+    margin:0 0 14px;padding:12px 14px;
+    border:1.5px solid var(--merah);border-radius:12px;
+    background:#fdf3f2;
+  }
+  .ringkas-galat[hidden]{display:none}
+  .ringkas-galat b{
+    display:block;font-size:.82rem;color:var(--merah);margin-bottom:7px;
+  }
+  .ringkas-galat ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+  /* Tiap butir bisa diketuk untuk melompat ke kolomnya — daripada mencarinya
+     sendiri dengan mata sambil menggulir. */
+  .ringkas-galat button{
+    display:block;width:100%;text-align:left;
+    padding:5px 8px;border:none;border-radius:8px;background:none;
+    font-family:inherit;font-size:.78rem;font-weight:600;
+    color:var(--fiber-800);cursor:pointer;
+  }
+  .ringkas-galat button:hover{background:rgba(192,57,43,.08);text-decoration:underline}
+
+  /* Keterangan di samping tombol yang dinonaktifkan. Tombol mati tanpa
+     penjelasan membuat panitia menekannya berulang kali; satu baris kecil
+     yang menyebut jumlah kolom yang kurang sudah cukup menjawab "kenapa?". */
+  .tombol-terkunci{
+    margin:0;font-size:.72rem;color:var(--merah);font-weight:600;
+    flex:1 1 100%;line-height:1.4;
+  }
+  .tombol-terkunci[hidden]{display:none}
+  .btn-utama[disabled]{opacity:.45;cursor:not-allowed}
+  .btn-utama[disabled]:hover{filter:none}
+  .ots-bilah kbd{
+    font-family:inherit;font-size:.66rem;font-weight:700;
+    padding:1px 5px;border-radius:5px;
+    background:var(--fiber-100);border:1px solid var(--fiber-200);color:var(--fiber-800);
+  }
+
+  /* ---------------------------------------------------------------------
+     UBIN INFORMASI (modal peringatan)
+     ---------------------------------------------------------------------
+     Menggantikan daftar bernomor berisi paragraf panjang. Yang dibaca panitia
+     di depan antrean adalah JUDULNYA; penjelasannya hanya dibaca sekali di
+     awal hari. Karena itu tiap butir dipisah jadi kotaknya sendiri dengan
+     judul tebal satu baris di atas satu baris keterangan.
+     --------------------------------------------------------------------- */
+  .ots-ubin{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ots-ubin li{
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;
+    padding:10px 12px;border-radius:11px;
+    background:var(--fiber-50);border:1px solid var(--fiber-100);
+  }
+  .ots-ubin .ikon{font-size:1.02rem;line-height:1.3}
+  .ots-ubin b{display:block;font-size:.85rem;color:var(--dark);line-height:1.35}
+  .ots-ubin .ket{font-size:.75rem;color:var(--muted);line-height:1.45;display:block}
+
+  /* ---------------------------------------------------------------------
+     PETA UJUNG KODE UNIK
+     ---------------------------------------------------------------------
+     Sebelumnya sebuah kalimat: "ARC/CMH/CMB/UBR berakhiran 050, DPK 051, …".
+     Dibaca sambil berdiri, kalimat itu harus diurai; barisan cip di bawah ini
+     cukup dipindai sekali lihat.
+     --------------------------------------------------------------------- */
+  .ots-peta{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .ots-peta span{
+    font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:999px;
+    background:#fff;border:1px solid var(--fiber-200);color:var(--dark);
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+
+  /* ---------------------------------------------------------------------
+     TOMBOL BERSEGMEN
+     ---------------------------------------------------------------------
+     Untuk pilihan dua nilai yang sering dipakai (kategori peserta). Dua baris
+     radio masing-masing setinggi satu baris teks memakan dua kali lipat tinggi
+     untuk informasi yang sama.
+     --------------------------------------------------------------------- */
+  .ots-segmen{
+    display:inline-flex;gap:3px;padding:3px;
+    border-radius:12px;background:var(--fiber-100);
+  }
+  .ots-segmen label{position:relative;cursor:pointer;margin:0}
+  .ots-segmen input{position:absolute;opacity:0;width:0;height:0}
+  .ots-segmen span{
+    display:block;padding:8px 16px;border-radius:9px;
+    font-size:.82rem;font-weight:700;color:var(--muted);
+    line-height:1.3;text-align:center;
+    transition:background .12s,color .12s;
+  }
+  /* Sejak redaksinya menjadi "Eksternal Sekolah Rabbani", labelnya tidak lagi
+     muat sebaris di layar sempit. `white-space:nowrap` yang dulu dipakai di
+     sini karena itu DIBUANG: dengan nowrap, labelnya bukannya turun ke baris
+     kedua melainkan meluber keluar kotaknya, dan justru di ponsel — tempat
+     kotak itu paling sempit. */
+  .ots-segmen input:checked + span{
+    background:#fff;color:var(--purple-teks);
+    box-shadow:0 1px 3px rgba(17,17,17,.14);
+  }
+  /* Fokus papan tik harus terlihat: radio-nya sendiri tak terlihat. */
+  .ots-segmen input:focus-visible + span{box-shadow:0 0 0 3px rgba(216,141,255,.35)}
+
+  /* Baris keterangan di bawah label segmen. Yang dibaca pendaftar dari
+     seberang meja adalah baris pertama; keterangan ini untuk panitia yang
+     perlu memastikan dirinya memilih kotak yang benar. */
+  .ots-segmen .sub{
+    display:block;margin-top:2px;
+    font-size:.68rem;font-weight:600;color:var(--muted);line-height:1.35;
+  }
+  .ots-segmen input:checked + span .sub{color:var(--purple-teks);opacity:.85}
+
+  /* ---------------------------------------------------------------------
+     BARIS PESERTA
+     --------------------------------------------------------------------- */
+  .ots-peserta{
+    display:flex;gap:8px;align-items:center;margin-bottom:7px;
+  }
+  .ots-peserta .nomor{
+    flex:0 0 auto;width:25px;height:25px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--fiber-100);color:var(--fiber-800);
+    font-size:.71rem;font-weight:700;
+  }
+  .ots-peserta input{flex:1 1 auto;min-width:0}
+
+  /* ---------------------------------------------------------------------
+     Angka yang harus dibacakan panitia ke pendaftar
+     --------------------------------------------------------------------- */
+  /* Nominal ini dibacakan dengan suara di depan antrean, dari layar yang
+     mungkin dilihat dari jarak satu meter. Ukurannya karena itu jauh lebih
+     besar daripada teks lain di halaman ini. */
+  .ots-total{
+    font-size:1.72rem;font-weight:800;letter-spacing:-.4px;
+    color:var(--dark);line-height:1.15;margin:2px 0 0;
+    font-variant-numeric:tabular-nums;
+  }
+  .ots-total-catatan{
+    font-size:.74rem;color:var(--muted);margin:5px 0 0;
+  }
+
+  /* Tiga digit terakhir dipisahkan supaya panitia bisa menunjuk ujungnya saat
+     menjelaskan ke pendaftar mengapa nominalnya bukan angka bulat. */
+  .ots-ujung{
+    background:var(--accent);color:var(--accent-teks);
+    padding:1px 5px;border-radius:5px;
+  }
+
+  /* ---------------------------------------------------------------------
+     Pilihan metode bayar
+     --------------------------------------------------------------------- */
+  .ots-metode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ots-metode label{
+    display:flex;flex-direction:column;gap:3px;
+    padding:13px 14px;cursor:pointer;
+    border:1.5px solid var(--fiber-200);border-radius:12px;
+    background:#fff;transition:border-color .15s,background .15s;
+  }
+  .ots-metode label:hover{border-color:var(--fiber-600)}
+  .ots-metode input{position:absolute;opacity:0;width:0;height:0}
+  /* :has() dipakai supaya SELURUH kotak ikut tersorot, bukan hanya bundaran
+     radio di dalamnya — kotak yang bisa diklik harus terlihat seperti kotak
+     yang terpilih. */
+  .ots-metode label:has(input:checked){
+    border-color:var(--purple-teks);background:#faf5ff;
+    box-shadow:0 0 0 3px rgba(92,47,143,.10);
+  }
+  .ots-metode .nama{font-weight:700;font-size:.86rem;color:var(--dark)}
+  .ots-metode .ket{font-size:.72rem;color:var(--muted);line-height:1.35}
+
+  /* ---------------------------------------------------------------------
+     Gambar QRIS — ringkas di dalam panel, besar di dalam modal
+     ---------------------------------------------------------------------
+     Sebelumnya gambar 280x371 ini duduk di aliran halaman, dan tinggi itu
+     yang mendorong kolom nominal ke bawah layar. Di dalam panel kanan ia kini
+     hanya berupa cuplikan kecil sebagai penanda "ini yang akan dipindai",
+     sedangkan ukuran yang benar-benar bisa dipindai ada di modal di balik
+     tombol "Perbesar".
+
+     width/height pada <img> di view tetap ditulis: dengan begitu peramban
+     sudah tahu perbandingan sisinya sebelum gambarnya tiba, dan panelnya tidak
+     melompat tepat ketika panitia sedang menunjuknya.
+     --------------------------------------------------------------------- */
+  .ots-qris{
+    margin-top:13px;padding:13px;border-radius:12px;
+    background:var(--fiber-50);border:1px solid var(--fiber-200);
+    display:flex;gap:12px;align-items:center;
+  }
+  .ots-qris img{
+    flex:0 0 auto;width:104px;height:auto;display:block;
+    border-radius:8px;background:#fff;
+  }
+  .ots-qris .isi{flex:1 1 auto;min-width:0}
+  .ots-qris .ket{
+    margin:0 0 9px;font-size:.73rem;color:var(--muted);line-height:1.45;
+    text-align:left;
+  }
+
+  /* Gambar QRIS di dalam modal: sebesar yang muat di layar, karena inilah
+     satu-satunya tempat pendaftar benar-benar memindainya. */
+  .ots-qris-besar{
+    display:block;width:100%;max-width:320px;height:auto;
+    margin:0 auto;border-radius:12px;background:#fff;
+  }
+
+  /* ---------------------------------------------------------------------
+     PANEL KANAN — satu kartu lengket, tiga bagian
+     ---------------------------------------------------------------------
+     Judul bagian di dalam panel sengaja bukan <h2> apa adanya: ia tidak
+     membuka kartu tersendiri, hanya memisahkan tiga bagian di dalam satu
+     kartu. Ukurannya diturunkan supaya hierarkinya jujur — yang terbesar di
+     panel ini tetap angka yang dibacakan ke pendaftar.
+     --------------------------------------------------------------------- */
+  .ots-panel-judul{
+    font-size:.82rem;font-weight:800;letter-spacing:.02em;
+    text-transform:uppercase;color:var(--muted);
+    margin:20px 0 9px;padding-top:16px;
+    border-top:1px solid var(--fiber-200);
+  }
+  .ots-panel-judul:first-of-type{margin-top:16px}
+
+  /* Bilah aksi di dalam panel.
+
+     Di luar panel ia bilah lengket selebar halaman yang melayang di atas
+     isi. Di dalam panel, tugas itu sudah diambil alih panelnya sendiri:
+     kalau bilahnya tetap sticky di dalam sini, ia akan melayang naik-turun
+     di dalam kotak yang tidak bergerak — gerakan yang tidak menjelaskan
+     apa pun. Karena itu bingkai, bayangan, dan margin halamannya dilepas,
+     dan yang tersisa hanya garis pemisah tipis di atas tombolnya. */
+  #form-selesai .ots-bilah{
+    position:static;margin:18px 0 0;padding:14px 0 0;
+    border:0;border-top:1px solid var(--fiber-200);border-radius:0;
+    background:transparent;box-shadow:none;
+  }
+  @supports (backdrop-filter:blur(6px)){
+    #form-selesai .ots-bilah{background:transparent;backdrop-filter:none}
+  }
+  #form-selesai .ots-bilah .aksi{margin-top:10px}
+  #form-selesai .ots-bilah .aksi .btn-utama{width:100%}
+
+  /* ---------------------------------------------------------------------
+     PANEL CARA BAYAR — yang tampil mengikuti radio yang tercentang
+     ---------------------------------------------------------------------
+     Dipilih CSS, bukan skrip, dan itu disengaja: dengan begitu panel yang
+     benar sudah tampil sejak halaman selesai dirender, bukan sesudah skrip
+     sempat berjalan — jadi tidak ada kedipan "QRIS muncul lalu hilang" di
+     depan pendaftar, dan halaman tetap benar bila skripnya gagal dimuat.
+
+     Bawaannya KEDUA panel tampil, dan itu justru pengaman untuk peramban yang
+     belum mengenal :has(): menampilkan dua-duanya jauh lebih baik daripada
+     menampilkan tidak satu pun. Begitu :has() tersedia, hanya panel milik
+     radio yang tercentang yang tersisa.
+     --------------------------------------------------------------------- */
+  @supports  selector(:has(*)){
+    .ots-qris, .ots-tunai-catatan{display:none}
+    #form-selesai:has(input[name="metode"][value="qris"]:checked) .ots-qris{display:flex}
+    #form-selesai:has(input[name="metode"][value="tunai"]:checked) .ots-tunai-catatan{display:block}
+  }
+
+  /* ---------------------------------------------------------------------
+     ANGKA YANG BERUBAH MENURUT CARA BAYAR
+     ---------------------------------------------------------------------
+     Tunai tidak memakai kode unik (lihat Pld2026KodeUnik::tagihanUntukMetode),
+     jadi Rp 150.050 dan Rp 150.000 harus bisa bergantian di beberapa tempat
+     sekaligus: rincian tagihan, angka besar yang dibacakan, bantuan di bawah
+     kolom nominal, ringkasan bilah, dan modal konfirmasi.
+
+     Kedua angka dirender server, dan yang tampil dipilih CSS — bukan skrip.
+     Alasannya sama dengan panel QRIS/tunai di atas: angka yang dibacakan ke
+     pendaftar tidak boleh bergantung pada skrip yang kebetulan berhasil
+     berjalan. Skripnya sendiri tetap ada, tetapi hanya untuk mengurus nilai
+     awal kolom nominal dan perhitungan selisih.
+
+     Seperti panelnya, bawaannya KEDUA angka tampil bila :has() belum dikenal
+     — dua angka yang berdampingan mengundang pertanyaan, tetapi jauh lebih
+     baik daripada tidak ada angka sama sekali. */
+  /* Sengaja TIDAK ada aturan tampilan di luar blok @supports: elemen yang
+     menang harus kembali ke tampilan aslinya masing-masing — <li> tetap
+     list-item, <button> tetap inline-block selebar panelnya. Yang diatur di
+     sini hanya yang kalah, yaitu disembunyikan.
+
+     Dipilih dari <body>, bukan dari .ots-kisi: angka yang sama juga muncul di
+     modal "Perlihatkan ke pendaftar", dan modal itu duduk di luar kisi. */
+  @supports  selector(:has(*)){
+    body:has(input[name="metode"][value="qris"]:checked) .nilai-tunai{display:none}
+    body:has(input[name="metode"][value="tunai"]:checked) .nilai-qris{display:none}
+  }
+
+  /* ---------------------------------------------------------------------
+     Langkah-langkah alur, ditampilkan sebagai penanda posisi
+     --------------------------------------------------------------------- */
+  .ots-langkah{
+    display:flex;gap:6px;align-items:center;
+    font-size:.72rem;color:var(--muted);margin:0 0 14px;
+    flex-wrap:wrap;
+  }
+  .ots-langkah b{color:var(--purple-teks)}
+  .ots-langkah .pisah{opacity:.45}
+
+  /* ---------------------------------------------------------------------
+     Modal peringatan & konfirmasi
+     --------------------------------------------------------------------- */
+  .ots-modal{
+    position:fixed;inset:0;z-index:60;
+    display:grid;place-items:center;padding:18px;
+    background:rgba(17,17,17,.55);
+  }
+  .ots-modal[hidden]{display:none}
+  .ots-modal .kotak{
+    background:#fff;border-radius:16px;padding:22px;
+    width:100%;max-width:560px;
+    max-height:88vh;overflow-y:auto;
+    box-shadow:0 24px 60px rgba(0,0,0,.30);
+  }
+  .ots-modal h2{margin:0 0 10px;font-size:1.06rem;color:var(--dark)}
+  .ots-modal .aksi-modal{
+    display:flex;gap:9px;justify-content:flex-end;
+    margin-top:18px;flex-wrap:wrap;
+  }
+  .ots-modal .aksi-modal .btn-utama{flex:0 1 auto}
+  @media (max-width:520px){
+    .ots-modal .aksi-modal .btn-utama{flex:1 1 100%}
+  }
+
+  /* Daftar ringkas tanpa hiasan — dipakai modal bantuan panitia. */
+  .ots-ringkas{margin:0;padding-left:18px;font-size:.8rem;line-height:1.6;color:var(--dark)}
+  .ots-ringkas li{margin-bottom:6px}
+
+  /* ---------------------------------------------------------------------
+     Layar sempit
+     --------------------------------------------------------------------- */
+  @media (max-width:520px){
+    .ots-metode{grid-template-columns:minmax(0,1fr)}
+    .ots-total{font-size:1.45rem}
+    .ots-modal .kotak{padding:18px}
+    .ots-segmen{display:flex;width:100%}
+    .ots-segmen label{flex:1 1 0}
+    .ots-segmen span{text-align:center;padding:9px 10px}
+  }
+
+  /* Layar yang tidak lebih tinggi dari 640px (laptop kecil, tablet mendatar):
+     modal tidak boleh lebih tinggi dari layar, dan tombolnya harus tetap
+     terjangkau tanpa menggulir isi modal. */
+  @media (max-height:640px){
+    .ots-modal .kotak{max-height:92vh}
+  }
+</style>
+</head>
+<body>
+<div class="main-container">
+
+  <header>
+    <a class="merek" href="http://localhost/pld2026">
+      <img src="http://localhost/assets/images/pld2026/logo_all.png" alt="Palestine Day 2026">
+      <span class="teks">
+        <span class="baris-1">
+          <span class="nama">Palestine Day 2026</span>
+          <span class="bendera" aria-hidden="true"><i></i><i></i></span>
+        </span>
+        
+        <span class="sub">Panel Panitia</span>
+      </span>
+    </a>
+
+    <div class="menu-wrapper">
+      <button type="button" class="tombol-menu" aria-label="Buka menu"
+              aria-haspopup="true" aria-expanded="false" aria-controls="menu-utama">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav class="dropdown-menu" id="menu-utama">
+        <a class="utama" href="http://localhost/pld2026/pendaftaran">Daftar Sekarang</a>
+        <a href="http://localhost/pld2026/histori">Histori Pendaftaran</a>
+        
+        <a href="#" id="buka-faq" aria-haspopup="dialog">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  
+  
+  
+  
+
+
+
+  
+  <div class="page-head">
+    <span class="tanda">Panel Panitia</span>
+    <h1>Pendaftaran On The Spot</h1>
+    <p>
+      Untuk peserta yang datang langsung ke lokasi. Pendaftaran di sini
+      langsung tercatat lunas, hadir, dan sudah menerima kit.
+    </p>
+  </div>
+
+  
+  <div class="ots-strip">
+    <span class="inisial">T</span>
+
+    <span class="siapa">
+      <b>Tester Admin</b>
+      <small>Y20200110095</small>
+    </span>
+
+    
+          <span class="ots-cip">TK Depok · DPKTK</span>
+    
+    <span class="aksi">
+      <button type="button" class="btn-kecil bulat" id="btn-bantuan"
+              title="Bantuan &amp; sumber unit" aria-label="Bantuan">?</button>
+
+      
+      <form method="POST" action="http://localhost/pld2026/panitia/keluar" style="margin:0">
+        <input type="hidden" name="_token" value="tokenuji">        <button type="submit" class="btn-kecil">Keluar</button>
+      </form>
+    </span>
+  </div>
+
+  
+      <div class="kartu" style="margin-bottom:14px;border:1.5px solid var(--accent)">
+      <h2 style="margin:0 0 6px">Ada pendaftaran yang belum selesai</h2>
+      <p class="ket" style="margin-top:0">
+        Uji Lanjutan
+        — 1 peserta,
+        dimulai 29 minutes ago.
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <a class="btn btn-utama" style="flex:1 1 200px;text-decoration:none"
+           href="http://localhost/pld2026/pendaftaran-ots/PLD26EXTDPK202609270012">
+          Lanjutkan yang ini
+        </a>
+        <span class="ket" style="margin:0">
+          Mengisi formulir di bawah membuat pendaftaran <strong>baru</strong>.
+        </span>
+      </div>
+    </div>
+  
+  <form method="POST" action="http://localhost/pld2026/pendaftaran-ots" id="form-ots" novalidate>
+    <input type="hidden" name="_token" value="tokenuji">
+    
+    <div class="kartu">
+      <h2>Pendaftar</h2>
+
+      
+      <div class="ots-dua">
+        <div class="field ">
+          <label for="no_kontak">Nomor WhatsApp <span class="wajib">*</span></label>
+          
+          <input type="tel" name="no_kontak" id="no_kontak" value=""
+                 placeholder="08xxxxxxxxxx" autocomplete="tel" inputmode="tel"
+                 maxlength="25" required>
+          
+          <p class="bantuan" id="petunjuk-kontak" hidden></p>
+          <p class="bantuan">Nomor seluler diawali 08. Boleh 0813…, +62813…, atau 62813…</p>
+                  </div>
+
+        <div class="field ">
+          <label for="email">Email <span class="opsional">(opsional)</span></label>
+          <input type="email" name="email" id="email" value=""
+                 autocomplete="off" maxlength="150">
+                  </div>
+      </div>
+
+      
+      <details style="margin-top:9px">
+        <summary class="ket" style="cursor:pointer">
+          Kalau email dikosongkan, apa akibatnya?
+        </summary>
+        <p class="ket" style="margin:7px 0 0">
+          Pendaftaran <strong>tetap bisa dilanjutkan</strong>, tetapi pendaftar
+          <strong>tidak akan menerima informasi apa pun lewat email</strong>,
+          termasuk tiketnya. Sebutkan hal ini ke pendaftar sebelum melanjutkan,
+          dan pastikan nomor WhatsApp-nya benar — hanya lewat nomor itu panitia
+          bisa menghubunginya setelah acara.
+        </p>
+      </details>
+
+      <div class="field" style="margin-top:14px">
+        <span class="judul-field">Kategori Peserta <span class="wajib">*</span></span>
+
+        
+        <div class="ots-segmen" role="radiogroup" aria-label="Kategori peserta">
+          <label>
+            <input type="radio" name="kategori_peserta" value="eksternal"
+                   checked>
+            <span>
+              Eksternal Sekolah Rabbani
+              <small class="sub">Bukan warga sekolah</small>
+            </span>
+          </label>
+          <label>
+            <input type="radio" name="kategori_peserta" value="internal"
+                   >
+            <span>
+              Internal Sekolah Rabbani
+              <small class="sub">Siswa atau warga sekolah</small>
+            </span>
+          </label>
+        </div>
+
+        <p class="bantuan">
+          Bawaannya Eksternal. Pilih Internal hanya bila pendaftar memang siswa
+          Sekolah Rabbani.
+        </p>
+              </div>
+
+      <div class="field" style="margin-top:16px">
+        <span class="judul-field">Peserta <span class="wajib">*</span></span>
+
+        
+        <div id="wadah-peserta">
+                      <div class="ots-peserta">
+              <span class="nomor">1</span>
+              <input type="text" name="peserta[0][nama_lengkap]"
+                     value="" placeholder="Nama lengkap"
+                     autocomplete="off" maxlength="150" required>
+              <button type="button" class="btn-hapus" title="Hapus peserta">×</button>
+            </div>
+                  </div>
+
+        <button type="button" class="btn-tambah" id="btn-tambah-peserta">+ Tambah peserta</button>
+        <p class="bantuan">
+          Maksimal <strong>5</strong> peserta, tersisa
+          <strong id="teks-sisa">4</strong>.
+          Tekan <strong>Enter</strong> di kolom nama untuk menambah baris berikutnya.
+        </p>
+                      </div>
+    </div>
+
+    
+    
+    
+    <div class="kartu" style="margin-top:14px">
+      <h2>Biaya &amp; Donasi</h2>
+
+      
+      <p class="ket" style="margin:0 0 10px">
+        <strong id="hitung-jumlah">1</strong> peserta ×
+        Rp 15.000 =
+        <strong id="hitung-biaya">Rp 15.000</strong>
+      </p>
+
+      <div class="ots-dua">
+        <div class="field ">
+          <label for="donasi">Donasi Palestine Day <span class="wajib">*</span></label>
+          <input type="text" name="donasi" id="donasi" value=""
+                 inputmode="numeric" autocomplete="off" data-uang required>
+
+          
+                      <div class="nominal-cepat" id="donasi-cepat">
+                              <button type="button" data-donasi="25000">
+                  Rp 25.000
+                </button>
+                              <button type="button" data-donasi="50000">
+                  Rp 50.000
+                </button>
+                              <button type="button" data-donasi="100000">
+                  Rp 100.000
+                </button>
+                          </div>
+          
+          <p class="bantuan">Minimal Rp 1. Boleh ditulis 100000 atau 100.000.</p>
+                  </div>
+
+        <div class="field ">
+          <label for="operasional">Kontribusi operasional <span class="opsional">(opsional)</span></label>
+          <input type="text" name="operasional" id="operasional" value=""
+                 inputmode="numeric" autocomplete="off" data-uang>
+                  </div>
+      </div>
+
+      
+    </div>
+
+    
+    <div class="kartu" style="margin-top:14px">
+      <h2>Pernyataan</h2>
+
+      <div class="ots-dua">
+        <label style="display:flex;gap:9px;align-items:flex-start">
+          <input type="checkbox" name="setuju_kebenaran" value="1"
+                 checked required>
+          <span style="font-size:.8rem">Data sudah benar sesuai keterangan pendaftar.</span>
+        </label>
+
+        <label style="display:flex;gap:9px;align-items:flex-start">
+          <input type="checkbox" name="setuju_dokumentasi" value="1"
+                 checked required>
+          <span style="font-size:.8rem">Pendaftar menyetujui dokumentasi kegiatan.</span>
+        </label>
+      </div>
+
+                </div>
+
+    
+    <div class="ringkas-galat" id="ringkas-galat" hidden>
+      <b id="ringkas-galat-judul">Masih ada yang belum diisi</b>
+      <ul id="ringkas-galat-daftar"></ul>
+    </div>
+
+    
+    <div class="ots-bilah">
+      <p class="angka">
+        <span><b id="ringkas-jumlah">1</b> peserta</span>
+        <span>Biaya <b id="ringkas-biaya">Rp 15.000</b></span>
+        <span>Donasi <b id="ringkas-donasi">Rp 0</b></span>
+        <span>Kontribusi <b id="ringkas-operasional">Rp 0</b></span>
+        <span class="total">Perkiraan total <b id="ringkas-total">Rp 15.000</b></span>
+      </p>
+
+      <div class="aksi">
+        <button type="button" class="btn btn-kecil" id="btn-ingat">Peringatan</button>
+        
+        <button type="submit" class="btn btn-utama" id="btn-lanjut">Lanjutkan ke Konfirmasi</button>
+      </div>
+
+      <p class="tombol-terkunci" id="tombol-terkunci" hidden></p>
+
+      <p class="petunjuk">
+        <span><kbd>Enter</kbd> di kolom nama menambah peserta</span>
+        <span>· <kbd>Ctrl</kbd>+<kbd>Enter</kbd> lanjut</span>
+        <span>· <kbd>Esc</kbd> menutup peringatan</span>
+      </p>
+    </div>
+  </form>
+
+  
+  <div class="ots-modal" id="modal-ingat" >
+    <div class="kotak">
+      <h2>Sebelum melayani pendaftar</h2>
+
+      <ul class="ots-ubin">
+        <li>
+          <span class="ikon" aria-hidden="true">💳</span>
+          <span>
+            <b>Dua cara bayar: QRIS atau Tunai</b>
+            <span class="ket">
+              Keduanya sah, dan pilihannya masih bisa diganti di layar
+              konfirmasi — jadi belum perlu diputuskan sekarang.
+            </span>
+          </span>
+        </li>
+
+        <li>
+          <span class="ikon" aria-hidden="true">🔢</span>
+          <span>
+            <b>Nominal tidak bulat, dan itu disengaja</b>
+            <span class="ket">
+              Tiga digit terakhir menandai unit pendaftar.
+              <strong>Wajib dibacakan utuh</strong> — kalau dibulatkan, uang
+              masuk tidak bisa dicocokkan dengan unitnya.
+            </span>
+
+            
+            <span class="ots-peta">
+              <span>ARC · CMH · CMB · UBR → 050</span>
+              <span>DPK → 051</span>
+              <span>RMB → 052</span>
+              <span>PWK → 053</span>
+              <span>SBG → 054</span>
+              <span>SMD → 055</span>
+            </span>
+          </span>
+        </li>
+
+        <li>
+          <span class="ikon" aria-hidden="true">👥</span>
+          <span>
+            <b>Maksimal 5 peserta per pendaftaran</b>
+            <span class="ket">Lebih dari itu, buat pendaftaran kedua.</span>
+          </span>
+        </li>
+
+        <li>
+          <span class="ikon" aria-hidden="true">✉️</span>
+          <span>
+            <b>Email diminta, tetapi tidak wajib</b>
+            <span class="ket">
+              Tanpa email, pendaftar <strong>tidak menerima tiketnya</strong>.
+              Sebutkan konsekuensi ini sebelum melanjutkan.
+            </span>
+          </span>
+        </li>
+
+        <li>
+          <span class="ikon" aria-hidden="true">🎁</span>
+          <span>
+            <b>Langsung lunas, hadir, dan kit diserahkan</b>
+            <span class="ket">
+              Pastikan kitnya benar-benar sudah diberikan sebelum menekan
+              tombol selesai di langkah terakhir.
+            </span>
+          </span>
+        </li>
+      </ul>
+
+      <div class="aksi-modal">
+        <button type="button" class="btn btn-utama" id="btn-ingat-mengerti">
+          Saya mengerti, mulai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+  <script>
+    (function () {
+      var kunci = "pld2026.ots.peringatan.Y20200110095";
+      var modal = document.getElementById('modal-ingat');
+
+      if (!modal) return;
+
+      try {
+        if (window.sessionStorage.getItem(kunci) === '1') modal.hidden = true;
+      } catch (e) {
+        // sessionStorage bisa dilarang (mode privat, cookie diblokir).
+        // Peringatannya cukup tetap terlihat — itu keadaan yang aman.
+      }
+    })();
+  </script>
+
+  
+  <div class="ots-modal" id="modal-bantuan" hidden>
+    <div class="kotak">
+      <h2>Bantuan</h2>
+
+      <ul class="ots-ringkas">
+        <li>
+          <strong>Unit kerja</strong> dibaca otomatis dari data kepegawaian
+          akun yang sedang masuk.
+                      Akun ini terbaca sebagai <strong>TK Depok
+            (DPKTK)</strong>, jadi bagian Unit tidak perlu diisi.
+                  </li>
+        <li>
+          Unit inilah yang menentukan <strong>tiga digit terakhir</strong>
+          nominal, dan digit itu yang memberi tahu unit pendaftar saat rekap.
+          Pilih unit yang benar, bukan yang terdekat.
+        </li>
+        <li>
+          <strong>Pintasan papan tik:</strong>
+          <kbd>Enter</kbd> di kolom nama menambah peserta,
+          <kbd>Ctrl</kbd>+<kbd>Enter</kbd> melanjutkan ke konfirmasi,
+          <kbd>Esc</kbd> menutup jendela ini.
+        </li>
+        <li>
+          Menutup tab di tengah pengisian <strong>tidak menghilangkan</strong>
+          pekerjaan: pendaftaran yang belum selesai muncul kembali di atas
+          formulir dan bisa dilanjutkan.
+        </li>
+      </ul>
+
+      <div class="aksi-modal">
+        <button type="button" class="btn btn-utama" id="btn-bantuan-tutup">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  
+      <div class="aksi" style="margin-top:26px">
+      <a class="btn btn-garis" href="http://localhost/pld2026">Kembali ke Halaman Utama</a>
+    </div>
+  
+  
+    <footer>
+    <div class="footer-isi">
+      <div class="footer-logo">
+        <img src="http://localhost/assets/images/pld2026/logo_all.png"
+             alt="Yayasan Rabbani Asyya, Sekolah Rabbani, SMP Rabbani, Sedekah Recehan, dan Palestine Day 2026">
+      </div>
+
+      <div class="footer-kanan">
+        <h4>Alamat</h4>
+        <p>Jln. A.H. Nasution No. 285, Pasanggrahan, Kec. Ujung Berung, Kota Bandung, Jawa Barat</p>
+
+        <h4>
+          <a href="https://wa.me/6285117795472" target="_blank" rel="noopener">Kontak : 0851-1779-5472</a>
+        </h4>
+        <p>
+          <a href="https://instagram.com/sekolahrabbani" target="_blank" rel="noopener">&#64;sekolahrabbani</a>
+        </p>
+      </div>
+    </div>
+
+    <p class="footer-bawah">
+      Diselenggarakan oleh <strong>Sekolah Rabbani</strong> berkolaborasi dengan <strong>Sedekah Recehan</strong>.
+    </p>
+  </footer>
+
+</div>
+
+
+<div class="modal" id="modal-faq" role="dialog" aria-modal="true"
+     aria-labelledby="modal-faq-judul" hidden>
+  <div class="modal-kartu">
+    <div class="modal-kepala">
+      <div>
+        <span class="tanda">Tanya Jawab</span>
+        <h2 id="modal-faq-judul">Pertanyaan yang Sering Diajukan</h2>
+      </div>
+      <button type="button" class="modal-tutup" aria-label="Tutup FAQ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+             stroke-linecap="round" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19"/>
+          <line x1="19" y1="5" x2="5" y2="19"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="daftar-faq">
+  <details class="faq-item">
+    <summary>Apakah peserta harus dari Sekolah Rabbani? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      Tidak. Peserta pembuatan Macrame Nuansa Palestina <strong>bukan hanya</strong>
+      dari Sekolah Rabbani — masyarakat umum juga bisa ikut bergabung.
+      Saat mendaftar, pilih kategori <strong>Internal</strong> bila Anda warga
+      Sekolah Rabbani, atau <strong>Eksternal</strong> bila dari luar.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Di mana saja kegiatan ini dilaksanakan? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      Di seluruh Sekolah Rabbani yang tersebar di wilayah Jawa Barat &amp; DKI Jakarta, yaitu di
+              <strong>Bandung, Depok, Jakarta, Purwakarta, Subang, dan Sumedang</strong>.
+            Unit tempat Anda mengikuti kegiatan dipilih saat mengisi formulir pendaftaran.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Kapan batas waktu pendaftaran berakhir? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+              Pendaftaran paling lambat
+        <strong>4 November 2026 pukul 14.00 WIB</strong>.
+        Setelah waktu itu, formulir pendaftaran ditutup otomatis.
+          </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Berapa biaya pendaftarannya? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      Biaya pendaftaran sebesar
+      <strong>Rp 15.000/peserta</strong>
+      (belum termasuk kode unik). Biaya ini dihitung per peserta, dan sudah mencakup
+      Kit Macrame serta konsumsi.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Apa saja yang didapat peserta? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      Setiap peserta mendapatkan:
+      <ol style="margin:6px 0 0;padding-left:18px">
+        <li>
+          <strong>Kit Macrame</strong> — pengait, 4 benang nuansa Palestina, wristband,
+          kerincing, rantai biji lada, dan barcode tutorial membuat gantungan macrame.
+        </li>
+        <li><strong>Konsumsi</strong> selama kegiatan.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Di mana mengambil Kit Macrame? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      <strong>Internal Sekolah Rabbani:</strong> kit akan diserahkan ke siswa Sekolah
+      Rabbani melalui <strong>Wali Kelas</strong>.
+      <br><br>
+      <strong>Eksternal Sekolah Rabbani:</strong> kit bisa diambil di unit Sekolah
+      Rabbani yang dipilih saat pendaftaran.
+      <br><br>
+      Unit ditentukan saat mengisi formulir, jadi pastikan pilihannya sudah benar.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Apa yang menarik dari kegiatan ini? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      Selain membuat macrame bersama keluarga, kegiatan ini juga kami ajukan ke
+      <strong>Museum Rekor Indonesia (MURI)</strong> sebagai kegiatan membuat gantungan
+      macrame terbanyak di Indonesia.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Apakah donasi sudah termasuk biaya pendaftaran? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      Belum — donasi <strong>terpisah</strong> dari biaya pendaftaran. Donasi diisi
+      sesuai kemampuan Anda, dan nantinya akan menambah besaran nominal yang dibayarkan.
+      Selain itu, kami juga membuka kesempatan bagi yang ingin berkontribusi untuk
+      operasional kegiatan Palestine Day 2026.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Donasi Palestine Day 2026 disalurkan untuk apa saja? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      <ol style="margin:6px 0 0;padding-left:18px">
+        <li>Bantuan pangan dan pendidikan untuk Palestina.</li>
+        <li>Beasiswa untuk anak guru/karyawan, yatim, dhuafa, dan berprestasi.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Bagaimana cara memeriksa status pendaftaran saya? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      Buka halaman <a href="http://localhost/pld2026/histori" style="color:var(--purple-teks);font-weight:700">Histori Pendaftaran</a>.
+      Masukkan nomor pendaftaran bersama email yang Anda pakai saat mendaftar, atau
+      cukup emailnya saja — nomor pendaftaran akan dikirimkan ke kotak masuk Anda.
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Belum bisa merajut, apakah tetap boleh ikut? <span class="tanda-buka">+</span></summary>
+    <div class="jawab">
+      Boleh. Kegiatan ini dipandu instruktur secara serentak dari awal, dan tujuannya
+      memang merajut bersama — bukan lomba keterampilan. Pemula justru bagian terbesar
+      dari peserta.
+    </div>
+  </details>
+</div>
+  </div>
+</div>
+
+<script>
+/* Modal FAQ — dipakai di setiap halaman. Ditulis tanpa dependensi dan tanpa
+   syarat apa pun pada markup halaman, supaya tetap bekerja walau skrip lain
+   gagal dimuat. */
+(function () {
+  'use strict';
+
+  var modal = document.getElementById('modal-faq');
+  var pembuka = document.getElementById('buka-faq');
+  if (!modal || !pembuka) return;
+
+  var tombolTutup = modal.querySelector('.modal-tutup');
+  var fokusSebelumnya = null;
+
+  function buka() {
+    // Simpan fokus asal supaya bisa dikembalikan saat modal ditutup — pembaca
+    // layar tidak terlempar ke awal halaman.
+    fokusSebelumnya = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('modal-terbuka');
+    if (tombolTutup) tombolTutup.focus();
+  }
+
+  function tutup() {
+    modal.hidden = true;
+    document.body.classList.remove('modal-terbuka');
+    if (fokusSebelumnya && typeof fokusSebelumnya.focus === 'function') {
+      fokusSebelumnya.focus();
+    }
+  }
+
+  pembuka.addEventListener('click', function (e) {
+    e.preventDefault();
+    buka();
+  });
+
+  if (tombolTutup) tombolTutup.addEventListener('click', tutup);
+
+  // Klik di latar gelap menutup; klik di dalam kartu tidak.
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) tutup();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) tutup();
+  });
+})();
+</script>
+
+<script>
+/* Menu header. Ditulis inline dan tanpa dependensi supaya tetap bekerja di
+   halaman mana pun yang memakai layout ini, termasuk saat halaman lain gagal
+   memuat skripnya sendiri. */
+(function () {
+  'use strict';
+
+  var tombol = document.querySelector('.tombol-menu');
+  var menu = document.querySelector('.dropdown-menu');
+  if (!tombol || !menu) return;
+
+  function tutup() {
+    menu.classList.remove('tampil');
+    tombol.setAttribute('aria-expanded', 'false');
+  }
+
+  tombol.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var terbuka = menu.classList.toggle('tampil');
+    tombol.setAttribute('aria-expanded', terbuka ? 'true' : 'false');
+  });
+
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) tutup();
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.menu-wrapper')) tutup();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') tutup();
+  });
+})();
+</script>
+
+<script>
+/* ======================================================================
+   SKRIP HALAMAN ON-THE-SPOT
+   ======================================================================
+   Ditulis tanpa pustaka apa pun, dan ditulis sebagai penguat — bukan
+   penopang. Yang di bawah ini hanya membuat halaman lebih cepat dipakai;
+   tidak ada aturan keselamatan yang bergantung padanya:
+
+     * Batas jumlah peserta ditegakkan ULANG di server (validasi
+       `peserta.max`), bukan hanya oleh tombol yang dinonaktifkan.
+     * Kewajiban catatan saat nominal berbeda ditegakkan ULANG di server,
+       bukan hanya oleh kotak yang dimunculkan di sini.
+     * Penjaga klik-ganda hanya mengurangi permintaan yang terkirim; yang
+       membuat penyelesaian idempoten adalah UPDATE bersyarat dan
+       insertOrIgnore di sisi server.
+     * Pintasan papan tik di bawah ini murni kenyamanan: formulir yang sama
+       tetap bisa diisi dan dikirim tanpa satu pun dari mereka.
+
+   Sikap itu disengaja: perangkat di meja pendaftaran bisa kehabisan baterai,
+   dan skrip di halaman ini tidak boleh menjadi satu-satunya yang menjaga
+   uang dan kit.
+   ====================================================================== */
+(function () {
+  'use strict';
+
+  var el = function (id) { return document.getElementById(id); };
+
+  /* ---------------------------------------------------------------
+     Angka rupiah: "150000" <-> "150.000"
+     --------------------------------------------------------------- */
+  function keAngka(teks) {
+    return parseInt(String(teks).replace(/[^0-9]/g, ''), 10) || 0;
+  }
+
+  function keRupiah(angka) {
+    return 'Rp ' + angka.toLocaleString('id-ID');
+  }
+
+  function pasangFormat(elInput) {
+    elInput.addEventListener('input', function () {
+      var angka = keAngka(elInput.value);
+      elInput.value = angka === 0 ? '' : angka.toLocaleString('id-ID');
+      elInput.dispatchEvent(new CustomEvent('uang-berubah', { bubbles: true }));
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     MODAL — peringatan, bantuan, dan konfirmasi
+     ---------------------------------------------------------------
+     Ketiganya memakai pola yang sama: sebuah <div class="ots-modal">
+     yang disembunyikan dengan atribut `hidden`. Yang berbeda hanya cara
+     membukanya, jadi penanganannya disatukan di sini.
+
+     Peringatan ditampilkan saat halaman baru dibuka, dan disembunyikan
+     sesudah panitia menekan "mengerti". Halaman yang kembali karena
+     validasi gagal tidak menampilkannya lagi (atribut hidden dirender
+     server) supaya isian yang sudah diketik tidak tertutup peringatan
+     yang sama.
+     --------------------------------------------------------------- */
+  function tutupModal(modal) {
+    if (modal) modal.hidden = true;
+  }
+
+  function modalTerbuka() {
+    return document.querySelector('.ots-modal:not([hidden])');
+  }
+
+  function pasangModal(id, idPembuka, idTombolTutup, saatDitutup) {
+    var modal = el(id);
+    if (!modal) return;
+
+    if (idPembuka && el(idPembuka)) {
+      el(idPembuka).addEventListener('click', function () { modal.hidden = false; });
+    }
+    if (idTombolTutup && el(idTombolTutup)) {
+      el(idTombolTutup).addEventListener('click', function () {
+        tutupModal(modal);
+        if (saatDitutup) saatDitutup();
+      });
+    }
+    // Klik di latar gelap menutup. Klik di dalam kotaknya tidak.
+    //
+    // Peringatan awal sengaja TIDAK ikut ditutup lewat latarnya: ia satu-satunya
+    // modal yang isinya wajib dibaca sekali, dan latar yang bisa ditekan membuat
+    // panitia baru melewatinya tanpa sengaja pada sentuhan pertama.
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal && modal.id !== 'modal-ingat') tutupModal(modal);
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     PERINGATAN AWAL — DIINGAT SUDAH DIBACA
+     ---------------------------------------------------------------
+     Penandanya ditulis saat panitia menekan "Saya mengerti", dan dibaca
+     oleh skrip kecil yang duduk tepat di bawah modalnya (lihat komentar di
+     sana). Dibaca di sini juga tidak ada gunanya: saat skrip ini berjalan,
+     modalnya sudah tersembunyi atau memang belum pernah ditutup.
+
+     Isi penandanya sengaja hanya "sudah pernah dibaca", bukan "jangan
+     tampilkan lagi hari ini", supaya perangkat yang dipinjamkan ke panitia
+     lain tetap memperlihatkannya kepada orang berikutnya.
+     --------------------------------------------------------------- */
+  var KUNCI_INGAT = "pld2026.ots.peringatan.Y20200110095";
+
+  function ingatPeringatan() {
+    try { window.sessionStorage.setItem(KUNCI_INGAT, '1'); } catch (e) { /* dilarang peramban */ }
+
+    // Fokus dipindahkan ke kolom pertama SESUDAH peringatannya tertutup.
+    // Sebelumnya tidak bisa: memindahkan fokus ke balik lapisan modal membuat
+    // tombol di dalamnya kehilangan fokus, dan Enter berikutnya mengirim
+    // formulir kosong.
+    if (formOts && el('no_kontak') && !el('no_kontak').value) el('no_kontak').focus();
+  }
+
+  pasangModal('modal-ingat', 'btn-ingat', 'btn-ingat-mengerti', ingatPeringatan);
+  pasangModal('modal-bantuan', 'btn-bantuan', 'btn-bantuan-tutup');
+  pasangModal('modal-konfirmasi', 'btn-perlihatkan', 'btn-konfirmasi-setuju');
+  pasangModal('modal-qris', 'btn-perbesar-qris', 'btn-qris-tutup');
+
+  /* -------------------------------------------------------------------
+     MODAL "PERLIHATKAN KE PENDAFTAR" — DIBUKA SEKALI SAAT LANGKAH DIMUAT
+     -------------------------------------------------------------------
+     Datanya memang harus dibaca pendaftar sebelum uang berpindah, jadi
+     menampilkannya sendiri di awal menghemat satu tekanan tombol di depan
+     antrean. Pembukaan itu TIDAK dikerjakan di sini melainkan di view:
+     modalnya dirender tanpa atribut `hidden`, kecuali saat halaman kembali
+     karena validasi gagal (`old()`) — di situ isian yang baru diketik
+     panitia justru yang harus terlihat.
+
+     Tidak ada peristiwa lain yang membukanya. Itu yang membuat keluhan
+     "modalnya muncul terus" berhenti: dulu mengganti metode bayar memuat
+     ulang seluruh halaman, jadi modal ini ikut terlahir kembali setiap
+     kali radio cara bayar disentuh. Sekarang metode berpindah tanpa
+     memuat ulang, dan yang tersisa hanyalah tombol "Perlihatkan ke
+     pendaftar" di panel kanan bila memang perlu diperlihatkan lagi. --}}
+
+  /* ---------------------------------------------------------------
+     PINTASAN PAPAN TIK
+     ---------------------------------------------------------------
+     Yang paling sering dilakukan panitia di depan antrean adalah mengetik
+     nama peserta beruntun. Karena itu Enter di kolom nama berarti "peserta
+     berikutnya", bukan "kirim formulir" — formulir ini terlalu panjang
+     untuk dikirim tanpa sengaja, dan satu kiriman tak sengaja di tengah
+     pengisian berarti pendaftaran setengah jadi yang harus dibatalkan.
+     --------------------------------------------------------------- */
+  var formOts = el('form-ots');
+
+  function pindahKolom(dari) {
+    if (!formOts) return;
+
+    var semua = formOts.querySelectorAll('input, select');
+    var isi = [];
+
+    for (var i = 0; i < semua.length; i++) {
+      var k = semua[i];
+      if (k.type === 'hidden' || k.type === 'checkbox' || k.type === 'radio') continue;
+      if (k.disabled || k.offsetParent === null) continue;
+      isi.push(k);
+    }
+
+    var pos = isi.indexOf(dari);
+    if (pos >= 0 && pos + 1 < isi.length) isi[pos + 1].focus();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var m = modalTerbuka();
+      if (m) { e.preventDefault(); tutupModal(m); }
+      return;
+    }
+
+    if (e.key !== 'Enter') return;
+
+    // Enter di dalam modal menjalankan tombol utamanya — sama dengan
+    // menekan tombol itu sendiri, bukan tindakan lain yang tersembunyi.
+    var terbuka = modalTerbuka();
+
+    if (terbuka) {
+      var utama = terbuka.querySelector('.btn-utama');
+      if (utama) { e.preventDefault(); utama.click(); }
+      return;
+    }
+
+    var t = e.target;
+
+    // Ctrl/Cmd+Enter mengirim formulir dari kolom mana pun.
+    if ((e.ctrlKey || e.metaKey) && formOts) {
+      e.preventDefault();
+      if (formOts.requestSubmit) formOts.requestSubmit();
+      else formOts.submit();
+      return;
+    }
+
+    if (!t || (t.tagName !== 'INPUT' && t.tagName !== 'SELECT')) return;
+
+    // Enter di baris nama peserta menambah baris berikutnya.
+    if (t.closest && t.closest('#wadah-peserta')) {
+      e.preventDefault();
+      var tambah = el('btn-tambah-peserta');
+      if (tambah && !tambah.disabled) tambah.click();
+      return;
+    }
+
+    if (t.tagName === 'INPUT' && (t.type === 'text' || t.type === 'tel' || t.type === 'email')) {
+      e.preventDefault();
+      pindahKolom(t);
+    }
+  });
+
+  /* ---------------------------------------------------------------
+     FOKUS OTOMATIS
+     ---------------------------------------------------------------
+     Hanya dilakukan kalau modal peringatan TIDAK sedang terbuka: memindahkan
+     fokus ke balik lapisan modal membuat tombol di dalamnya kehilangan
+     fokusnya, dan panitia yang menekan Enter berikutnya akan mengirim
+     formulir kosong.
+
+     Juga tidak dijalankan pada halaman yang kembali karena validasi gagal —
+     di situ fokus lebih berguna di kolom yang bermasalah, dan peramban sudah
+     menempatkannya sendiri lewat atribut required.
+     --------------------------------------------------------------- */
+  if (formOts && !modalTerbuka()) {
+    var pertama = el('no_kontak');
+    if (pertama && !pertama.value) pertama.focus();
+  }
+
+  /* ---------------------------------------------------------------
+     TOMBOL NOMINAL CEPAT
+     ---------------------------------------------------------------
+     Mengisi kolom donasi dengan satu ketukan. Nilainya tetap bisa disunting
+     sesudahnya — tombolnya hanya jalan pintas, bukan pilihan yang mengunci.
+     --------------------------------------------------------------- */
+  var wadahCepat = el('donasi-cepat');
+
+  if (wadahCepat && el('donasi')) {
+    var tombolCepat = wadahCepat.querySelectorAll('[data-donasi]');
+
+    // Tombol yang nominalnya sedang terpasang ditandai .aktif — gayanya sudah
+    // ada di layout, hanya saja tidak pernah dipasang kelasnya. Tanpa tanda
+    // itu panitia yang menyunting nominalnya sendiri kehilangan jejak tombol
+    // mana yang tadi ditekan.
+    function tandaiCepat() {
+      var sekarang = keAngka(el('donasi').value);
+
+      for (var t = 0; t < tombolCepat.length; t++) {
+        var cocok = Number(tombolCepat[t].getAttribute('data-donasi')) === sekarang;
+        tombolCepat[t].classList.toggle('aktif', cocok && sekarang > 0);
+      }
+    }
+
+    for (var c = 0; c < tombolCepat.length; c++) {
+      tombolCepat[c].addEventListener('click', function () {
+        el('donasi').value = Number(this.getAttribute('data-donasi')).toLocaleString('id-ID');
+        el('donasi').dispatchEvent(new CustomEvent('uang-berubah', { bubbles: true }));
+        tandaiCepat();
+      });
+    }
+
+    // Ditandai ulang saat nominalnya disunting langsung, supaya tanda itu
+    // selalu menggambarkan isi kolomnya — bukan penanda yang ketinggalan.
+    el('donasi').addEventListener('uang-berubah', tandaiCepat);
+    tandaiCepat();
+  }
+
+  /* ---------------------------------------------------------------
+     BARIS PESERTA
+     --------------------------------------------------------------- */
+  var wadah = el('wadah-peserta');
+
+  if (wadah) {
+    // isset() dipakai karena skrip ini IKUT DIRENDER di ketiga langkah,
+    // sedangkan $maksPeserta hanya dikirim controller pada langkah formulir.
+    // Tanpa penjaga ini, halaman konfirmasi dan halaman hasil akan gagal
+    // render dengan "Undefined variable" — di langkah yang justru tidak
+    // memakai wadah peserta sama sekali.
+    var MAKS = 5;
+
+    var jumlahBaris = function () { return wadah.querySelectorAll('.ots-peserta').length; };
+
+    function nomoriUlang() {
+      var baris = wadah.querySelectorAll('.ots-peserta');
+
+      for (var i = 0; i < baris.length; i++) {
+        baris[i].querySelector('.nomor').textContent = i + 1;
+
+        // Nama medan ditulis ulang mengikuti posisinya. Tanpa ini, menghapus
+        // peserta kedua meninggalkan lubang di urutan indeks, dan Laravel
+        // menerimanya sebagai array berlubang — pesertanya tetap tersimpan,
+        // tetapi urutannya tidak lagi sesuai yang dilihat panitia.
+        var input = baris[i].querySelector('input');
+        input.name = 'peserta[' + i + '][nama_lengkap]';
+
+        // Tombol hapus dimatikan saat tinggal satu baris: pendaftaran tanpa
+        // peserta tidak mungkin disimpan, jadi lebih baik tombolnya tidak
+        // bisa ditekan daripada baru ketahuan saat menyimpan.
+        baris[i].querySelector('.btn-hapus').style.visibility =
+          baris.length > 1 ? 'visible' : 'hidden';
+      }
+
+      var sisa = MAKS - baris.length;
+      if (el('teks-sisa')) el('teks-sisa').textContent = sisa;
+      if (el('btn-tambah-peserta')) el('btn-tambah-peserta').disabled = sisa <= 0;
+      if (el('hitung-jumlah')) el('hitung-jumlah').textContent = baris.length;
+      if (el('ringkas-jumlah')) el('ringkas-jumlah').textContent = baris.length;
+
+      perbaruiRingkasan();
+    }
+
+    function barisBaru(nama) {
+      var baris = document.createElement('div');
+      baris.className = 'ots-peserta';
+      baris.innerHTML =
+        '<span class="nomor"></span>' +
+        '<input type="text" placeholder="Nama lengkap" autocomplete="off" maxlength="150" required>' +
+        '<button type="button" class="btn-hapus" title="Hapus peserta">&times;</button>';
+
+      baris.querySelector('input').value = nama || '';
+
+      baris.querySelector('.btn-hapus').addEventListener('click', function () {
+        if (jumlahBaris() <= 1) return;
+        baris.remove();
+        nomoriUlang();
+      });
+
+      return baris;
+    }
+
+    if (el('btn-tambah-peserta')) {
+      el('btn-tambah-peserta').addEventListener('click', function () {
+        if (jumlahBaris() >= MAKS) return;
+        wadah.appendChild(barisBaru(''));
+        nomoriUlang();
+        wadah.lastElementChild.querySelector('input').focus();
+      });
+    }
+
+    // Tombol hapus pada baris yang dirender server belum punya penanganan.
+    var hapusAwal = wadah.querySelectorAll('.btn-hapus');
+    for (var h = 0; h < hapusAwal.length; h++) {
+      hapusAwal[h].addEventListener('click', function () {
+        if (jumlahBaris() <= 1) return;
+        this.parentNode.remove();
+        nomoriUlang();
+      });
+    }
+
+    /* ---------------------------------------------------------------
+       MENEMPEL DAFTAR NAMA SEKALIGUS
+       ---------------------------------------------------------------
+       Sekolah dan rombongan sering datang membawa daftar nama — di papan
+       tik, di WhatsApp, di catatan. Menempelkannya ke satu kolom nama
+       menggabungkan seluruh daftar itu menjadi SATU peserta, dan tanpa ini
+       panitia harus menyalinnya nama per nama.
+
+       Hanya menempel BERBARIS yang ditangani. Satu nama tanpa baris baru
+       dibiarkan apa adanya — menebak bahwa sebuah koma memisahkan dua nama
+       akan memecah nama orang yang memang berkoma.
+
+       Pemecahannya berlaku selama barisnya MUAT. Kalau daftarnya lebih
+       panjang daripada sisa tempat, tempelan itu diteruskan ke peramban
+       seperti biasa: lebih baik panitia melihat teks mentahnya dan memutuskan
+       sendiri daripada sebagian nama diam-diam hilang.
+       --------------------------------------------------------------- */
+    wadah.addEventListener('paste', function (e) {
+      var papanKlip = e.clipboardData || window.clipboardData;
+      if (!papanKlip) return;
+
+      var baris = String(papanKlip.getData('text') || '')
+        .split(/\r\n|\r|\n/)
+        .map(function (n) { return n.trim(); })
+        .filter(function (n) { return n !== ''; });
+
+      if (baris.length < 2) return;
+
+      // Baris yang sedang disunting boleh ikut dipakai ulang, jadi yang
+      // dihitung adalah sisa tempat DITAMBAH baris yang sedang diisi.
+      var muat = MAKS - jumlahBaris() + 1;
+      if (baris.length > muat) return;
+
+      var kolom = e.target;
+
+      if (!kolom || kolom.tagName !== 'INPUT' || !kolom.closest('.ots-peserta')) return;
+
+      e.preventDefault();
+      kolom.value = baris[0];
+
+      for (var b = 1; b < baris.length; b++) {
+        wadah.appendChild(barisBaru(baris[b]));
+      }
+
+      nomoriUlang();
+      wadah.lastElementChild.querySelector('input').focus();
+    });
+
+    nomoriUlang();
+  }
+
+  /* ---------------------------------------------------------------
+     RINGKASAN SEMENTARA
+     ---------------------------------------------------------------
+     Hanya perkiraan. Angka yang PASTI dihitung server saat menyimpan,
+     karena kode uniknya mengikuti unit pendaftar — dan unit itu baru
+     dipastikan server. Kolom ini karena itu diberi label "perkiraan"
+     supaya tidak ada panitia yang membacakannya sebagai tagihan final.
+
+     Angkanya tampil di BILAH LENGKET, bukan di kartu terpisah, supaya
+     panitia tidak perlu menggulir untuk melihat dampak yang baru saja
+     ia ketik.
+     --------------------------------------------------------------- */
+  function perbaruiRingkasan() {
+    // isset() dengan alasan yang sama seperti MAKS di atas: skrip ini ikut
+    // dirender di halaman konfirmasi & hasil, sedangkan $biayaPerOrang hanya
+    // dikirim pada langkah formulir.
+    var biayaPerOrang = 15000;
+
+    var jumlah = wadah ? wadah.querySelectorAll('.ots-peserta').length : 0;
+    var biaya = biayaPerOrang * jumlah;
+    var donasi = el('donasi') ? keAngka(el('donasi').value) : 0;
+    var operasional = el('operasional') ? keAngka(el('operasional').value) : 0;
+
+    if (el('hitung-biaya')) el('hitung-biaya').textContent = keRupiah(biaya);
+    if (el('ringkas-biaya')) el('ringkas-biaya').textContent = keRupiah(biaya);
+    if (el('ringkas-donasi')) el('ringkas-donasi').textContent = keRupiah(donasi);
+    if (el('ringkas-operasional')) el('ringkas-operasional').textContent = keRupiah(operasional);
+    if (el('ringkas-total')) el('ringkas-total').textContent = keRupiah(biaya + donasi + operasional);
+  }
+
+  ['donasi', 'operasional'].forEach(function (id) {
+    if (el(id)) {
+      pasangFormat(el(id));
+      el(id).addEventListener('uang-berubah', perbaruiRingkasan);
+    }
+  });
+
+  /* ---------------------------------------------------------------
+     NOMINAL DITERIMA vs TAGIHAN
+     ---------------------------------------------------------------
+     Tagihannya berbeda menurut cara bayar: QRIS memakai kode unik di ujung
+     nominal, tunai tidak. Kedua angka itu ditulis controller sebagai atribut
+     data- pada formulirnya, supaya aturan "kode unik hanya untuk QRIS" tetap
+     hidup di satu tempat (Pld2026KodeUnik::tagihanUntukMetode) dan tidak
+     diulang di dalam skrip ini.
+
+     Cara bayar sendiri boleh berganti tanpa memuat ulang halaman, dan yang
+     perlu dilakukan skrip saat itu cuma dua: menyesuaikan nilai awal kolom
+     nominal, lalu menghitung ulang selisihnya. Angka yang DITAMPILKAN tidak
+     disentuh skrip sama sekali — itu urusan CSS (lihat _ots-lebar).
+     --------------------------------------------------------------- */
+  var nominal = el('nominal_dibayar');
+  var formSelesai = el('form-selesai');
+
+  if (nominal) {
+    var tagihanQris = formSelesai ? keAngka(formSelesai.getAttribute('data-qris')) : 0;
+    var tagihanTunai = formSelesai ? keAngka(formSelesai.getAttribute('data-tunai')) : tagihanQris;
+
+    function bacaMetode() {
+      if (!formSelesai) return 'tunai';
+
+      var dipilih = formSelesai.querySelector('input[name="metode"]:checked');
+
+      return dipilih ? dipilih.value : 'tunai';
+    }
+
+    function tagihanSekarang() {
+      return bacaMetode() === 'qris' ? tagihanQris : tagihanTunai;
+    }
+
+    pasangFormat(nominal);
+
+    function perbaruiSelisih() {
+      var beda = keAngka(nominal.value) !== tagihanSekarang();
+
+      if (el('field-catatan')) el('field-catatan').style.display = beda ? '' : 'none';
+      if (el('pesan-selisih')) el('pesan-selisih').style.display = beda ? '' : 'none';
+      if (el('ringkas-diterima')) el('ringkas-diterima').textContent = keRupiah(keAngka(nominal.value));
+    }
+
+    /* Ganti cara bayar: nilai awal kolom nominal ikut berganti — TETAPI hanya
+       bila isinya memang belum disentuh panitia.
+
+       Kolomnya dianggap belum disentuh selama isinya masih salah satu tagihan
+       (atau kosong). Begitu panitia mengetik angka lain — mis. uang yang
+       diterima lebih sedikit — angka itu yang dipertahankan, karena justru
+       itulah selisih yang harus tercatat. Menimpanya dengan tagihan berarti
+       menghapus satu-satunya bukti selisihnya. */
+    function gantiMetode() {
+      var angka = keAngka(nominal.value);
+
+      if (nominal.value === '' || angka === tagihanQris || angka === tagihanTunai) {
+        var tagihan = tagihanSekarang();
+        nominal.value = tagihan === 0 ? '' : tagihan.toLocaleString('id-ID');
+      }
+
+      perbaruiSelisih();
+    }
+
+    var radioMetode = formSelesai ? formSelesai.querySelectorAll('input[name="metode"]') : [];
+
+    for (var m = 0; m < radioMetode.length; m++) {
+      radioMetode[m].addEventListener('change', gantiMetode);
+    }
+
+    nominal.addEventListener('uang-berubah', perbaruiSelisih);
+    perbaruiSelisih();
+  }
+
+  /* ---------------------------------------------------------------
+     TOMBOL SALIN NOMINAL
+     ---------------------------------------------------------------
+     Nominal ini dibacakan ke pendaftar yang mengetiknya sendiri di
+     aplikasi bank atau dompet digital. Salah satu digit berarti uangnya
+     tidak bisa dicocokkan, jadi menyalin jauh lebih aman daripada
+     membaca ulang dari layar.
+     --------------------------------------------------------------- */
+  var tombolSalin = document.querySelectorAll('[data-salin]');
+
+  for (var s = 0; s < tombolSalin.length; s++) {
+    tombolSalin[s].addEventListener('click', function () {
+      var teks = this.getAttribute('data-salin');
+      var tombol = this;
+      var semula = tombol.textContent;
+
+      var berhasil = function () {
+        tombol.textContent = 'Tersalin';
+        setTimeout(function () { tombol.textContent = semula; }, 1600);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(teks).then(berhasil, function () {
+          tombol.textContent = 'Gagal menyalin — catat manual';
+        });
+        return;
+      }
+
+      // Cadangan untuk peramban yang menolak clipboard API di halaman
+      // non-HTTPS. Panitia tetap harus bisa menyalinnya.
+      var sementara = document.createElement('textarea');
+      sementara.value = teks;
+      sementara.style.position = 'fixed';
+      sementara.style.opacity = '0';
+      document.body.appendChild(sementara);
+      sementara.select();
+
+      try {
+        document.execCommand('copy');
+        berhasil();
+      } catch (e) {
+        tombol.textContent = 'Gagal menyalin — catat manual';
+      }
+
+      document.body.removeChild(sementara);
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     MEMBERI TANDA PADA KOLOM YANG SALAH
+     ---------------------------------------------------------------
+     Pola yang sama dipakai formulir pendaftaran online (lihat bidang(),
+     bersihkan(), tandai() di pendaftaran.blade.php) supaya satu modul ini
+     tidak punya dua gaya penanganan galat yang berbeda — baik bagi panitia
+     yang berpindah antara kedua layar itu, maupun bagi siapa pun yang nanti
+     membacanya.
+
+     Urutan pemeriksaannya penting: input peserta berada di dalam barisnya
+     sendiri, bukan di dalam .field, jadi .ots-peserta harus dicek lebih dulu
+     supaya tanda salahnya menempel pada baris yang salah, bukan pada seluruh
+     kartu.
+     --------------------------------------------------------------- */
+  function bidang(kontrol) {
+    return kontrol.closest('.ots-peserta') || kontrol.closest('.field');
+  }
+
+  function bersihkan(kontrol) {
+    var b = bidang(kontrol);
+    if (!b) return;
+
+    b.classList.remove('salah');
+
+    var lama = b.querySelector('.galat');
+    if (lama) lama.remove();
+  }
+
+  function tandai(kontrol, pesan) {
+    var b = bidang(kontrol);
+    if (!b) return;
+
+    b.classList.add('salah');
+
+    var p = b.querySelector('.galat');
+    if (!p) {
+      p = document.createElement('p');
+      p.className = 'galat';
+      b.appendChild(p);
+    }
+
+    p.textContent = pesan;
+  }
+
+  /* ---------------------------------------------------------------
+     NOMOR WHATSAPP — DIRAPIKAN SAAT MENINGGALKAN KOLOM
+     ---------------------------------------------------------------
+     Nomor yang salah ketik baru ketahuan saat tiket gagal terkirim, yaitu
+     setelah pendaftar berdiri dari kursinya dan pergi. Karena itu nomornya
+     dirapikan DI SINI, selagi orangnya masih di meja, dan bentuk yang akan
+     tersimpan ditampilkan supaya bisa dibandingkan langsung.
+
+     Aturan dan kalimatnya disalin dari Pld2026Uang::normalisasiKontak() dan
+     PESAN_KONTAK lewat direktif json_encode-nya — bukan ditulis ulang. Yang menentukan tetap
+     sisi server; yang di sini hanya supaya kesalahannya ketahuan lebih awal.
+     --------------------------------------------------------------- */
+  var POLA_KONTAK = "\/^628[0-9]{7,11}$\/";
+  var PESAN_KONTAK = "Nomor WhatsApp belum benar. Tulis nomor seluler Indonesia, mis. 081320969090 atau +6281320969090.";
+
+  function normalisasiKontak(nomor) {
+    var angka = String(nomor).replace(/[^0-9]/g, '');
+
+    if (angka.indexOf('0') === 0) return '62' + angka.slice(1);
+    if (angka.indexOf('8') === 0) return '62' + angka;
+    if (angka.indexOf('620') === 0) return '62' + angka.slice(3);
+    if (angka.indexOf('628') === 0) return angka;
+
+    return angka;
+  }
+
+  function kontakSah(nomor) {
+    return new RegExp(POLA_KONTAK.replace(/^\//, '').replace(/\/$/, '')).test(normalisasiKontak(nomor));
+  }
+
+  var kontak = el('no_kontak');
+
+  if (kontak) {
+    kontak.addEventListener('blur', function () {
+      var petunjuk = el('petunjuk-kontak');
+      var terisi = kontak.value.replace(/[^0-9]/g, '') !== '';
+
+      if (!terisi) {
+        if (petunjuk) petunjuk.hidden = true;
+        bersihkan(kontak);
+        periksaIsian();
+        return;
+      }
+
+      if (kontakSah(kontak.value)) {
+        // Kolomnya sengaja TIDAK ditulis ulang menjadi "62…" di sini.
+        // Panitia sering membandingkan apa yang diketiknya dengan yang
+        // dibacakan pendaftar; mengubah isi kolom di bawah tangannya terbaca
+        // sebagai salah ketik yang diperbaiki mesin tanpa penjelasan. Bentuk
+        // simpannya cukup ditunjukkan di bawah kolomnya.
+        if (petunjuk) {
+          petunjuk.hidden = false;
+          petunjuk.textContent = 'Akan tersimpan sebagai ' + normalisasiKontak(kontak.value) + '.';
+        }
+        bersihkan(kontak);
+      } else {
+        if (petunjuk) petunjuk.hidden = true;
+        tandai(kontak, PESAN_KONTAK);
+      }
+
+      periksaIsian();
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     KOLOM YANG BELUM TERISI + TOMBOL LANJUT
+     ---------------------------------------------------------------
+     Isian yang dijaga di sini PERSIS mencerminkan validator
+     Pld2026OtsController::simpan() yang benar-benar mewajibkannya:
+     nomor WA (beserta formatnya), unit (hanya saat daftar unit manual yang
+     tampil), setiap nama peserta, donasi, dan kedua pernyataan.
+
+     email, kontribusi operasional, kelas, dan ukuran jersey TIDAK dijaga —
+     di server pun keempatnya opsional. Menjaga yang tidak diwajibkan berarti
+     mematikan tombol untuk kolom yang sebenarnya boleh kosong, dan panitia
+     kehilangan satu-satunya jalan keluar dari layar itu.
+
+     Yang dijaga di sini hanya kenyamanan: server tetap memeriksa ulang
+     semuanya. Kalau skripnya gagal dimuat, tombolnya tetap hidup dan
+     formulirnya tetap bisa dikirim — persis keadaan sebelum ini ada.
+     --------------------------------------------------------------- */
+  var btnLanjut = el('btn-lanjut');
+  var kotakRingkas = el('ringkas-galat');
+
+  function periksaIsian() {
+    if (!btnLanjut) return;
+
+    var kurang = [];
+
+    if (kontak) {
+      if (!kontak.value.replace(/[^0-9]/g, '')) {
+        kurang.push([kontak, 'Nomor WhatsApp']);
+      } else if (!kontakSah(kontak.value)) {
+        kurang.push([kontak, 'Nomor WhatsApp (formatnya belum benar)']);
+      }
+    }
+
+    // Select unit hanya ada bila daftar unit dikirim server. Di lingkungan
+    // dengan data kepegawaian, unitnya sudah pasti dan kolomnya tidak dirender.
+    var unit = el('unit');
+    if (unit && !unit.value) kurang.push([unit, 'Unit']);
+
+    if (wadah) {
+      var barisPeserta = wadah.querySelectorAll('.ots-peserta');
+
+      for (var p = 0; p < barisPeserta.length; p++) {
+        var nama = barisPeserta[p].querySelector('input');
+        if (nama && !nama.value.trim()) {
+          kurang.push([nama, 'Nama peserta ' + (p + 1)]);
+        }
+      }
+    }
+
+    if (el('donasi') && keAngka(el('donasi').value) <= 0) {
+      kurang.push([el('donasi'), 'Donasi']);
+    }
+
+    var setuju = ['setuju_kebenaran', 'setuju_dokumentasi'];
+    for (var s = 0; s < setuju.length; s++) {
+      var kotak = document.querySelector('input[name="' + setuju[s] + '"]');
+      if (kotak && !kotak.checked) {
+        kurang.push([kotak, kotak.name === 'setuju_kebenaran'
+          ? 'Pernyataan data sudah benar'
+          : 'Persetujuan dokumentasi']);
+      }
+    }
+
+    if (kotakRingkas) {
+      var daftar = el('ringkas-galat-daftar');
+      var judul = el('ringkas-galat-judul');
+
+      if (daftar) {
+        // Susunannya dibuat ulang tiap kali, bukan ditambal: jumlah barisnya
+        // berubah-ubah dan menyisakan butir lama adalah cara paling gampang
+        // membuat daftar ini berbohong.
+        while (daftar.firstChild) daftar.removeChild(daftar.firstChild);
+
+        for (var k = 0; k < kurang.length; k++) {
+          var butir = document.createElement('li');
+          var tautan = document.createElement('button');
+          tautan.type = 'button';
+          tautan.textContent = kurang[k][1];
+
+          // Mengetuk nama kolomnya memindahkan fokus ke sana. Tanpa ini,
+          // daftarnya hanya memberi tahu apa yang kurang, bukan di mana.
+          tautan.addEventListener('click', (function (kontrol) {
+            return function () {
+              if (kontrol.focus) kontrol.focus();
+              if (kontrol.scrollIntoView) kontrol.scrollIntoView({ block: 'center' });
+            };
+          })(kurang[k][0]));
+
+          butir.appendChild(tautan);
+          daftar.appendChild(butir);
+        }
+      }
+      if (judul) {
+        judul.textContent = kurang.length === 1
+          ? 'Masih ada 1 kolom yang belum diisi'
+          : 'Masih ada ' + kurang.length + ' kolom yang belum diisi';
+      }
+
+      kotakRingkas.hidden = kurang.length === 0;
+    }
+
+    btnLanjut.disabled = kurang.length > 0;
+
+    var terkunci = el('tombol-terkunci');
+    if (terkunci) {
+      terkunci.textContent = kurang.length === 0
+        ? ''
+        : 'Lengkapi ' + kurang.length + ' kolom yang ditandai untuk melanjutkan.';
+      terkunci.hidden = kurang.length === 0;
+    }
+  }
+
+  // Pengetikan dan centang didelegasikan ke formulirnya, bukan dipasang ke
+  // tiap kolom: baris peserta ditambah dan dihapus terus-menerus, dan kolom
+  // yang dipasangi listener langsung akan ikut hilang bersama barisnya.
+  if (formOts) {
+    formOts.addEventListener('input', periksaIsian);
+    formOts.addEventListener('change', periksaIsian);
+
+    // Perubahan JUMLAH baris peserta tidak memicu input maupun change: baris
+    // baru muncul lewat appendChild, tombol hapus memanggil remove(), dan
+    // tempelan daftar nama menambahkan beberapa baris sekaligus. Karena itu
+    // isi wadahnya yang diamati, bukan peristiwanya.
+    if (wadah && window.MutationObserver) {
+      new MutationObserver(periksaIsian).observe(wadah, { childList: true });
+    }
+
+    periksaIsian();
+  }
+
+  /* ---------------------------------------------------------------
+     PENJAGA KLIK GANDA
+     ---------------------------------------------------------------
+     Menonaktifkan tombol setelah klik pertama. Ini HANYA mengurangi
+     permintaan yang terkirim, bukan yang menjamin keamanannya — dua
+     permintaan yang benar-benar bersamaan tetap bisa sampai, dan yang
+     menanganinya adalah UPDATE bersyarat + insertOrIgnore di server.
+
+     Formulirnya sendiri sengaja TIDAK dinonaktifkan seluruhnya: kalau
+     tombolnya dinonaktifkan lalu pengiriman gagal, panitia akan terjebak
+     dengan tombol mati dan tidak tahu harus berbuat apa.
+
+     Penjaga ini juga yang menghentikan Ctrl+Enter ganda: requestSubmit()
+     memicu event submit yang sama dengan klik tombol.
+     --------------------------------------------------------------- */
+  [el('btn-lanjut'), el('btn-selesai')].forEach(function (tombol) {
+    if (!tombol) return;
+
+    tombol.closest('form').addEventListener('submit', function () {
+      tombol.disabled = true;
+      tombol.textContent = 'Menyimpan…';
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  document.documentElement.style.scrollBehavior = 'auto';
+
+  var nomor = document.getElementById('no_kontak');
+  nomor.value = '081320969090';
+  nomor.dispatchEvent(new Event('input', { bubbles: true }));
+
+  /* SENGAJA TIDAK menggulir. Chrome headless menembak dari ATAS dokumen dan
+     mengabaikan posisi gulir, jadi menggulir hanya menghasilkan tangkapan
+     bagian yang salah — seluruhnya latar lavender tanpa satu pun kartu.
+     Panel melayangnya sendiri `position:fixed`, jadi ia muncul di tangkapan
+     tanpa perlu digulir. */
+})();
+</script></body>
+</html>

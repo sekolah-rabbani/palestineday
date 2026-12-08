@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0">
+<div id="keluar">HASIL::
+::SELESAI</div>
+<iframe id="f" src="/pld2026" style="width:390px;height:600px;border:0"></iframe>
+<script>
+var garis = [];
+var f = document.getElementById('f');
+function tampil(d) {
+  var s = d.querySelectorAll('.hero-foto span'), n = [];
+  Array.prototype.forEach.call(s, function (el, i) {
+    n.push((el.classList.contains('tampil') ? 'T' : '-') + (el.style.backgroundImage ? 'g' : '.'));
+  });
+  return n.join('');
+}
+function laporkan(tahap, d) {
+  garis.push(tahap + ' tampil=' + tampil(d) + ' jumlah=' + d.querySelectorAll('.hero-foto span').length);
+}
+f.onload = function () {
+  var d = f.contentDocument, win = f.contentWindow;
+
+  laporkan('awal', d);
+
+  // Pita harus terlihat sejak paint pertama, tanpa skrip ikut campur.
+  var s0 = d.querySelector('.hero-foto span');
+  garis.push('span0-opacity=' + win.getComputedStyle(s0).opacity);
+  garis.push('pita-tinggi=' + d.querySelector('.hero-foto').getBoundingClientRect().height);
+  garis.push('z-pita=' + win.getComputedStyle(d.querySelector('.hero-foto')).zIndex);
+  var hero = d.querySelector('.hero');
+  garis.push('hero-pos=' + win.getComputedStyle(hero).position);
+
+  // Panggil maju() lewat jalan resmi: tunggu interval 7 detik betulan.
+  setTimeout(function () {
+    laporkan('7,5s', d);
+    setTimeout(function () {
+      laporkan('15s', d);
+      document.getElementById('keluar').textContent = 'HASIL::' + garis.join('\n') + '::SELESAI';
+    }, 7500);
+  }, 7500);
+};
+</script>
